@@ -310,9 +310,13 @@ def load(path):
 
 
 def main():
-    path = sys.argv[1] if len(sys.argv) > 1 else FRAMES_FILE
+    """python ENEL573_Project3_Q1.py [frames file] [ARP|TCP ...]  (no label = every frame)"""
+    args = sys.argv[1:]
+    path = args.pop(0) if args and os.path.isfile(args[0]) else FRAMES_FILE
+    wanted = {a.upper() for a in args}
     for label, data in load(path):
-        analyse(label, data)
+        if not wanted or label.upper() in wanted:
+            analyse(label, data)
 
 
 if __name__ == "__main__":

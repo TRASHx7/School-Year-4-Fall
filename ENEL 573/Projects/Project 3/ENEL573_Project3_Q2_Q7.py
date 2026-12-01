@@ -22,15 +22,16 @@ TRACE_HOSTS = ["www.youtube.com", "www.nytimes.com"]
 
 if WINDOWS:
     PING, TRACE, IFCONFIG = ["ping", "-n", "4"], ["tracert", "-h", "30"], ["ipconfig"]
-    NETSTAT_IN = ["netstat", "-e"]      # Windows has no -i option; -e gives interface statistics
+    # On Windows -i shows how long each connection has been in its state; -e gives interface counters
+    NETSTAT_IN = [["netstat", "-in"], ["netstat", "-e"]]
 else:
     PING, TRACE, IFCONFIG = ["ping", "-c", "4"], ["traceroute", "-m", "30"], ["ifconfig"]
-    NETSTAT_IN = ["netstat", "-in"]
+    NETSTAT_IN = [["netstat", "-in"]]
 
 QUESTIONS = {
     2: ("arp", [["arp", "-a"]]),
     3: ("ipconfig", [IFCONFIG]),
-    4: ("netstat", [NETSTAT_IN, ["netstat", "-s"], ["netstat", "-r"]]),
+    4: ("netstat", NETSTAT_IN + [["netstat", "-s"], ["netstat", "-r"]]),
     5: ("nslookup", [["nslookup", h] for h in NSLOOKUP_HOSTS]),
     6: ("ping", [PING + [h] for h in PING_HOSTS]),
     7: ("tracert", [TRACE + [h] for h in TRACE_HOSTS]),
