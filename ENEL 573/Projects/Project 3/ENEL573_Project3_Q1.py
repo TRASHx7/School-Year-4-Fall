@@ -9,7 +9,6 @@ How to get the frames from Wireshark:
     1. Capture, then filter with  arp  (and then  tcp ).
     2. Right click a frame -> Copy -> ...as a Hex Stream.
     3. Paste it after "ARP:" or "TCP:" in frames.txt (next to this file).
-Run:  python ENEL573_Project3_Q1.py            (uses frames.txt)
 """
 import os
 import sys
