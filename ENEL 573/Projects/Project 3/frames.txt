@@ -1,0 +1,6 @@
+# Paste your own Wireshark frames here (right click -> Copy -> ...as a Hex Stream).
+# One frame per line, written as  LABEL: hexstream
+# The two frames below are placeholders: the TCP one is the example from section 2.3
+# of the manual, the ARP one is a typical ARP request. Replace both with your captures.
+ARP: ffffffffffff0000b4a015c108060001080006040001 0000b4a015c1c0a80165 000000000000c0a80101 000000000000000000000000000000000000
+TCP: 00000cd9fa880000b4a015c10800 4500002804044000800642a080d3a03c800a1314 043a001554f1f209d67ddf9d5010405ab9e80000 000000000000
