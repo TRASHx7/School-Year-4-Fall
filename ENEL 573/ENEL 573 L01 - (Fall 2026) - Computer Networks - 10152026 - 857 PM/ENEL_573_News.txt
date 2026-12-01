@@ -1,9 +1,34 @@
 ENEL 573 - News Items
-Exported Nov 26, 2026
-Total items: 22
+Exported Dec 1, 2026
+Total items: 23
 
 ======================================================================
-1. Tomorrow's Class Covered by TA
+1. [!Important] Final Exam Format and Instructions
+Posted: Nov 30, 2026, 4:29 PM (Edited)
+----------------------------------------------------------------------
+Hi all,
+
+Today's class was our last class of the semester, so you will have more time to prepare for your final exam.
+
+Our ENEL 573 Final Exam will be held on December 17 (Thursday), from 1:00 PM to 4:00 PM (180 minutes) in Education Classroom Block (EDC) 179. Please read the following instructions carefully to prepare for the exam:
+
+- The exam will be closed-book and closed notes. No textbooks or other course materials are allowed. No note/formula sheets are allowed.
+- No electronic devices are allowed. You can bring Schulich-allowed non-programmable scientific calculators. Please also bring your UCID student card for identification.
+- The exam will consist of four sets of problems (100 points in total), each set containing several questions. The contents covered in the exam are from Chapters 1-5. The SDN and Network Security will NOT be covered in the exam.
+
+To prepare, please focus on our course materials, including lecture slides (refer to the textbook when needed), homework assignments, and practice questions, to enhance your understanding on each knowledge point. I will provide some final practice questions soon.
+
+On the exam day, please bring your own pen/ballpoint-pen for writing the exam. Scratch papers will be provided during the exam, but will not be evaluated and graded. Please make sure to include all your answers and derivations to be graded on the exam sheets ONLY.
+
+Please feel free to send me emails if you have questions.
+
+Best of luck for your final exam!
+
+Best,
+John
+
+======================================================================
+2. Tomorrow's Class Covered by TA
 Posted: Nov 26, 2026, 9:41 PM
 ----------------------------------------------------------------------
 Hi all,
@@ -14,7 +39,7 @@ Thank you,
 John
 
 ======================================================================
-2. HW5 Posted
+3. HW5 Posted
 Posted: Nov 20, 2026, 11:04 AM
 ----------------------------------------------------------------------
 Hi all,
@@ -27,7 +52,7 @@ Thanks,
 John
 
 ======================================================================
-3. Delayed Release of HW5
+4. Delayed Release of HW5
 Posted: Nov 17, 2026, 11:58 AM
 ----------------------------------------------------------------------
 Hi all,
@@ -40,7 +65,7 @@ Thank you for your understanding.
 John
 
 ======================================================================
-4. Project 3 Manual Released
+5. Project 3 Manual Released
 Posted: Nov 16, 2026, 10:39 PM
 ----------------------------------------------------------------------
 Hi all,
@@ -53,7 +78,7 @@ Best,
 John
 
 ======================================================================
-5. Project 1 Evaluation
+6. Project 1 Evaluation
 Posted: Nov 12, 2026, 9:17 AM
 ----------------------------------------------------------------------
 Hi all,
@@ -66,7 +91,7 @@ Best,
 John
 
 ======================================================================
-6. Midterm Exam Evaluation Released
+7. Midterm Exam Evaluation Released
 Posted: Oct 31, 2026, 11:38 AM
 ----------------------------------------------------------------------
 Hi all,
@@ -81,7 +106,7 @@ Best,
 John
 
 ======================================================================
-7. HW4 Posted
+8. HW4 Posted
 Posted: Oct 31, 2026, 11:18 AM
 ----------------------------------------------------------------------
 Hi all,
@@ -94,7 +119,7 @@ Thanks,
 John
 
 ======================================================================
-8. HW2 Evaluation Released
+9. HW2 Evaluation Released
 Posted: Oct 23, 2026, 7:34 PM
 ----------------------------------------------------------------------
 Hi all,
@@ -107,7 +132,7 @@ Best,
 John
 
 ======================================================================
-9. Tomorrow's Lecture Canceled - Office Hour Instead
+10. Tomorrow's Lecture Canceled - Office Hour Instead
 Posted: Oct 22, 2026, 7:17 PM (Edited)
 ----------------------------------------------------------------------
 Hi all,
@@ -122,7 +147,7 @@ Good luck on your midterm exam,
 John
 
 ======================================================================
-10. Midterm - Clarification on Formulas
+11. Midterm - Clarification on Formulas
 Posted: Oct 21, 2026, 11:08 AM
 ----------------------------------------------------------------------
 Hi everyone,
@@ -141,7 +166,7 @@ Thanks,
 John
 
 ======================================================================
-11. Midterm Exam Practice
+12. Midterm Exam Practice
 Posted: Oct 19, 2026, 4:37 PM
 ----------------------------------------------------------------------
 Hi all,
@@ -154,7 +179,7 @@ Cheers,
 John
 
 ======================================================================
-12. Project 2 Manual Released
+13. Project 2 Manual Released
 Posted: Oct 19, 2026, 4:15 PM
 ----------------------------------------------------------------------
 Hi all,
@@ -167,7 +192,7 @@ Thanks,
 John
 
 ======================================================================
-13. [!Important] Midterm Instructions
+14. [!Important] Midterm Instructions
 Posted: Oct 18, 2026, 10:57 PM
 ----------------------------------------------------------------------
 Dear all,
@@ -193,7 +218,7 @@ Cheers,
 John
 
 ======================================================================
-14. HW1 Evaluation Released
+15. HW1 Evaluation Released
 Posted: Oct 16, 2026, 4:54 PM
 ----------------------------------------------------------------------
 Hi all,
@@ -204,7 +229,7 @@ Best,
 John
 
 ======================================================================
-15. HW Assignment 3 Posted
+16. HW Assignment 3 Posted
 Posted: Oct 16, 2026, 3:57 PM
 ----------------------------------------------------------------------
 Hi all,
@@ -217,7 +242,7 @@ Thanks,
 John
 
 ======================================================================
-16. Project 1 - Important Clarification on E[N] in Question 2
+17. Project 1 - Important Clarification on E[N] in Question 2
 Posted: Oct 13, 2026, 8:13 PM
 ----------------------------------------------------------------------
 Hi everyone,
@@ -236,7 +261,7 @@ Best,
 John
 
 ======================================================================
-17. HW Assignment 2 Posted
+18. HW Assignment 2 Posted
 Posted: Oct 2, 2026, 6:40 AM
 ----------------------------------------------------------------------
 Hi all,
@@ -249,7 +274,7 @@ Thanks,
 John
 
 ======================================================================
-18. Tomorrow's Class Cancelled (Oct 2)
+19. Tomorrow's Class Cancelled (Oct 2)
 Posted: Oct 1, 2026, 11:23 PM
 ----------------------------------------------------------------------
 Hi all,
@@ -264,7 +289,7 @@ Best,
 John
 
 ======================================================================
-19. Project 1 Manual Released
+20. Project 1 Manual Released
 Posted: Sep 25, 2026, 11:31 PM
 ----------------------------------------------------------------------
 Hi all,
@@ -277,7 +302,7 @@ Thanks,
 John
 
 ======================================================================
-20. HW Assignment 1 Posted
+21. HW Assignment 1 Posted
 Posted: Sep 18, 2026, 9:15 PM
 ----------------------------------------------------------------------
 Hi all,
@@ -290,7 +315,7 @@ Thanks,
 John
 
 ======================================================================
-21. Wednesday's Lecture (Sept 9)
+22. Wednesday's Lecture (Sept 9)
 Posted: Sep 7, 2026, 7:55 AM
 ----------------------------------------------------------------------
 Hi all,
@@ -303,7 +328,7 @@ Thank you,
 John
 
 ======================================================================
-22. Welcome to ENEL 573 - Fall 2026 (First class today)
+23. Welcome to ENEL 573 - Fall 2026 (First class today)
 Posted: Sep 2, 2026, 12:17 AM
 ----------------------------------------------------------------------
 Dear Students,

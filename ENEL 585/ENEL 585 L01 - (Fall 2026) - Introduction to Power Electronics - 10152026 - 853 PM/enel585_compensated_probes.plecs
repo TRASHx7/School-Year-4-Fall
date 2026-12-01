@@ -1,0 +1,1322 @@
+Plecs {
+  Name          "enel585_compensated_probes"
+  Version       "5.0"
+  CircuitModel  "ContStateSpace"
+  StartTime     "0.0"
+  TimeSpan      "1.0"
+  Timeout       ""
+  Solver        "auto"
+  MaxStep       "Ts_ctrl"
+  InitStep      "-1"
+  FixedStep     "Ts_ctrl"
+  Refine        "1"
+  ZCStepSize    "1e-9"
+  RelTol        "1e-3"
+  AbsTol        "-1"
+  TurnOnThreshold "0"
+  NonIdealSwitchResistance "1"
+  SyncFixedStepTasks "2"
+  UseSingleCommonBaseRate "2"
+  LossVariableLimitExceededMsg "3"
+  NegativeSwitchLossMsg "3"
+  DivisionByZeroMsg "3"
+  DatatypeOverflowMsg "3"
+  DatatypeInheritanceConflictMsg "2"
+  ContSampleTimeConflictMsg "2"
+  StiffnessDetectionMsg "2"
+  MaxConsecutiveZCs "1000"
+  AlgebraicLoopWithStateMachineMsg "3"
+  AssertionAction "1"
+  FixedPointDatatypeOverride "1"
+  InitializationCommands "% ENEL 585 Interface Board - 8-Channel ADC + AC Filter Compensation\n"
+"% Copy ADC_A / ADC_B + Demux + the Comp block(s) you need, and paste the\n"
+"% matching lines below into Simulation Parameters -> Initialization.\n"
+"% Note: TI C2000 PLECS allows only ONE ADC block per ADC module (ADC A, ADC B).\n"
+"%\n"
+"% 1) Control / ADC trigger rate (MUST match your PWM ADC trigger frequency!)\n"
+"fsw = 10000;          % [Hz] PWM / ADC trigger frequency\n"
+"Ts_ctrl = 1/fsw;      % [s]  ADC sample period\n"
+"\n"
+"% 2) Probe attenuation / clamp scale (match your physical probe switch)\n"
+"%    Voltage probes: 10 (10:1) or 100 (100:1) [V_tip / V_BNC]\n"
+"%    Current probes: 10 (100 mV/A) or 100 (10 mV/A) [A / V_BNC]\n"
+"VP1_atten = 10;  VP2_atten = 10;  VP3_atten = 10;  VP4_atten = 10;\n"
+"CP1_scale = 10;  CP2_scale = 10;  CP3_scale = 10;  CP4_scale = 10;\n"
+"\n"
+"% 3) Board DC calibration (default: nominal; or paste your board's plecs_init.m)\n"
+"VP1_K = 0.2125; VP1_off = 1.62;\n"
+"VP2_K = 0.2125; VP2_off = 1.62;\n"
+"VP3_K = 0.2125; VP3_off = 1.62;\n"
+"VP4_K = 0.2125; VP4_off = 1.62;\n"
+"CP1_K = 0.1538; CP1_off = 1.62;\n"
+"CP2_K = 0.1538; CP2_off = 1.62;\n"
+"CP3_K = 0.1538; CP3_off = 1.62;\n"
+"CP4_K = 0.1538; CP4_off = 1.62;\n"
+"\n"
+"% ADC block Scale & Offset: physical = Scale * V_pin + Offset\n"
+"K_vp1 = VP1_atten/VP1_K; O_vp1 = -VP1_off*K_vp1;\n"
+"K_vp2 = VP2_atten/VP2_K; O_vp2 = -VP2_off*K_vp2;\n"
+"K_vp3 = VP3_atten/VP3_K; O_vp3 = -VP3_off*K_vp3;\n"
+"K_vp4 = VP4_atten/VP4_K; O_vp4 = -VP4_off*K_vp4;\n"
+"K_cp1 = CP1_scale/CP1_K; O_cp1 = -CP1_off*K_cp1;\n"
+"K_cp2 = CP2_scale/CP2_K; O_cp2 = -CP2_off*K_cp2;\n"
+"K_cp3 = CP3_scale/CP3_K; O_cp3 = -CP3_off*K_cp3;\n"
+"K_cp4 = CP4_scale/CP4_K; O_cp4 = -CP4_off*K_cp4;\n"
+"\n"
+"% 4) Interface-board AC filter compensation (measured on IB01, 2026-11-30)\n"
+"%    Board has a ~81 Hz (V) / ~83 Hz (I) 1st-order low-pass pole (~330 nF cap),\n"
+"%    giving ~0.81x gain and ~-36 deg phase lag at 60 Hz.\n"
+"%    Phase-lead compensator C(s) = (1 + s/w0) / (1 + s/wp), Tustin-discretized:\n"
+"%    cancels the board pole at f0 and moves the effective cutoff to fp_comp.\n"
+"f0_v = 81;            % [Hz] measured voltage-channel pole (VP1/VP3)\n"
+"f0_i = 83;            % [Hz] measured current-channel pole (CP1)\n"
+"fp_comp = 800;        % [Hz] new high-frequency pole (~10x noise boost)\n"
+"\n"
+"k0_v = 2 / (2*pi*f0_v * Ts_ctrl);\n"
+"k0_i = 2 / (2*pi*f0_i * Ts_ctrl);\n"
+"kp_c = 2 / (2*pi*fp_comp * Ts_ctrl);\n"
+"\n"
+"% Discrete Transfer Function coefficients (descending powers of z; DC gain = 1)\n"
+"b_v = [1 + k0_v, 1 - k0_v];\n"
+"a_v = [1 + kp_c, 1 - kp_c];\n"
+"b_i = [1 + k0_i, 1 - k0_i];\n"
+"a_i = [1 + kp_c, 1 - kp_c];\n"
+"\n"
+"% Placeholder for TI28P55x analog trip setting inherited from template\n"
+"Vmax_scaled = 3.0;"
+  InitialState  "1"
+  SystemState   ""
+  JacobianComputation "2"
+  TaskingMode   "1"
+  TaskConfigurations ""
+  CodeGenParameterInlining "2"
+  CodeGenInliningExceptions ""
+  CodeGenFloatingPointFormat "1"
+  CodeGenAbsTimeUsageMsg "3"
+  CodeGenBaseName ""
+  CodeGenOutputDir ""
+  CodeGenExtraOpts ""
+  CodeGenTarget "TI28P55x"
+  CodeGenTargetSettings "AAAAfwAAAAAbQ29kZUdlblRhcmdldDo6U2V0dGluZ3NNYXAAAAAAB"
+"AAAAA4ARwBlAG4AZQByAGkAYwAAAAUAAAAaAEUAWABUAEUAUgBOAEEATABfAE0ATwBEAEUAAAACAD"
+"AAAAA8AEcARQBOAEUAUgBBAFQARQBfAE8AVQBUAFAAVQBUAF8AQQBOAEQAXwBVAFAARABBAFQARQB"
+"fAEYAQwBOAAAAAgAwAAAASgBVAFMARQBfAEQAQQBUAEEAXwBUAFkAUABFAFMAXwBGAE8AUgBfAFQA"
+"VQBOAEEAQgBMAEUAXwBQAEEAUgBBAE0ARQBUAEUAUgBTAAAAAgAxAAAAOgBVAFMARQBfAEUAWABUA"
+"EUAUgBOAF8ATQBPAEQARQBMAF8ARABBAFQAQQBfAFMAVABSAFUAQwBUAFMAAAACADEAAAA0AFUAUw"
+"BFAF8AUwBUAEEAUgBUAF8AVABJAE0ARQBfAEkATgBfAEkATgBJAFQAXwBGAEMATgAAAAIAMQAAABA"
+"AVABJADIAOABQADUANQB4AAAAWQAAACIAQQBuAFQAcgBpAHAAMQBBAGQAYwBDAGgAYQBuAG4AZQBs"
+"AAAAAgAyAAAAHABBAG4AVAByAGkAcAAxAEEAZABjAFUAbgBpAHQAAAACADIAAAAaAEEAbgBUAHIAa"
+"QBwADEARQBuAGEAYgBsAGUAAAACADEAAAAaAEEAbgBUAHIAaQBwADEAUwBpAGcAbgBhAGwAAAACAD"
+"EAAAAoAEEAbgBUAHIAaQBwADEAVABoAHIAZQBzAGgAbwBsAGQASABpAGcAaAAAABYAVgBtAGEAeAB"
+"fAHMAYwBhAGwAZQBkAAAAJgBBAG4AVAByAGkAcAAxAFQAaAByAGUAcwBoAG8AbABkAEwAbwB3AAAA"
+"AgAwAAAAIgBBAG4AVAByAGkAcAAyAEEAZABjAEMAaABhAG4AbgBlAGwAAAACADAAAAAcAEEAbgBUA"
+"HIAaQBwADIAQQBkAGMAVQBuAGkAdAAAAAIAMQAAABoAQQBuAFQAcgBpAHAAMgBFAG4AYQBiAGwAZQ"
+"AAAAIAMAAAABoAQQBuAFQAcgBpAHAAMgBTAGkAZwBuAGEAbAAAAAIAMQAAACgAQQBuAFQAcgBpAHA"
+"AMgBUAGgAcgBlAHMAaABvAGwAZABIAGkAZwBoAAAAAgAwAAAAJgBBAG4AVAByAGkAcAAyAFQAaABy"
+"AGUAcwBoAG8AbABkAEwAbwB3AAAAAgAwAAAAIgBBAG4AVAByAGkAcAAzAEEAZABjAEMAaABhAG4Ab"
+"gBlAGwAAAACADAAAAAcAEEAbgBUAHIAaQBwADMAQQBkAGMAVQBuAGkAdAAAAAIAMQAAABoAQQBuAF"
+"QAcgBpAHAAMwBFAG4AYQBiAGwAZQAAAAIAMAAAABoAQQBuAFQAcgBpAHAAMwBTAGkAZwBuAGEAbAA"
+"AAAIAMQAAACgAQQBuAFQAcgBpAHAAMwBUAGgAcgBlAHMAaABvAGwAZABIAGkAZwBoAAAAAgAwAAAA"
+"JgBBAG4AVAByAGkAcAAzAFQAaAByAGUAcwBoAG8AbABkAEwAbwB3AAAAAgAwAAAAIgBBAG4AVAByA"
+"GkAcAA0AEEAZABjAEMAaABhAG4AbgBlAGwAAAACADAAAAAcAEEAbgBUAHIAaQBwADQAQQBkAGMAVQ"
+"BuAGkAdAAAAAIAMQAAABoAQQBuAFQAcgBpAHAANABFAG4AYQBiAGwAZQAAAAIAMAAAABoAQQBuAFQ"
+"AcgBpAHAANABTAGkAZwBuAGEAbAAAAAIAMQAAACgAQQBuAFQAcgBpAHAANABUAGgAcgBlAHMAaABv"
+"AGwAZABIAGkAZwBoAAAAAgAwAAAAJgBBAG4AVAByAGkAcAA0AFQAaAByAGUAcwBoAG8AbABkAEwAb"
+"wB3AAAAAgAwAAAAGgBFAFgAVABFAFIATgBBAEwAXwBNAE8ARABFAAAAAgAxAAAANABFAHgAdABlAH"
+"IAbgBhAGwAQwBsAG8AYwBrAEkAcwBTAGkAbgBnAGwAZQBFAG4AZABlAGQAAAACADAAAAAiAEwAaQB"
+"uAGsAZQByAEMAbwBtAG0AYQBuAGQARgBpAGwAZQAAAAAAAAAUAFAAdwBtADEAMABBAEcAcABpAG8A"
+"AAAEADEAOAAAABQAUAB3AG0AMQAwAEIARwBwAGkAbwAAAAQAMQA5AAAAFgBQAHcAbQAxADAARwBwA"
+"GkAbwBFAG4AAAACADAAAAAUAFAAdwBtADEAMQBBAEcAcABpAG8AAAAEADIAMAAAABQAUAB3AG0AMQ"
+"AxAEIARwBwAGkAbwAAAAQAMgAxAAAAFgBQAHcAbQAxADEARwBwAGkAbwBFAG4AAAACADAAAAAUAFA"
+"AdwBtADEAMgBBAEcAcABpAG8AAAAEADIAMgAAABQAUAB3AG0AMQAyAEIARwBwAGkAbwAAAAQAMgAz"
+"AAAAFgBQAHcAbQAxADIARwBwAGkAbwBFAG4AAAACADAAAAASAFAAdwBtADEAQQBHAHAAaQBvAAAAA"
+"gAwAAAAEgBQAHcAbQAxAEIARwBwAGkAbwAAAAIAMQAAABQAUAB3AG0AMQBHAHAAaQBvAEUAbgAAAA"
+"IAMQAAABIAUAB3AG0AMgBBAEcAcABpAG8AAAACADIAAAASAFAAdwBtADIAQgBHAHAAaQBvAAAAAgA"
+"zAAAAFABQAHcAbQAyAEcAcABpAG8ARQBuAAAAAgAwAAAAEgBQAHcAbQAzAEEARwBwAGkAbwAAAAIA"
+"NAAAABIAUAB3AG0AMwBCAEcAcABpAG8AAAACADUAAAAUAFAAdwBtADMARwBwAGkAbwBFAG4AAAACA"
+"DAAAAASAFAAdwBtADQAQQBHAHAAaQBvAAAAAgA2AAAAEgBQAHcAbQA0AEIARwBwAGkAbwAAAAIANw"
+"AAABQAUAB3AG0ANABHAHAAaQBvAEUAbgAAAAIAMAAAABIAUAB3AG0ANQBBAEcAcABpAG8AAAACADg"
+"AAAASAFAAdwBtADUAQgBHAHAAaQBvAAAAAgA5AAAAFABQAHcAbQA1AEcAcABpAG8ARQBuAAAAAgAw"
+"AAAAEgBQAHcAbQA2AEEARwBwAGkAbwAAAAQAMQAwAAAAEgBQAHcAbQA2AEIARwBwAGkAbwAAAAQAM"
+"QAxAAAAFABQAHcAbQA2AEcAcABpAG8ARQBuAAAAAgAwAAAAEgBQAHcAbQA3AEEARwBwAGkAbwAAAA"
+"QAMQAyAAAAEgBQAHcAbQA3AEIARwBwAGkAbwAAAAQAMQAzAAAAFABQAHcAbQA3AEcAcABpAG8ARQB"
+"uAAAAAgAwAAAAEgBQAHcAbQA4AEEARwBwAGkAbwAAAAQAMQA0AAAAEgBQAHcAbQA4AEIARwBwAGkA"
+"bwAAAAQAMQA1AAAAFABQAHcAbQA4AEcAcABpAG8ARQBuAAAAAgAwAAAAEgBQAHcAbQA5AEEARwBwA"
+"GkAbwAAAAQAMQA2AAAAEgBQAHcAbQA5AEIARwBwAGkAbwAAAAQAMQA3AAAAFABQAHcAbQA5AEcAcA"
+"BpAG8ARQBuAAAAAgAwAAAAIABTAGEAbQBwAGwAZQBUAGkAbQBlAFIAZQBsAFQAbwBsAAAABAAxADA"
+"AAAAYAFMAZQByAGkAYQBsAE4AdQBtAGIAZQByAAAAAAAAACoAUwBlAHIAaQBhAGwATgB1AG0AYgBl"
+"AHIAUwBwAGUAYwBpAGYAaQBlAGQAAAACADAAAAAaAFQAQQBSAEcARQBUAF8ARABFAFYASQBDAEUAA"
+"AAUADAAfABDAE8ATQA0AHwAMAB8ADAAAAASAFQAegAxAEUAbgBhAGIAbABlAAAAAgAwAAAADgBUAH"
+"oAMQBHAHAAaQBvAAAAAgAwAAAAEgBUAHoAMgBFAG4AYQBiAGwAZQAAAAIAMAAAAA4AVAB6ADIARwB"
+"wAGkAbwAAAAIAMAAAABIAVAB6ADMARQBuAGEAYgBsAGUAAAACADAAAAAOAFQAegAzAEcAcABpAG8A"
+"AAACADAAAABKAFUAUwBFAF8ARABBAFQAQQBfAFQAWQBQAEUAUwBfAEYATwBSAF8AVABVAE4AQQBCA"
+"EwARQBfAFAAQQBSAEEATQBFAFQARQBSAFMAAAACADEAAAA0AFUAUwBFAF8AUwBUAEEAUgBUAF8AVA"
+"BJAE0ARQBfAEkATgBfAEkATgBJAFQAXwBGAEMATgAAAAIAMAAAAA4AVgByAGUAZgBBAGQAYwAAAAY"
+"AMwAuADMAAAAYAFYAcgBlAGYAQwBvAG0AYgBvAEIAbwB4AAAAAgAxAAAACgBiAG8AYQByAGQAAAAC"
+"ADIAAAAWAGIAdQBpAGwAZABDAG8AbgBmAGkAZwAAAAIAMQAAAAgAYwBoAGkAcAAAAAIAMQAAABIAZ"
+"QB4AHQAQwBsAGsATQBIAHoAAAAEADIANQAAACIAZQB4AHQATQBvAGQAZQBCAHUAZgBmAGUAcgBTAG"
+"kAegBlAAAACAAxADAAMAAwAAAAHABlAHgAdABNAG8AZABlAFMAYwBpAFAAaQBuAHMAAAAOAFsAMgA"
+"4ACwAMgA5AF0AAAAOAGcAZQBuAE8AbgBsAHkAAAACADIAAAAUAGkAbgBzAHQAYQBsAGwARABpAHIA"
+"AAAAAAAAEgBzAHkAcwBDAGwAawBNAEgAegAAAAQANQAwAAAAFgB0AGEAcwBrAEYAcgBlAHEAVABvA"
+"GwAAAACADEAAAAYAHUAbgBpAGYAbABhAHMAaABGAGkAbABlAAAAAAAAABIAdQBzAGUASQBuAHQATw"
+"BzAGMAAAACADEAAAAQAFQASQAyADgAUAA2ADUAeAAAAGsAAAAiAEEAbgBUAHIAaQBwADEAQQBkAGM"
+"AQwBoAGEAbgBuAGUAbAAAAAIAMAAAABwAQQBuAFQAcgBpAHAAMQBBAGQAYwBVAG4AaQB0AAAAAgAx"
+"AAAAGgBBAG4AVAByAGkAcAAxAEUAbgBhAGIAbABlAAAAAgAwAAAAGgBBAG4AVAByAGkAcAAxAFMAa"
+"QBnAG4AYQBsAAAAAgAxAAAAKABBAG4AVAByAGkAcAAxAFQAaAByAGUAcwBoAG8AbABkAEgAaQBnAG"
+"gAAAACADAAAAAmAEEAbgBUAHIAaQBwADEAVABoAHIAZQBzAGgAbwBsAGQATABvAHcAAAACADAAAAA"
+"iAEEAbgBUAHIAaQBwADIAQQBkAGMAQwBoAGEAbgBuAGUAbAAAAAIAMAAAABwAQQBuAFQAcgBpAHAA"
+"MgBBAGQAYwBVAG4AaQB0AAAAAgAxAAAAGgBBAG4AVAByAGkAcAAyAEUAbgBhAGIAbABlAAAAAgAwA"
+"AAAGgBBAG4AVAByAGkAcAAyAFMAaQBnAG4AYQBsAAAAAgAxAAAAKABBAG4AVAByAGkAcAAyAFQAaA"
+"ByAGUAcwBoAG8AbABkAEgAaQBnAGgAAAACADAAAAAmAEEAbgBUAHIAaQBwADIAVABoAHIAZQBzAGg"
+"AbwBsAGQATABvAHcAAAACADAAAAAiAEEAbgBUAHIAaQBwADMAQQBkAGMAQwBoAGEAbgBuAGUAbAAA"
+"AAIAMAAAABwAQQBuAFQAcgBpAHAAMwBBAGQAYwBVAG4AaQB0AAAAAgAxAAAAGgBBAG4AVAByAGkAc"
+"AAzAEUAbgBhAGIAbABlAAAAAgAwAAAAGgBBAG4AVAByAGkAcAAzAFMAaQBnAG4AYQBsAAAAAgAxAA"
+"AAKABBAG4AVAByAGkAcAAzAFQAaAByAGUAcwBoAG8AbABkAEgAaQBnAGgAAAACADAAAAAmAEEAbgB"
+"UAHIAaQBwADMAVABoAHIAZQBzAGgAbwBsAGQATABvAHcAAAACADAAAAAiAEEAbgBUAHIAaQBwADQA"
+"QQBkAGMAQwBoAGEAbgBuAGUAbAAAAAIAMAAAABwAQQBuAFQAcgBpAHAANABBAGQAYwBVAG4AaQB0A"
+"AAAAgAxAAAAGgBBAG4AVAByAGkAcAA0AEUAbgBhAGIAbABlAAAAAgAwAAAAGgBBAG4AVAByAGkAcA"
+"A0AFMAaQBnAG4AYQBsAAAAAgAxAAAAKABBAG4AVAByAGkAcAA0AFQAaAByAGUAcwBoAG8AbABkAEg"
+"AaQBnAGgAAAACADAAAAAmAEEAbgBUAHIAaQBwADQAVABoAHIAZQBzAGgAbwBsAGQATABvAHcAAAAC"
+"ADAAAAAaAEUAWABUAEUAUgBOAEEATABfAE0ATwBEAEUAAAACADIAAAAiAEwAaQBuAGsAZQByAEMAb"
+"wBtAG0AYQBuAGQARgBpAGwAZQAAAAAAAAAUAFAAdwBtADEAMABBAEcAcABpAG8AAAAEADEAOAAAAB"
+"QAUAB3AG0AMQAwAEIARwBwAGkAbwAAAAQAMQA5AAAAFgBQAHcAbQAxADAARwBwAGkAbwBFAG4AAAA"
+"CADAAAAAUAFAAdwBtADEAMQBBAEcAcABpAG8AAAAEADIAMAAAABQAUAB3AG0AMQAxAEIARwBwAGkA"
+"bwAAAAQAMgAxAAAAFgBQAHcAbQAxADEARwBwAGkAbwBFAG4AAAACADAAAAAUAFAAdwBtADEAMgBBA"
+"EcAcABpAG8AAAAEADIAMgAAABQAUAB3AG0AMQAyAEIARwBwAGkAbwAAAAQAMgAzAAAAFgBQAHcAbQ"
+"AxADIARwBwAGkAbwBFAG4AAAACADAAAAAUAFAAdwBtADEAMwBBAEcAcABpAG8AAAAEADIANAAAABQ"
+"AUAB3AG0AMQAzAEIARwBwAGkAbwAAAAQAMgA1AAAAFgBQAHcAbQAxADMARwBwAGkAbwBFAG4AAAAC"
+"ADAAAAAUAFAAdwBtADEANABBAEcAcABpAG8AAAAEADIANgAAABQAUAB3AG0AMQA0AEIARwBwAGkAb"
+"wAAAAQAMgA3AAAAFgBQAHcAbQAxADQARwBwAGkAbwBFAG4AAAACADAAAAAUAFAAdwBtADEANQBBAE"
+"cAcABpAG8AAAAEADIAOAAAABQAUAB3AG0AMQA1AEIARwBwAGkAbwAAAAQAMgA5AAAAFgBQAHcAbQA"
+"xADUARwBwAGkAbwBFAG4AAAACADAAAAAUAFAAdwBtADEANgBBAEcAcABpAG8AAAAEADMAMAAAABQA"
+"UAB3AG0AMQA2AEIARwBwAGkAbwAAAAQAMwAxAAAAFgBQAHcAbQAxADYARwBwAGkAbwBFAG4AAAACA"
+"DAAAAAUAFAAdwBtADEANwBBAEcAcABpAG8AAAAEADMAMgAAABQAUAB3AG0AMQA3AEIARwBwAGkAbw"
+"AAAAQAMwAzAAAAFgBQAHcAbQAxADcARwBwAGkAbwBFAG4AAAACADAAAAAUAFAAdwBtADEAOABBAEc"
+"AcABpAG8AAAAEADMANAAAABQAUAB3AG0AMQA4AEIARwBwAGkAbwAAAAQAMwA1AAAAFgBQAHcAbQAx"
+"ADgARwBwAGkAbwBFAG4AAAACADAAAAASAFAAdwBtADEAQQBHAHAAaQBvAAAAAgAwAAAAEgBQAHcAb"
+"QAxAEIARwBwAGkAbwAAAAIAMQAAABQAUAB3AG0AMQBHAHAAaQBvAEUAbgAAAAIAMQAAABIAUAB3AG"
+"0AMgBBAEcAcABpAG8AAAACADIAAAASAFAAdwBtADIAQgBHAHAAaQBvAAAAAgAzAAAAFABQAHcAbQA"
+"yAEcAcABpAG8ARQBuAAAAAgAwAAAAEgBQAHcAbQAzAEEARwBwAGkAbwAAAAIANAAAABIAUAB3AG0A"
+"MwBCAEcAcABpAG8AAAACADUAAAAUAFAAdwBtADMARwBwAGkAbwBFAG4AAAACADAAAAASAFAAdwBtA"
+"DQAQQBHAHAAaQBvAAAAAgA2AAAAEgBQAHcAbQA0AEIARwBwAGkAbwAAAAIANwAAABQAUAB3AG0ANA"
+"BHAHAAaQBvAEUAbgAAAAIAMAAAABIAUAB3AG0ANQBBAEcAcABpAG8AAAACADgAAAASAFAAdwBtADU"
+"AQgBHAHAAaQBvAAAAAgA5AAAAFABQAHcAbQA1AEcAcABpAG8ARQBuAAAAAgAwAAAAEgBQAHcAbQA2"
+"AEEARwBwAGkAbwAAAAQAMQAwAAAAEgBQAHcAbQA2AEIARwBwAGkAbwAAAAQAMQAxAAAAFABQAHcAb"
+"QA2AEcAcABpAG8ARQBuAAAAAgAwAAAAEgBQAHcAbQA3AEEARwBwAGkAbwAAAAQAMQAyAAAAEgBQAH"
+"cAbQA3AEIARwBwAGkAbwAAAAQAMQAzAAAAFABQAHcAbQA3AEcAcABpAG8ARQBuAAAAAgAxAAAAEgB"
+"QAHcAbQA4AEEARwBwAGkAbwAAAAQAMQA0AAAAEgBQAHcAbQA4AEIARwBwAGkAbwAAAAQAMQA1AAAA"
+"FABQAHcAbQA4AEcAcABpAG8ARQBuAAAAAgAwAAAAEgBQAHcAbQA5AEEARwBwAGkAbwAAAAQAMQA2A"
+"AAAEgBQAHcAbQA5AEIARwBwAGkAbwAAAAQAMQA3AAAAFABQAHcAbQA5AEcAcABpAG8ARQBuAAAAAg"
+"AwAAAAIABTAGEAbQBwAGwAZQBUAGkAbQBlAFIAZQBsAFQAbwBsAAAABAAxADAAAAAYAFMAZQByAGk"
+"AYQBsAE4AdQBtAGIAZQByAAAAAAAAACoAUwBlAHIAaQBhAGwATgB1AG0AYgBlAHIAUwBwAGUAYwBp"
+"AGYAaQBlAGQAAAACADAAAAAaAFQAQQBSAEcARQBUAF8ARABFAFYASQBDAEUAAAAiADUAfABsAG8AY"
+"wBhAGwAaABvAHMAdAB8AC0AMQB8AC0AMQAAABIAVAB6ADEARQBuAGEAYgBsAGUAAAACADAAAAAOAF"
+"QAegAxAEcAcABpAG8AAAACADAAAAASAFQAegAyAEUAbgBhAGIAbABlAAAAAgAwAAAADgBUAHoAMgB"
+"HAHAAaQBvAAAAAgAwAAAAEgBUAHoAMwBFAG4AYQBiAGwAZQAAAAIAMAAAAA4AVAB6ADMARwBwAGkA"
+"bwAAAAIAMAAAAEoAVQBTAEUAXwBEAEEAVABBAF8AVABZAFAARQBTAF8ARgBPAFIAXwBUAFUATgBBA"
+"EIATABFAF8AUABBAFIAQQBNAEUAVABFAFIAUwAAAAIAMQAAADQAVQBTAEUAXwBTAFQAQQBSAFQAXw"
+"BUAEkATQBFAF8ASQBOAF8ASQBOAEkAVABfAEYAQwBOAAAAAgAwAAAADgBWAHIAZQBmAEEAZABjAAA"
+"ABgAzAC4AMAAAABgAVgByAGUAZgBDAG8AbQBiAG8AQgBvAHgAAAACADMAAAAKAGIAbwBhAHIAZAAA"
+"AAIAMgAAABYAYgB1AGkAbABkAEMAbwBuAGYAaQBnAAAAAgAxAAAACABjAGgAaQBwAAAAAgAxAAAAE"
+"gBlAHgAdABDAGwAawBNAEgAegAAAAQAMgA1AAAAIgBlAHgAdABNAG8AZABlAEIAdQBmAGYAZQByAF"
+"MAaQB6AGUAAAAIADEAMAAwADAAAAAcAGUAeAB0AE0AbwBkAGUAUwBjAGkAUABpAG4AcwAAAA4AWwA"
+"0ADMALAA0ADIAXQAAAA4AZwBlAG4ATwBuAGwAeQAAAAIAMgAAABQAaQBuAHMAdABhAGwAbABEAGkA"
+"cgAAAAAAAAAcAGkAbgBzAHQAYQBsAGwARABpAHIAQwBwAHUAMgAAAAAAAAASAHMAeQBzAEMAbABrA"
+"E0ASAB6AAAABgAyADAAMAAAABYAdABhAHMAawBGAHIAZQBxAFQAbwBsAAAAAgAxAAAAGAB1AG4AaQ"
+"BmAGwAYQBzAGgARgBpAGwAZQAAAAAAAAASAHUAcwBlAEkAbgB0AE8AcwBjAAAAAgAxAAAAEABUAEk"
+"AMgA5AEgAOAA1AHgAAABsAAAAIgBBAG4AVAByAGkAcAAxAEEAZABjAEMAaABhAG4AbgBlAGwAAAAC"
+"ADAAAAAcAEEAbgBUAHIAaQBwADEAQQBkAGMAVQBuAGkAdAAAAAIAMQAAABoAQQBuAFQAcgBpAHAAM"
+"QBFAG4AYQBiAGwAZQAAAAIAMAAAABoAQQBuAFQAcgBpAHAAMQBTAGkAZwBuAGEAbAAAAAIAMQAAAC"
+"gAQQBuAFQAcgBpAHAAMQBUAGgAcgBlAHMAaABvAGwAZABIAGkAZwBoAAAAAgAwAAAAJgBBAG4AVAB"
+"yAGkAcAAxAFQAaAByAGUAcwBoAG8AbABkAEwAbwB3AAAAAgAwAAAAIgBBAG4AVAByAGkAcAAyAEEA"
+"ZABjAEMAaABhAG4AbgBlAGwAAAACADAAAAAcAEEAbgBUAHIAaQBwADIAQQBkAGMAVQBuAGkAdAAAA"
+"AIAMQAAABoAQQBuAFQAcgBpAHAAMgBFAG4AYQBiAGwAZQAAAAIAMAAAABoAQQBuAFQAcgBpAHAAMg"
+"BTAGkAZwBuAGEAbAAAAAIAMQAAACgAQQBuAFQAcgBpAHAAMgBUAGgAcgBlAHMAaABvAGwAZABIAGk"
+"AZwBoAAAAAgAwAAAAJgBBAG4AVAByAGkAcAAyAFQAaAByAGUAcwBoAG8AbABkAEwAbwB3AAAAAgAw"
+"AAAAIgBBAG4AVAByAGkAcAAzAEEAZABjAEMAaABhAG4AbgBlAGwAAAACADAAAAAcAEEAbgBUAHIAa"
+"QBwADMAQQBkAGMAVQBuAGkAdAAAAAIAMQAAABoAQQBuAFQAcgBpAHAAMwBFAG4AYQBiAGwAZQAAAA"
+"IAMAAAABoAQQBuAFQAcgBpAHAAMwBTAGkAZwBuAGEAbAAAAAIAMQAAACgAQQBuAFQAcgBpAHAAMwB"
+"UAGgAcgBlAHMAaABvAGwAZABIAGkAZwBoAAAAAgAwAAAAJgBBAG4AVAByAGkAcAAzAFQAaAByAGUA"
+"cwBoAG8AbABkAEwAbwB3AAAAAgAwAAAAIgBBAG4AVAByAGkAcAA0AEEAZABjAEMAaABhAG4AbgBlA"
+"GwAAAACADAAAAAcAEEAbgBUAHIAaQBwADQAQQBkAGMAVQBuAGkAdAAAAAIAMQAAABoAQQBuAFQAcg"
+"BpAHAANABFAG4AYQBiAGwAZQAAAAIAMAAAABoAQQBuAFQAcgBpAHAANABTAGkAZwBuAGEAbAAAAAI"
+"AMQAAACgAQQBuAFQAcgBpAHAANABUAGgAcgBlAHMAaABvAGwAZABIAGkAZwBoAAAAAgAwAAAAJgBB"
+"AG4AVAByAGkAcAA0AFQAaAByAGUAcwBoAG8AbABkAEwAbwB3AAAAAgAwAAAAGgBFAFgAVABFAFIAT"
+"gBBAEwAXwBNAE8ARABFAAAAAgAwAAAANABFAHgAdABlAHIAbgBhAGwAQwBsAG8AYwBrAEkAcwBTAG"
+"kAbgBnAGwAZQBFAG4AZABlAGQAAAACADAAAAAiAEwAaQBuAGsAZQByAEMAbwBtAG0AYQBuAGQARgB"
+"pAGwAZQAAAAAAAAAUAFAAdwBtADEAMABBAEcAcABpAG8AAAAEADEAOAAAABQAUAB3AG0AMQAwAEIA"
+"RwBwAGkAbwAAAAQAMQA5AAAAFgBQAHcAbQAxADAARwBwAGkAbwBFAG4AAAACADAAAAAUAFAAdwBtA"
+"DEAMQBBAEcAcABpAG8AAAAEADIAMAAAABQAUAB3AG0AMQAxAEIARwBwAGkAbwAAAAQAMgAxAAAAFg"
+"BQAHcAbQAxADEARwBwAGkAbwBFAG4AAAACADAAAAAUAFAAdwBtADEAMgBBAEcAcABpAG8AAAAEADI"
+"AMgAAABQAUAB3AG0AMQAyAEIARwBwAGkAbwAAAAQAMgAzAAAAFgBQAHcAbQAxADIARwBwAGkAbwBF"
+"AG4AAAACADAAAAAUAFAAdwBtADEAMwBBAEcAcABpAG8AAAAEADIANAAAABQAUAB3AG0AMQAzAEIAR"
+"wBwAGkAbwAAAAQAMgA1AAAAFgBQAHcAbQAxADMARwBwAGkAbwBFAG4AAAACADAAAAAUAFAAdwBtAD"
+"EANABBAEcAcABpAG8AAAAEADIANgAAABQAUAB3AG0AMQA0AEIARwBwAGkAbwAAAAQAMgA3AAAAFgB"
+"QAHcAbQAxADQARwBwAGkAbwBFAG4AAAACADAAAAAUAFAAdwBtADEANQBBAEcAcABpAG8AAAAEADIA"
+"OAAAABQAUAB3AG0AMQA1AEIARwBwAGkAbwAAAAQAMgA5AAAAFgBQAHcAbQAxADUARwBwAGkAbwBFA"
+"G4AAAACADAAAAAUAFAAdwBtADEANgBBAEcAcABpAG8AAAAEADMAMAAAABQAUAB3AG0AMQA2AEIARw"
+"BwAGkAbwAAAAQAMwAxAAAAFgBQAHcAbQAxADYARwBwAGkAbwBFAG4AAAACADAAAAAUAFAAdwBtADE"
+"ANwBBAEcAcABpAG8AAAAEADMAMgAAABQAUAB3AG0AMQA3AEIARwBwAGkAbwAAAAQAMwAzAAAAFgBQ"
+"AHcAbQAxADcARwBwAGkAbwBFAG4AAAACADAAAAAUAFAAdwBtADEAOABBAEcAcABpAG8AAAAEADMAN"
+"AAAABQAUAB3AG0AMQA4AEIARwBwAGkAbwAAAAQAMwA1AAAAFgBQAHcAbQAxADgARwBwAGkAbwBFAG"
+"4AAAACADAAAAASAFAAdwBtADEAQQBHAHAAaQBvAAAAAgAwAAAAEgBQAHcAbQAxAEIARwBwAGkAbwA"
+"AAAIAMQAAABQAUAB3AG0AMQBHAHAAaQBvAEUAbgAAAAIAMAAAABIAUAB3AG0AMgBBAEcAcABpAG8A"
+"AAACADIAAAASAFAAdwBtADIAQgBHAHAAaQBvAAAAAgAzAAAAFABQAHcAbQAyAEcAcABpAG8ARQBuA"
+"AAAAgAwAAAAEgBQAHcAbQAzAEEARwBwAGkAbwAAAAIANAAAABIAUAB3AG0AMwBCAEcAcABpAG8AAA"
+"ACADUAAAAUAFAAdwBtADMARwBwAGkAbwBFAG4AAAACADAAAAASAFAAdwBtADQAQQBHAHAAaQBvAAA"
+"AAgA2AAAAEgBQAHcAbQA0AEIARwBwAGkAbwAAAAIANwAAABQAUAB3AG0ANABHAHAAaQBvAEUAbgAA"
+"AAIAMAAAABIAUAB3AG0ANQBBAEcAcABpAG8AAAACADgAAAASAFAAdwBtADUAQgBHAHAAaQBvAAAAA"
+"gA5AAAAFABQAHcAbQA1AEcAcABpAG8ARQBuAAAAAgAwAAAAEgBQAHcAbQA2AEEARwBwAGkAbwAAAA"
+"QAMQAwAAAAEgBQAHcAbQA2AEIARwBwAGkAbwAAAAQAMQAxAAAAFABQAHcAbQA2AEcAcABpAG8ARQB"
+"uAAAAAgAwAAAAEgBQAHcAbQA3AEEARwBwAGkAbwAAAAQAMQAyAAAAEgBQAHcAbQA3AEIARwBwAGkA"
+"bwAAAAQAMQAzAAAAFABQAHcAbQA3AEcAcABpAG8ARQBuAAAAAgAwAAAAEgBQAHcAbQA4AEEARwBwA"
+"GkAbwAAAAQAMQA0AAAAEgBQAHcAbQA4AEIARwBwAGkAbwAAAAQAMQA1AAAAFABQAHcAbQA4AEcAcA"
+"BpAG8ARQBuAAAAAgAwAAAAEgBQAHcAbQA5AEEARwBwAGkAbwAAAAQAMQA2AAAAEgBQAHcAbQA5AEI"
+"ARwBwAGkAbwAAAAQAMQA3AAAAFABQAHcAbQA5AEcAcABpAG8ARQBuAAAAAgAwAAAAIABTAGEAbQBw"
+"AGwAZQBUAGkAbQBlAFIAZQBsAFQAbwBsAAAABAAxADAAAAAYAFMAZQByAGkAYQBsAE4AdQBtAGIAZ"
+"QByAAAAAAAAACoAUwBlAHIAaQBhAGwATgB1AG0AYgBlAHIAUwBwAGUAYwBpAGYAaQBlAGQAAAACAD"
+"AAAAAaAFQAQQBSAEcARQBUAF8ARABFAFYASQBDAEX/////AAAAEgBUAHoAMQBFAG4AYQBiAGwAZQA"
+"AAAIAMAAAAA4AVAB6ADEARwBwAGkAbwAAAAIAMAAAABIAVAB6ADIARQBuAGEAYgBsAGUAAAACADAA"
+"AAAOAFQAegAyAEcAcABpAG8AAAACADAAAAASAFQAegAzAEUAbgBhAGIAbABlAAAAAgAwAAAADgBUA"
+"HoAMwBHAHAAaQBvAAAAAgAwAAAASgBVAFMARQBfAEQAQQBUAEEAXwBUAFkAUABFAFMAXwBGAE8AUg"
+"BfAFQAVQBOAEEAQgBMAEUAXwBQAEEAUgBBAE0ARQBUAEUAUgBTAAAAAgAxAAAANABVAFMARQBfAFM"
+"AVABBAFIAVABfAFQASQBNAEUAXwBJAE4AXwBJAE4ASQBUAF8ARgBDAE4AAAACADAAAAAOAFYAcgBl"
+"AGYAQQBkAGMAAAAGADMALgAwAAAAGABWAHIAZQBmAEMAbwBtAGIAbwBCAG8AeAAAAAIAMwAAAAoAY"
+"gBvAGEAcgBkAAAAAgAxAAAAFgBiAHUAaQBsAGQAQwBvAG4AZgBpAGcAAAACADEAAAAIAGMAaABpAH"
+"AAAAACADEAAAASAGUAeAB0AEMAbABrAE0ASAB6AAAABAAyADAAAAAiAGUAeAB0AE0AbwBkAGUAQgB"
+"1AGYAZgBlAHIAUwBpAHoAZQAAAAgAMQAwADAAMAAAABwAZQB4AHQATQBvAGQAZQBTAGMAaQBQAGkA"
+"bgBzAAAADgBbADQAMwAsADQAMgBdAAAADgBnAGUAbgBPAG4AbAB5AAAAAgAyAAAAFABpAG4AcwB0A"
+"GEAbABsAEQAaQByAAAAAAAAABwAaQBuAHMAdABhAGwAbABEAGkAcgBDAHAAdQAzAAAAAAAAABIAcw"
+"B5AHMAQwBsAGsATQBIAHoAAAAGADIAMAAwAAAAFgB0AGEAcwBrAEYAcgBlAHEAVABvAGwAAAACADE"
+"AAAAYAHUAbgBpAGYAbABhAHMAaABGAGkAbABlAAAAAAAAABIAdQBzAGUASQBuAHQATwBzAGMAAAAC"
+"ADE="
+  ExtendedMatrixPrecision "1"
+  MatrixSignificanceCheck "2"
+  RemoveUnusedStateSpaceOutputs "2"
+  EnableStateSpaceSplitting "2"
+  DisplayStateSpaceSplitting "1"
+  DiscretizationMethod "2"
+  ExternalModeSettings "AAAAfwAAAAAYQ29kZUdlblRhcmdldDo6U2V0dGluZ3MAAAAABwAAAB"
+"QARABlAGMAaQBtAGEAdABpAG8AbgAAAAIAMQAAABQATgB1AG0AUwBhAG0AcABsAGUAcwAAAAgAOAA"
+"xADkAMgAAABYAUgBlAGYAcgBlAHMAaABSAGEAdABlAAAABAAyADAAAAAWAFMAZQBuAHMAaQB0AGkA"
+"dgBpAHQAeQAAAAIAMAAAABwAVAByAGkAZwBnAGUAcgBDAGgAYQBuAG4AZQBsAAAABAAtADEAAAAYA"
+"FQAcgBpAGcAZwBlAHIARABlAGwAYQB5AAAAAgAwAAAAGABUAHIAaQBnAGcAZQByAFYAYQBsAHUAZQ"
+"AAAAIAMA=="
+  AlgebraicLoopMethod "1"
+  AlgebraicLoopTolerance "1e-6"
+  ScriptsDialogGeometry ""
+  ScriptsDialogSplitterPos "0"
+  MixedSignalSolverBypassOperatingPoint "1"
+  MixedSignalSolverInitialConditions "2"
+  MixedSignalSolverMaxNewtonIterations "25"
+  MixedSignalSolverNumThreads "-1"
+  OperatingPointMaxNewtonIterations "50"
+  OperatingPointRelativeNewtonTolerance "1e-3"
+  OperatingPointAbsoluteNewtonTolerance "1e-12"
+  OperatingPointNodalVoltageNewtonTolerance "1e-6"
+  SpiceTemperature "27"
+  SpiceGMin     "0"
+  SpiceInductorRPar "0"
+  SpiceInductorRSer "0"
+  SpiceCapacitorGPar "0"
+  SpiceCapacitorRSer "0"
+  NetlistParserDetails "2"
+  InvalidNetlistFunctionEvaluationMsg "1"
+  IncompatibleInitialConditionMsg "2"
+  Schematic {
+    Location      [40, 40; 900, 780]
+    ZoomFactor    1.0
+    SliderPosition [0, 0]
+    ShowBrowser   off
+    BrowserWidth  158
+    Component {
+      Type          Reference
+      SrcComponent  "TIC2000_Lib/PWM"
+      Name          "ADC_Trigger_PWM"
+      Show          on
+      Position      [160, 340]
+      Direction     up
+      Flipped       off
+      LabelPosition south
+      Frame         [-30, -50; 30, 50]
+      Parameter {
+        Variable      "PwmUnit"
+        Value         "[1]"
+        Show          off
+      }
+      Parameter {
+        Variable      "CarrierType"
+        Value         "2"
+        Show          off
+      }
+      Parameter {
+        Variable      "CarrierFreq"
+        Value         "fsw"
+        Show          off
+      }
+      Parameter {
+        Variable      "CarrierFreqTol"
+        Value         "1"
+        Show          off
+      }
+      Parameter {
+        Variable      "Phase"
+        Value         "0"
+        Show          off
+      }
+      Parameter {
+        Variable      "OutMode"
+        Value         "1"
+        Show          off
+      }
+      Parameter {
+        Variable      "VariableDeadTime"
+        Value         "1"
+        Show          off
+      }
+      Parameter {
+        Variable      "FixedDeadTime"
+        Value         "5e-6"
+        Show          off
+      }
+      Parameter {
+        Variable      "MinDeadTime"
+        Value         "1e-6"
+        Show          off
+      }
+      Parameter {
+        Variable      "Polarity"
+        Value         "1"
+        Show          off
+      }
+      Parameter {
+        Variable      "Sequence"
+        Value         "1"
+        Show          off
+      }
+      Parameter {
+        Variable      "SequenceAq"
+        Value         "[0]"
+        Show          off
+      }
+      Parameter {
+        Variable      "ShowEnable"
+        Value         "1"
+        Show          off
+      }
+      Parameter {
+        Variable      "HighResDutyMode"
+        Value         "1"
+        Show          off
+      }
+      Parameter {
+        Variable      "HighResPrdMode"
+        Value         "1"
+        Show          off
+      }
+      Parameter {
+        Variable      "HighResDeadTimeMode"
+        Value         "1"
+        Show          off
+      }
+      Parameter {
+        Variable      "CmpShadowMode"
+        Value         "3"
+        Show          off
+      }
+      Parameter {
+        Variable      "RedShadowMode"
+        Value         "3"
+        Show          off
+      }
+      Parameter {
+        Variable      "FedShadowMode"
+        Value         "3"
+        Show          off
+      }
+      Parameter {
+        Variable      "AllowProtection"
+        Value         "1"
+        Show          off
+      }
+      Parameter {
+        Variable      "SyncSrc"
+        Value         "1"
+        Show          off
+      }
+      Parameter {
+        Variable      "SyncOut"
+        Value         "1"
+        Show          off
+      }
+      Parameter {
+        Variable      "PeripheralSyncMode"
+        Value         "1"
+        Show          off
+      }
+      Parameter {
+        Variable      "AdcTriggerMode"
+        Value         "4"
+        Show          off
+      }
+      Parameter {
+        Variable      "AdcTriggerDivider"
+        Value         ""
+        Show          off
+      }
+      Parameter {
+        Variable      "TaskTriggerMode"
+        Value         "1"
+        Show          off
+      }
+      Parameter {
+        Variable      "TaskTriggerDivider"
+        Value         ""
+        Show          off
+      }
+      Parameter {
+        Variable      "OfflinePwmTclkOrigin"
+        Value         "1"
+        Show          off
+      }
+      Parameter {
+        Variable      "OfflinePwmTclk"
+        Value         ""
+        Show          off
+      }
+      Parameter {
+        Variable      "tz1mode"
+        Value         "1"
+        Show          off
+      }
+      Parameter {
+        Variable      "tz2mode"
+        Value         "1"
+        Show          off
+      }
+      Parameter {
+        Variable      "tz3mode"
+        Value         "1"
+        Show          off
+      }
+      Parameter {
+        Variable      "TargetPortIndices"
+        Value         "1"
+        Show          off
+      }
+      Terminal {
+        Type          Input
+        Position      [-30, 0]
+        Direction     left
+      }
+      Terminal {
+        Type          EventOutput
+        Position      [34, 20]
+        Direction     right
+      }
+      Terminal {
+        Type          EventOutput
+        Position      [34, -20]
+        Direction     right
+      }
+      Terminal {
+        Type          Input
+        Position      [-30, -20]
+        Direction     left
+      }
+      Terminal {
+        Type          Input
+        Position      [-30, -30]
+        Direction     left
+      }
+      Terminal {
+        Type          Input
+        Position      [-30, 30]
+        Direction     left
+      }
+      Terminal {
+        Type          Input
+        Position      [-30, -10]
+        Direction     left
+      }
+      Terminal {
+        Type          Input
+        Position      [-30, 5]
+        Direction     left
+      }
+      Terminal {
+        Type          EventInput
+        Position      [0, -50]
+        Direction     up
+      }
+      Terminal {
+        Type          EventOutput
+        Position      [34, 0]
+        Direction     right
+      }
+      Terminal {
+        Type          Input
+        Position      [-30, -20]
+        Direction     left
+      }
+      Terminal {
+        Type          EventOutput
+        Position      [34, -35]
+        Direction     right
+      }
+    }
+    Component {
+      Type          Constant
+      Name          "Duty_0"
+      Show          on
+      Position      [65, 340]
+      Direction     right
+      Flipped       off
+      LabelPosition south
+      Frame         [-10, -10; 10, 10]
+      Parameter {
+        Variable      "Value"
+        Value         "0"
+        Show          off
+      }
+      Parameter {
+        Variable      "DataType"
+        Value         "8"
+        Show          off
+      }
+    }
+    Component {
+      Type          Reference
+      SrcComponent  "TIC2000_Lib/ADC"
+      Name          "ADC_B_VP1_CP2"
+      Show          on
+      Position      [330, 145]
+      Direction     up
+      Flipped       off
+      LabelPosition south
+      Frame         [-25, -25; 25, 25]
+      Parameter {
+        Variable      "TrigSrc"
+        Value         "2"
+        Show          off
+      }
+      Parameter {
+        Variable      "SigMode"
+        Value         "1"
+        Show          off
+      }
+      Parameter {
+        Variable      "AdcUnit"
+        Value         "2"
+        Show          off
+      }
+      Parameter {
+        Variable      "Input"
+        Value         "[2, 0]"
+        Show          off
+      }
+      Parameter {
+        Variable      "Scale"
+        Value         "[K_vp1, K_cp2]"
+        Show          off
+      }
+      Parameter {
+        Variable      "Offset"
+        Value         "[O_vp1, O_cp2]"
+        Show          off
+      }
+      Parameter {
+        Variable      "AcqTimeSel"
+        Value         "1"
+        Show          off
+      }
+      Parameter {
+        Variable      "AcqTime"
+        Value         "0"
+        Show          off
+      }
+      Parameter {
+        Variable      "BitRes"
+        Value         ""
+        Show          off
+      }
+      Parameter {
+        Variable      "VoltageRef"
+        Value         ""
+        Show          off
+      }
+      Parameter {
+        Variable      "TargetPortIndices"
+        Value         "2"
+        Show          off
+      }
+      Terminal {
+        Type          Output
+        Position      [29, 0]
+        Direction     right
+      }
+      Terminal {
+        Type          EventOutput
+        Position      [29, 15]
+        Direction     right
+      }
+      Terminal {
+        Type          EventInput
+        Position      [0, -25]
+        Direction     up
+      }
+    }
+    Component {
+      Type          SignalDemux
+      Name          "Demux_ADC_B"
+      Show          off
+      Position      [415, 145]
+      Direction     right
+      Flipped       off
+      LabelPosition south
+      Frame         [-3, -20; 3, 20]
+      Parameter {
+        Variable      "Width"
+        Value         "2"
+        Show          off
+      }
+    }
+    Component {
+      Type          DiscreteTransferFunction
+      Name          "VProbe1_Comp"
+      Show          on
+      Position      [530, 110]
+      Direction     right
+      Flipped       off
+      LabelPosition south
+      Parameter {
+        Variable      "Numerator"
+        Value         "b_v"
+        Show          off
+      }
+      Parameter {
+        Variable      "Denominator"
+        Value         "a_v"
+        Show          off
+      }
+      Parameter {
+        Variable      "Ts"
+        Value         "Ts_ctrl"
+        Show          off
+      }
+      Parameter {
+        Variable      "X0"
+        Value         "0"
+        Show          off
+      }
+    }
+    Component {
+      Type          Display
+      Name          "VProbe1_V"
+      Show          on
+      Position      [660, 110]
+      Direction     up
+      Flipped       off
+      LabelPosition south
+      Frame         [-25, -11; 25, 11]
+      Parameter {
+        Variable      "Notation"
+        Value         "1"
+        Show          off
+      }
+      Parameter {
+        Variable      "Precision"
+        Value         "3"
+        Show          off
+      }
+    }
+    Component {
+      Type          DiscreteTransferFunction
+      Name          "CProbe2_Comp"
+      Show          on
+      Position      [530, 180]
+      Direction     right
+      Flipped       off
+      LabelPosition south
+      Parameter {
+        Variable      "Numerator"
+        Value         "b_i"
+        Show          off
+      }
+      Parameter {
+        Variable      "Denominator"
+        Value         "a_i"
+        Show          off
+      }
+      Parameter {
+        Variable      "Ts"
+        Value         "Ts_ctrl"
+        Show          off
+      }
+      Parameter {
+        Variable      "X0"
+        Value         "0"
+        Show          off
+      }
+    }
+    Component {
+      Type          Display
+      Name          "CProbe2_A"
+      Show          on
+      Position      [660, 180]
+      Direction     up
+      Flipped       off
+      LabelPosition south
+      Frame         [-25, -11; 25, 11]
+      Parameter {
+        Variable      "Notation"
+        Value         "1"
+        Show          off
+      }
+      Parameter {
+        Variable      "Precision"
+        Value         "3"
+        Show          off
+      }
+    }
+    Component {
+      Type          Reference
+      SrcComponent  "TIC2000_Lib/ADC"
+      Name          "ADC_A_VP234_CP134"
+      Show          on
+      Position      [330, 485]
+      Direction     up
+      Flipped       off
+      LabelPosition south
+      Frame         [-25, -25; 25, 25]
+      Parameter {
+        Variable      "TrigSrc"
+        Value         "2"
+        Show          off
+      }
+      Parameter {
+        Variable      "SigMode"
+        Value         "1"
+        Show          off
+      }
+      Parameter {
+        Variable      "AdcUnit"
+        Value         "1"
+        Show          off
+      }
+      Parameter {
+        Variable      "Input"
+        Value         "[6, 11, 14, 10, 5, 4]"
+        Show          off
+      }
+      Parameter {
+        Variable      "Scale"
+        Value         "[K_vp2, K_vp3, K_vp4, K_cp1, K_cp3, K_cp4]"
+        Show          off
+      }
+      Parameter {
+        Variable      "Offset"
+        Value         "[O_vp2, O_vp3, O_vp4, O_cp1, O_cp3, O_cp4]"
+        Show          off
+      }
+      Parameter {
+        Variable      "AcqTimeSel"
+        Value         "1"
+        Show          off
+      }
+      Parameter {
+        Variable      "AcqTime"
+        Value         "0"
+        Show          off
+      }
+      Parameter {
+        Variable      "BitRes"
+        Value         ""
+        Show          off
+      }
+      Parameter {
+        Variable      "VoltageRef"
+        Value         ""
+        Show          off
+      }
+      Parameter {
+        Variable      "TargetPortIndices"
+        Value         "3"
+        Show          off
+      }
+      Terminal {
+        Type          Output
+        Position      [29, 0]
+        Direction     right
+      }
+      Terminal {
+        Type          EventOutput
+        Position      [29, 15]
+        Direction     right
+      }
+      Terminal {
+        Type          EventInput
+        Position      [0, -25]
+        Direction     up
+      }
+    }
+    Component {
+      Type          SignalDemux
+      Name          "Demux_ADC_A"
+      Show          off
+      Position      [415, 485]
+      Direction     right
+      Flipped       off
+      LabelPosition south
+      Frame         [-3, -60; 3, 60]
+      Parameter {
+        Variable      "Width"
+        Value         "6"
+        Show          off
+      }
+    }
+    Component {
+      Type          DiscreteTransferFunction
+      Name          "VProbe2_Comp"
+      Show          on
+      Position      [530, 310]
+      Direction     right
+      Flipped       off
+      LabelPosition south
+      Parameter {
+        Variable      "Numerator"
+        Value         "b_v"
+        Show          off
+      }
+      Parameter {
+        Variable      "Denominator"
+        Value         "a_v"
+        Show          off
+      }
+      Parameter {
+        Variable      "Ts"
+        Value         "Ts_ctrl"
+        Show          off
+      }
+      Parameter {
+        Variable      "X0"
+        Value         "0"
+        Show          off
+      }
+    }
+    Component {
+      Type          Display
+      Name          "VProbe2_V"
+      Show          on
+      Position      [660, 310]
+      Direction     up
+      Flipped       off
+      LabelPosition south
+      Frame         [-25, -11; 25, 11]
+      Parameter {
+        Variable      "Notation"
+        Value         "1"
+        Show          off
+      }
+      Parameter {
+        Variable      "Precision"
+        Value         "3"
+        Show          off
+      }
+    }
+    Component {
+      Type          DiscreteTransferFunction
+      Name          "VProbe3_Comp"
+      Show          on
+      Position      [530, 380]
+      Direction     right
+      Flipped       off
+      LabelPosition south
+      Parameter {
+        Variable      "Numerator"
+        Value         "b_v"
+        Show          off
+      }
+      Parameter {
+        Variable      "Denominator"
+        Value         "a_v"
+        Show          off
+      }
+      Parameter {
+        Variable      "Ts"
+        Value         "Ts_ctrl"
+        Show          off
+      }
+      Parameter {
+        Variable      "X0"
+        Value         "0"
+        Show          off
+      }
+    }
+    Component {
+      Type          Display
+      Name          "VProbe3_V"
+      Show          on
+      Position      [660, 380]
+      Direction     up
+      Flipped       off
+      LabelPosition south
+      Frame         [-25, -11; 25, 11]
+      Parameter {
+        Variable      "Notation"
+        Value         "1"
+        Show          off
+      }
+      Parameter {
+        Variable      "Precision"
+        Value         "3"
+        Show          off
+      }
+    }
+    Component {
+      Type          DiscreteTransferFunction
+      Name          "VProbe4_Comp"
+      Show          on
+      Position      [530, 450]
+      Direction     right
+      Flipped       off
+      LabelPosition south
+      Parameter {
+        Variable      "Numerator"
+        Value         "b_v"
+        Show          off
+      }
+      Parameter {
+        Variable      "Denominator"
+        Value         "a_v"
+        Show          off
+      }
+      Parameter {
+        Variable      "Ts"
+        Value         "Ts_ctrl"
+        Show          off
+      }
+      Parameter {
+        Variable      "X0"
+        Value         "0"
+        Show          off
+      }
+    }
+    Component {
+      Type          Display
+      Name          "VProbe4_V"
+      Show          on
+      Position      [660, 450]
+      Direction     up
+      Flipped       off
+      LabelPosition south
+      Frame         [-25, -11; 25, 11]
+      Parameter {
+        Variable      "Notation"
+        Value         "1"
+        Show          off
+      }
+      Parameter {
+        Variable      "Precision"
+        Value         "3"
+        Show          off
+      }
+    }
+    Component {
+      Type          DiscreteTransferFunction
+      Name          "CProbe1_Comp"
+      Show          on
+      Position      [530, 520]
+      Direction     right
+      Flipped       off
+      LabelPosition south
+      Parameter {
+        Variable      "Numerator"
+        Value         "b_i"
+        Show          off
+      }
+      Parameter {
+        Variable      "Denominator"
+        Value         "a_i"
+        Show          off
+      }
+      Parameter {
+        Variable      "Ts"
+        Value         "Ts_ctrl"
+        Show          off
+      }
+      Parameter {
+        Variable      "X0"
+        Value         "0"
+        Show          off
+      }
+    }
+    Component {
+      Type          Display
+      Name          "CProbe1_A"
+      Show          on
+      Position      [660, 520]
+      Direction     up
+      Flipped       off
+      LabelPosition south
+      Frame         [-25, -11; 25, 11]
+      Parameter {
+        Variable      "Notation"
+        Value         "1"
+        Show          off
+      }
+      Parameter {
+        Variable      "Precision"
+        Value         "3"
+        Show          off
+      }
+    }
+    Component {
+      Type          DiscreteTransferFunction
+      Name          "CProbe3_Comp"
+      Show          on
+      Position      [530, 590]
+      Direction     right
+      Flipped       off
+      LabelPosition south
+      Parameter {
+        Variable      "Numerator"
+        Value         "b_i"
+        Show          off
+      }
+      Parameter {
+        Variable      "Denominator"
+        Value         "a_i"
+        Show          off
+      }
+      Parameter {
+        Variable      "Ts"
+        Value         "Ts_ctrl"
+        Show          off
+      }
+      Parameter {
+        Variable      "X0"
+        Value         "0"
+        Show          off
+      }
+    }
+    Component {
+      Type          Display
+      Name          "CProbe3_A"
+      Show          on
+      Position      [660, 590]
+      Direction     up
+      Flipped       off
+      LabelPosition south
+      Frame         [-25, -11; 25, 11]
+      Parameter {
+        Variable      "Notation"
+        Value         "1"
+        Show          off
+      }
+      Parameter {
+        Variable      "Precision"
+        Value         "3"
+        Show          off
+      }
+    }
+    Component {
+      Type          DiscreteTransferFunction
+      Name          "CProbe4_Comp"
+      Show          on
+      Position      [530, 660]
+      Direction     right
+      Flipped       off
+      LabelPosition south
+      Parameter {
+        Variable      "Numerator"
+        Value         "b_i"
+        Show          off
+      }
+      Parameter {
+        Variable      "Denominator"
+        Value         "a_i"
+        Show          off
+      }
+      Parameter {
+        Variable      "Ts"
+        Value         "Ts_ctrl"
+        Show          off
+      }
+      Parameter {
+        Variable      "X0"
+        Value         "0"
+        Show          off
+      }
+    }
+    Component {
+      Type          Display
+      Name          "CProbe4_A"
+      Show          on
+      Position      [660, 660]
+      Direction     up
+      Flipped       off
+      LabelPosition south
+      Frame         [-25, -11; 25, 11]
+      Parameter {
+        Variable      "Notation"
+        Value         "1"
+        Show          off
+      }
+      Parameter {
+        Variable      "Precision"
+        Value         "3"
+        Show          off
+      }
+    }
+    Connection {
+      Type          Signal
+      SrcComponent  "Duty_0"
+      SrcTerminal   1
+      DstComponent  "ADC_Trigger_PWM"
+      DstTerminal   1
+    }
+    Connection {
+      Type          Signal
+      SrcComponent  "ADC_B_VP1_CP2"
+      SrcTerminal   1
+      DstComponent  "Demux_ADC_B"
+      DstTerminal   1
+    }
+    Connection {
+      Type          Signal
+      SrcComponent  "Demux_ADC_B"
+      SrcTerminal   2
+      DstComponent  "VProbe1_Comp"
+      DstTerminal   1
+    }
+    Connection {
+      Type          Signal
+      SrcComponent  "VProbe1_Comp"
+      SrcTerminal   2
+      DstComponent  "VProbe1_V"
+      DstTerminal   1
+    }
+    Connection {
+      Type          Signal
+      SrcComponent  "Demux_ADC_B"
+      SrcTerminal   3
+      DstComponent  "CProbe2_Comp"
+      DstTerminal   1
+    }
+    Connection {
+      Type          Signal
+      SrcComponent  "CProbe2_Comp"
+      SrcTerminal   2
+      DstComponent  "CProbe2_A"
+      DstTerminal   1
+    }
+    Connection {
+      Type          Signal
+      SrcComponent  "ADC_A_VP234_CP134"
+      SrcTerminal   1
+      DstComponent  "Demux_ADC_A"
+      DstTerminal   1
+    }
+    Connection {
+      Type          Signal
+      SrcComponent  "Demux_ADC_A"
+      SrcTerminal   2
+      DstComponent  "VProbe2_Comp"
+      DstTerminal   1
+    }
+    Connection {
+      Type          Signal
+      SrcComponent  "VProbe2_Comp"
+      SrcTerminal   2
+      DstComponent  "VProbe2_V"
+      DstTerminal   1
+    }
+    Connection {
+      Type          Signal
+      SrcComponent  "Demux_ADC_A"
+      SrcTerminal   3
+      DstComponent  "VProbe3_Comp"
+      DstTerminal   1
+    }
+    Connection {
+      Type          Signal
+      SrcComponent  "VProbe3_Comp"
+      SrcTerminal   2
+      DstComponent  "VProbe3_V"
+      DstTerminal   1
+    }
+    Connection {
+      Type          Signal
+      SrcComponent  "Demux_ADC_A"
+      SrcTerminal   4
+      DstComponent  "VProbe4_Comp"
+      DstTerminal   1
+    }
+    Connection {
+      Type          Signal
+      SrcComponent  "VProbe4_Comp"
+      SrcTerminal   2
+      DstComponent  "VProbe4_V"
+      DstTerminal   1
+    }
+    Connection {
+      Type          Signal
+      SrcComponent  "Demux_ADC_A"
+      SrcTerminal   5
+      DstComponent  "CProbe1_Comp"
+      DstTerminal   1
+    }
+    Connection {
+      Type          Signal
+      SrcComponent  "CProbe1_Comp"
+      SrcTerminal   2
+      DstComponent  "CProbe1_A"
+      DstTerminal   1
+    }
+    Connection {
+      Type          Signal
+      SrcComponent  "Demux_ADC_A"
+      SrcTerminal   6
+      DstComponent  "CProbe3_Comp"
+      DstTerminal   1
+    }
+    Connection {
+      Type          Signal
+      SrcComponent  "CProbe3_Comp"
+      SrcTerminal   2
+      DstComponent  "CProbe3_A"
+      DstTerminal   1
+    }
+    Connection {
+      Type          Signal
+      SrcComponent  "Demux_ADC_A"
+      SrcTerminal   7
+      DstComponent  "CProbe4_Comp"
+      DstTerminal   1
+    }
+    Connection {
+      Type          Signal
+      SrcComponent  "CProbe4_Comp"
+      SrcTerminal   2
+      DstComponent  "CProbe4_A"
+      DstTerminal   1
+    }
+    Connection {
+      Type          Event
+      SrcComponent  "ADC_Trigger_PWM"
+      SrcTerminal   3
+      Points        [250, 320]
+      Branch {
+        Points        [250, 80; 330, 80]
+        DstComponent  "ADC_B_VP1_CP2"
+        DstTerminal   3
+      }
+      Branch {
+        Points        [250, 430; 330, 430]
+        DstComponent  "ADC_A_VP234_CP134"
+        DstTerminal   3
+      }
+    }
+  }
+}

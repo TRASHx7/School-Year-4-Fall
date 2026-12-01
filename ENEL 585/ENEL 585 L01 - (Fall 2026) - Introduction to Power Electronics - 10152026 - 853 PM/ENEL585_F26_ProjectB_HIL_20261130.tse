@@ -1,0 +1,1432 @@
+version = 4.2
+
+//
+// Saved by sw version: 2026.3
+//
+
+model "New schematic 30-Nov-2026@19-04-47" {
+    configuration {
+        hil_device = "HIL101"
+        hil_configuration_id = 3
+        simulation_method = exact
+        simulation_time_step = auto
+        fine_auto_sim_step = False
+        simulation_discret_scaling = 1.0
+        dsp_timer_periods = 100e-6, 50e-3
+        ss_calc_method = "systematic elimination"
+        enb_pole_shift = True
+        enb_gds_oversampling = True
+        show_modes = False
+        device_ao_limit_enable = False
+        reset_analog_outputs_on_sim_stop = True
+        reset_analog_outputs_on_sim_stop_mode = Offset values
+        reset_digital_outputs_on_sim_stop = True
+        vhil_adio_loopback = False
+        dma_enable = False
+        cpl_stb = False
+        enb_dep_sw_detect = False
+        code_section = "internal memory"
+        data_section = "internal memory"
+        sys_sp_rate_1 = 0.0001
+        sys_sp_rate_2 = 0.05
+        sys_real_type_precision = "default"
+        user_real_type_precision = "default"
+        sys_cpu_optimization = "high"
+        user_cpu_optimization = "high"
+        user_cpu_part_option = "default"
+        matrix_based_reduction = True
+        cpl_dynamics_analysis = False
+        export_ss_to_pickle = False
+        ground_scope_core = False
+        dss_num_tol = 1e-15
+        cce_platform = "generic"
+        cce_use_relative_names = False
+        cce_type_mapping_real = "double"
+        cce_type_mapping_uint = "unsigned int"
+        cce_type_mapping_int = "int"
+        cce_platform = "generic"
+        cce_use_relative_names = False
+        cce_type_mapping_real = "double"
+        cce_type_mapping_uint = "unsigned int"
+        cce_type_mapping_int = "int"
+        cce_term_var_location = "local"
+        cce_directory = ""
+        cce_custom_type_int = ""
+        cce_custom_type_uint = ""
+        cce_custom_type_real = ""
+        tunable_params = "component defined"
+        sp_compiler_type = "C compiler"
+        sig_stim = "off"
+        export_resource_list = ""
+        export_dependency_list = ""
+        excluded_resource_list = ""
+        excluded_component_from_locking_list = ""
+        export_out_file = ""
+        export_lock_top_level = True
+        export_encrypt_library = True
+        export_encrypt_resources = True
+        solver_type = "DAE"
+        integration_method = "BDF"
+        max_sim_step = 1e-4
+        simulation_time = 1.0
+        abs_tol = 1e-3
+        rel_tol = 1e-3
+        init_sim_step = 1e-6
+        r_on_sw = 1e-3
+        v_on_diode = 0.1
+        data_sampling_rate = 0
+        feedthrough_validation_error_level = error
+    }
+
+    component Subsystem Root {
+        component "core/Signal Controlled Voltage Source" ITECH {
+        }
+        [
+            position = 6976, 8000
+            rotation = right
+        ]
+
+        component "core/Resistor" R_itech {
+            resistance = "R_itech"
+        }
+        [
+            position = 7072, 7520
+        ]
+
+        component "core/Single Pole Single Throw Contactor" ITECH_output {
+            ctrl_src = "Model"
+            resistance = "0.001"
+        }
+        [
+            position = 7168, 7520
+        ]
+
+        component "core/Current Measurement" I_itech {
+            execution_rate = "2e-05"
+            sig_output = "True"
+        }
+        [
+            position = 7264, 7520
+        ]
+
+        component "core/SCADA Input" ITECH_on {
+            def_value = "0.0"
+            execution_rate = "2e-05"
+            max = "1.0"
+            min = "0.0"
+            unit = ""
+        }
+        [
+            position = 7168, 7456
+            rotation = right
+        ]
+
+        component "core/Voltage Measurement" V_dc {
+            execution_rate = "2e-05"
+            sig_output = "True"
+        }
+        [
+            position = 7392, 8000
+            rotation = right
+        ]
+
+        component "core/Voltage Measurement" V_dc_sense {
+            bw_limit = "True"
+            execution_rate = "2e-05"
+            frequency = "f_p1"
+            sig_output = "True"
+        }
+        [
+            position = 7584, 8000
+            rotation = right
+        ]
+
+        component "core/Capacitor" C_dc {
+            capacitance = "C_dc"
+        }
+        [
+            position = 7744, 8000
+            rotation = right
+        ]
+
+        component "core/Resistor" R_bal {
+            resistance = "R_bal"
+        }
+        [
+            position = 7840, 8000
+            rotation = right
+        ]
+
+        component "core/Half Bridge" Leg_A {
+            fvd_def_method = "LUT"
+        }
+        [
+            position = 8000, 8000
+            hide_name = True
+        ]
+
+        component "core/Half Bridge" Leg_B {
+            S_bot = "4"
+            S_top = "3"
+            fvd_def_method = "LUT"
+        }
+        [
+            position = 9520, 8000
+            hide_name = True
+            scale = -1, 1
+        ]
+
+        component "core/Current Measurement" i_L1 {
+        }
+        [
+            position = 8112, 8000
+        ]
+
+        component "core/Current Measurement" i_L1_sense {
+            bw_limit = "True"
+            execution_rate = "2e-05"
+            frequency = "f_p1"
+            sig_output = "True"
+        }
+        [
+            position = 8208, 8000
+        ]
+
+        component "core/Resistor" R_Lf1 {
+            resistance = "R_Lf"
+        }
+        [
+            position = 8304, 8000
+        ]
+
+        component "core/Inductor" L_f1 {
+            inductance = "L_f"
+        }
+        [
+            position = 8400, 8000
+        ]
+
+        component "core/Inductor" L_f2 {
+            inductance = "L_f"
+        }
+        [
+            position = 9216, 8000
+            rotation = down
+        ]
+
+        component "core/Resistor" R_Lf2 {
+            resistance = "R_Lf"
+        }
+        [
+            position = 9312, 8000
+            rotation = down
+        ]
+
+        component "core/Current Measurement" i_L2 {
+        }
+        [
+            position = 9408, 8000
+            rotation = down
+        ]
+
+        component "core/Resistor" R_bleed1 {
+            resistance = "R_bleed"
+        }
+        [
+            position = 8680, 7616
+        ]
+
+        component "core/Resistor" R_bleed2 {
+            resistance = "R_bleed"
+        }
+        [
+            position = 8936, 7616
+            rotation = down
+        ]
+
+        component "core/Capacitor" C_f1 {
+            capacitance = "C_f"
+        }
+        [
+            position = 8680, 7744
+        ]
+
+        component "core/Capacitor" C_f2 {
+            capacitance = "C_f"
+        }
+        [
+            position = 8936, 7744
+            rotation = down
+        ]
+
+        component "core/Voltage Measurement" v_o_sense {
+            bw_limit = "True"
+            execution_rate = "2e-05"
+            frequency = "f_p1"
+            sig_output = "True"
+        }
+        [
+            position = 8808, 7872
+        ]
+
+        component "core/Voltage Measurement" v_o {
+        }
+        [
+            position = 8808, 8256
+        ]
+
+        component "core/Current Measurement" i_o {
+        }
+        [
+            position = 8560, 8000
+        ]
+
+        component "core/Current Measurement" i_o_sense {
+            bw_limit = "True"
+            execution_rate = "2e-05"
+            frequency = "f_p1"
+            sig_output = "True"
+        }
+        [
+            position = 8656, 8000
+        ]
+
+        component "core/Single Pole Single Throw Contactor" Load_A_switch {
+            ctrl_src = "Model"
+            resistance = "0.001"
+        }
+        [
+            position = 8864, 8000
+        ]
+
+        component "core/Resistor" R_load_A {
+            resistance = "R_load_A"
+        }
+        [
+            position = 8960, 8000
+        ]
+
+        component "core/SCADA Input" Load_A {
+            def_value = "0.0"
+            execution_rate = "2e-05"
+            max = "1.0"
+            min = "0.0"
+            unit = ""
+        }
+        [
+            position = 8864, 7936
+            rotation = right
+        ]
+
+        component "core/Single Pole Single Throw Contactor" Load_B_switch {
+            ctrl_src = "Model"
+            resistance = "0.001"
+        }
+        [
+            position = 8960, 8128
+        ]
+
+        component "core/Resistor" R_load_B {
+            resistance = "R_load_B"
+        }
+        [
+            position = 9056, 8128
+        ]
+
+        component "core/SCADA Input" Load_B {
+            def_value = "0.0"
+            execution_rate = "2e-05"
+            max = "1.0"
+            min = "0.0"
+            unit = ""
+        }
+        [
+            position = 8960, 8064
+            rotation = right
+        ]
+
+        component "core/SCADA Input" ITECH_Vset {
+            def_value = "0.0"
+            execution_rate = "2e-05"
+            max = "58.0"
+            min = "0.0"
+            unit = "V"
+        }
+        [
+            position = 6928, 8656
+        ]
+
+        component "core/Sum" ITECH_err {
+            signs = "+-"
+        }
+        [
+            position = 7048, 8664
+        ]
+
+        component "core/Limit" ITECH_CC {
+            lower_limit = "-I_lim_itech*R_itech"
+            upper_limit = "I_lim_itech*R_itech"
+        }
+        [
+            position = 7152, 8664
+        ]
+
+        component "core/Sum" ITECH_vcmd {
+            signs = "++"
+        }
+        [
+            position = 7272, 8672
+        ]
+
+        component "core/Product" VProbe1_bnc {
+            signs = "*/"
+        }
+        [
+            position = 7784, 8600
+        ]
+
+        component "core/SCADA Input" VProbe1_atten {
+            def_value = "10.0"
+            execution_rate = "2e-05"
+            max = "1000.0"
+            min = "1.0"
+            unit = "x"
+        }
+        [
+            position = 7672, 8640
+        ]
+
+        component "core/Discrete Transfer Function" VProbe1_filter {
+            a_coeff = "tf_den_v"
+            b_coeff = "tf_num_v"
+            domain = "S-domain"
+            method = "Bilinear"
+        }
+        [
+            position = 7904, 8600
+        ]
+
+        component "core/Gain" VProbe1_gain {
+            gain = "K_vch"
+        }
+        [
+            position = 8024, 8600
+        ]
+
+        component "core/Sum" VProbe1_sum {
+            signs = "++"
+        }
+        [
+            position = 8144, 8608
+        ]
+
+        component "core/Constant" VProbe1_offset {
+            execution_rate = "2e-05"
+            value = "V_adc_offset"
+        }
+        [
+            position = 8056, 8656
+        ]
+
+        component "core/Limit" VProbe1_rails {
+            lower_limit = "0.0"
+            upper_limit = "3.3"
+        }
+        [
+            position = 8248, 8608
+        ]
+
+        component "core/Probe" ADC_VProbe1 {
+        }
+        [
+            position = 8344, 8608
+        ]
+
+        component "core/Product" VProbe2_bnc {
+            signs = "*/"
+        }
+        [
+            position = 7784, 8728
+        ]
+
+        component "core/SCADA Input" VProbe2_atten {
+            def_value = "10.0"
+            execution_rate = "2e-05"
+            max = "1000.0"
+            min = "1.0"
+            unit = "x"
+        }
+        [
+            position = 7672, 8768
+        ]
+
+        component "core/Discrete Transfer Function" VProbe2_filter {
+            a_coeff = "tf_den_v"
+            b_coeff = "tf_num_v"
+            domain = "S-domain"
+            method = "Bilinear"
+        }
+        [
+            position = 7904, 8728
+        ]
+
+        component "core/Gain" VProbe2_gain {
+            gain = "K_vch"
+        }
+        [
+            position = 8024, 8728
+        ]
+
+        component "core/Sum" VProbe2_sum {
+            signs = "++"
+        }
+        [
+            position = 8144, 8736
+        ]
+
+        component "core/Constant" VProbe2_offset {
+            execution_rate = "2e-05"
+            value = "V_adc_offset"
+        }
+        [
+            position = 8056, 8784
+        ]
+
+        component "core/Limit" VProbe2_rails {
+            lower_limit = "0.0"
+            upper_limit = "3.3"
+        }
+        [
+            position = 8248, 8736
+        ]
+
+        component "core/Probe" ADC_VProbe2 {
+        }
+        [
+            position = 8344, 8736
+        ]
+
+        component "core/Product" CProbe1_bnc {
+            signs = "**"
+        }
+        [
+            position = 7784, 8856
+        ]
+
+        component "core/SCADA Input" CProbe1_mV_per_A {
+            def_value = "100.0"
+            execution_rate = "2e-05"
+            max = "1000.0"
+            min = "1.0"
+            unit = "mV/A"
+        }
+        [
+            position = 7504, 8896
+        ]
+
+        component "core/Gain" CProbe1_mV_to_V {
+            gain = "1e-3"
+        }
+        [
+            position = 7652, 8896
+        ]
+
+        component "core/Discrete Transfer Function" CProbe1_filter {
+            a_coeff = "tf_den_i"
+            b_coeff = "tf_num_i"
+            domain = "S-domain"
+            method = "Bilinear"
+        }
+        [
+            position = 7904, 8856
+        ]
+
+        component "core/Gain" CProbe1_gain {
+            gain = "K_ich"
+        }
+        [
+            position = 8024, 8856
+        ]
+
+        component "core/Sum" CProbe1_sum {
+            signs = "++"
+        }
+        [
+            position = 8144, 8864
+        ]
+
+        component "core/Constant" CProbe1_offset {
+            execution_rate = "2e-05"
+            value = "V_adc_offset"
+        }
+        [
+            position = 8056, 8912
+        ]
+
+        component "core/Limit" CProbe1_rails {
+            lower_limit = "0.0"
+            upper_limit = "3.3"
+        }
+        [
+            position = 8248, 8864
+        ]
+
+        component "core/Probe" ADC_CProbe1 {
+        }
+        [
+            position = 8344, 8864
+        ]
+
+        component "core/Product" CProbe2_bnc {
+            signs = "**"
+        }
+        [
+            position = 7784, 8984
+        ]
+
+        component "core/SCADA Input" CProbe2_mV_per_A {
+            def_value = "100.0"
+            execution_rate = "2e-05"
+            max = "1000.0"
+            min = "1.0"
+            unit = "mV/A"
+        }
+        [
+            position = 7504, 9024
+        ]
+
+        component "core/Gain" CProbe2_mV_to_V {
+            gain = "1e-3"
+        }
+        [
+            position = 7652, 9024
+        ]
+
+        component "core/Discrete Transfer Function" CProbe2_filter {
+            a_coeff = "tf_den_i"
+            b_coeff = "tf_num_i"
+            domain = "S-domain"
+            method = "Bilinear"
+        }
+        [
+            position = 7904, 8984
+        ]
+
+        component "core/Gain" CProbe2_gain {
+            gain = "K_ich"
+        }
+        [
+            position = 8024, 8984
+        ]
+
+        component "core/Sum" CProbe2_sum {
+            signs = "++"
+        }
+        [
+            position = 8144, 8992
+        ]
+
+        component "core/Constant" CProbe2_offset {
+            execution_rate = "2e-05"
+            value = "V_adc_offset"
+        }
+        [
+            position = 8056, 9040
+        ]
+
+        component "core/Limit" CProbe2_rails {
+            lower_limit = "0.0"
+            upper_limit = "3.3"
+        }
+        [
+            position = 8248, 8992
+        ]
+
+        component "core/Probe" ADC_CProbe2 {
+        }
+        [
+            position = 8344, 8992
+        ]
+
+        component "core/Initial Settings" "Output Settings" {
+            analog_outputs = "[\'AO1;ADC_VProbe2;1;0;True;0;3.3\', \'AO2;ADC_VProbe1;1;0;True;0;3.3\', \'AO9;ADC_CProbe2;1;0;True;0;3.3\', \'AO10;ADC_CProbe1;1;0;True;0;3.3\']"
+            model_load_legacy = "1"
+        }
+        [
+            position = 8512, 8656
+        ]
+
+        tag Tag_v_itech_1 {
+            value = "v_itech"
+            scope = global
+            kind = sp
+            direction = in
+        }
+        [
+            position = 7024, 8000
+            hide_name = True
+            size = 60, 20
+        ]
+
+        tag Tag_V_dc_2 {
+            value = "V_dc"
+            scope = global
+            kind = sp
+            direction = out
+        }
+        [
+            position = 7440, 8000
+            hide_name = True
+            size = 60, 20
+        ]
+
+        tag Tag_V_dc_sense_3 {
+            value = "V_dc_sense"
+            scope = global
+            kind = sp
+            direction = out
+        }
+        [
+            position = 7632, 8000
+            hide_name = True
+            size = 60, 20
+        ]
+
+        tag Tag_i_L1_sense_4 {
+            value = "i_L1_sense"
+            scope = global
+            kind = sp
+            direction = out
+        }
+        [
+            position = 8272, 7952
+            hide_name = True
+            size = 60, 20
+        ]
+
+        tag Tag_v_o_sense_5 {
+            value = "v_o_sense"
+            scope = global
+            kind = sp
+            direction = out
+        }
+        [
+            position = 8872, 7824
+            hide_name = True
+            size = 60, 20
+        ]
+
+        tag Tag_i_o_sense_6 {
+            value = "i_o_sense"
+            scope = global
+            kind = sp
+            direction = out
+        }
+        [
+            position = 8720, 7952
+            hide_name = True
+            size = 60, 20
+        ]
+
+        tag Tag_V_dc_7 {
+            value = "V_dc"
+            scope = global
+            kind = sp
+            direction = in
+        }
+        [
+            position = 6952, 8720
+            rotation = down
+            hide_name = True
+            size = 60, 20
+        ]
+
+        tag Tag_V_dc_8 {
+            value = "V_dc"
+            scope = global
+            kind = sp
+            direction = in
+        }
+        [
+            position = 7176, 8728
+            rotation = down
+            hide_name = True
+            size = 60, 20
+        ]
+
+        tag Tag_v_itech_9 {
+            value = "v_itech"
+            scope = global
+            kind = sp
+            direction = out
+        }
+        [
+            position = 7328, 8672
+            hide_name = True
+            size = 60, 20
+        ]
+
+        tag Tag_v_o_sense_10 {
+            value = "v_o_sense"
+            scope = global
+            kind = sp
+            direction = in
+        }
+        [
+            position = 7664, 8592
+            rotation = down
+            hide_name = True
+            size = 60, 20
+        ]
+
+        tag Tag_V_dc_sense_11 {
+            value = "V_dc_sense"
+            scope = global
+            kind = sp
+            direction = in
+        }
+        [
+            position = 7664, 8720
+            rotation = down
+            hide_name = True
+            size = 60, 20
+        ]
+
+        tag Tag_i_L1_sense_12 {
+            value = "i_L1_sense"
+            scope = global
+            kind = sp
+            direction = in
+        }
+        [
+            position = 7664, 8848
+            rotation = down
+            hide_name = True
+            size = 60, 20
+        ]
+
+        tag Tag_i_o_sense_13 {
+            value = "i_o_sense"
+            scope = global
+            kind = sp
+            direction = in
+        }
+        [
+            position = 7664, 8976
+            rotation = down
+            hide_name = True
+            size = 60, 20
+        ]
+
+        junction Junction1 pe
+        [
+            position = 7392, 7520
+        ]
+
+        junction Junction2 pe
+        [
+            position = 7584, 7520
+        ]
+
+        junction Junction3 pe
+        [
+            position = 7744, 7520
+        ]
+
+        junction Junction4 pe
+        [
+            position = 7840, 7520
+        ]
+
+        junction Junction5 pe
+        [
+            position = 8000, 7520
+        ]
+
+        junction Junction6 pe
+        [
+            position = 7392, 8352
+        ]
+
+        junction Junction7 pe
+        [
+            position = 7584, 8352
+        ]
+
+        junction Junction8 pe
+        [
+            position = 7744, 8352
+        ]
+
+        junction Junction9 pe
+        [
+            position = 7840, 8352
+        ]
+
+        junction Junction10 pe
+        [
+            position = 8000, 8352
+        ]
+
+        junction Junction11 pe
+        [
+            position = 8480, 7744
+        ]
+
+        junction Junction12 pe
+        [
+            position = 8480, 7872
+        ]
+
+        junction Junction13 pe
+        [
+            position = 8480, 8000
+        ]
+
+        junction Junction14 pe
+        [
+            position = 8784, 8000
+        ]
+
+        junction Junction15 pe
+        [
+            position = 9136, 7744
+        ]
+
+        junction Junction16 pe
+        [
+            position = 9136, 7872
+        ]
+
+        junction Junction17 pe
+        [
+            position = 9136, 8000
+        ]
+
+        junction Junction18 pe
+        [
+            position = 9136, 8128
+        ]
+
+        junction Junction19 pe
+        [
+            position = 8808, 7744
+        ]
+
+        junction Junction20 pe
+        [
+            position = 8808, 7616
+        ]
+
+        comment Comment1 START Leg_A: DI1 top, DI2 bottom ENDCOMMENT 
+        [
+            position = 8056, 7880
+        ]
+
+        comment Comment2 START Leg_B: DI3 top, DI4 bottom ENDCOMMENT 
+        [
+            position = 9264, 7880
+        ]
+
+        comment Comment3 START ENEL 585 Project B - single-phase standalone inverter, HIL plant (no control).<br>Gates: DI1/DI2 = leg A top/bottom (EPWM1A/B), DI3/DI4 = leg B top/bottom (EPWM2A/B).<br>Edit R_load_A / R_load_B in Model Settings > Model initialization, then recompile. ENDCOMMENT 
+        [
+            position = 6848, 7296
+        ]
+
+        comment Comment4 START AO1: ADC_VProbe2 (v_dc) -> J3.23 ADCINA6<br>AO2: ADC_VProbe1 (v_o) -> J3.24 ADCINB2<br>AO9: ADC_CProbe2 (i_o) -> J7.63 ADCINB0<br>AO10: ADC_CProbe1 (i_L1) -> J7.64 ADCINA10 ENDCOMMENT 
+        [
+            position = 8448, 8736
+        ]
+
+        scheme_area Area1 {
+            title = <!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.org/TR/REC-html40/strict.dtd"><html><head><meta name="qrichtext" content="1" /><meta charset="utf-8" /><style type="text/css">p, li { white-space: pre-wrap; }hr { height: 1px; border-width: 0; }li.unchecked::marker { content: "\2610"; }li.checked::marker { content: "\2612"; }</style></head><body style=" font-family:'Tahoma'; font-size:14pt; font-weight:100; font-style:normal;"><p style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0;text-indent:0px;">Power stage (gates from DI1-DI4)</p></body></html>
+        }
+        [
+            position = 8232, 7912
+            size = 2768, 1008
+        ]
+
+        scheme_area Area2 {
+            title = <!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.org/TR/REC-html40/strict.dtd"><html><head><meta name="qrichtext" content="1" /><meta charset="utf-8" /><style type="text/css">p, li { white-space: pre-wrap; }hr { height: 1px; border-width: 0; }li.unchecked::marker { content: "\2610"; }li.checked::marker { content: "\2612"; }</style></head><body style=" font-family:'Tahoma'; font-size:14pt; font-weight:100; font-style:normal;"><p style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0;text-indent:0px;">ITECH IT-M3632 model (CV, +/-10 A limit)</p></body></html>
+        }
+        [
+            position = 7124, 8648
+            size = 552, 240
+        ]
+
+        scheme_area Area3 {
+            title = <!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.org/TR/REC-html40/strict.dtd"><html><head><meta name="qrichtext" content="1" /><meta charset="utf-8" /><style type="text/css">p, li { white-space: pre-wrap; }hr { height: 1px; border-width: 0; }li.unchecked::marker { content: "\2610"; }li.checked::marker { content: "\2612"; }</style></head><body style=" font-family:'Tahoma'; font-size:14pt; font-weight:100; font-style:normal;"><p style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0;text-indent:0px;">Probe + interface-board chains: V_ADC = 1.62 + K H(s) v_BNC</p></body></html>
+        }
+        [
+            position = 7916, 8808
+            size = 952, 560
+        ]
+
+        scheme_area Area4 {
+            title = <!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.org/TR/REC-html40/strict.dtd"><html><head><meta name="qrichtext" content="1" /><meta charset="utf-8" /><style type="text/css">p, li { white-space: pre-wrap; }hr { height: 1px; border-width: 0; }li.unchecked::marker { content: "\2610"; }li.checked::marker { content: "\2612"; }</style></head><body style=" font-family:'Tahoma'; font-size:14pt; font-weight:100; font-style:normal;"><p style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0;text-indent:0px;">Analog outputs</p></body></html>
+        }
+        [
+            position = 8652, 8808
+            size = 440, 560
+        ]
+
+        connect ITECH.p_node R_itech.p_node as Connection1
+        [
+            breakpoints = 6976, 7520
+        ]
+        connect R_itech.n_node ITECH_output.a_in as Connection2
+        connect ITECH_output.a_out I_itech.p_node as Connection3
+        connect ITECH_on.out ITECH_output.ctrl_in as Connection4
+        connect Tag_v_itech_1 ITECH.in as Connection5
+        connect Tag_V_dc_2 V_dc.out as Connection6
+        connect Tag_V_dc_sense_3 V_dc_sense.out as Connection7
+        connect Junction1 V_dc.p_node as Connection8
+        connect Junction2 V_dc_sense.p_node as Connection9
+        connect Junction3 C_dc.p_node as Connection10
+        connect Junction4 R_bal.p_node as Connection11
+        connect Junction5 Leg_A.pos_out as Connection12
+        connect Junction1 Junction2 as Connection13
+        connect Junction2 Junction3 as Connection14
+        connect Junction3 Junction4 as Connection15
+        connect Junction4 Junction5 as Connection16
+        connect Junction5 Leg_B.pos_out as Connection17
+        [
+            breakpoints = 9520, 7520
+        ]
+        connect I_itech.n_node Junction1 as Connection18
+        connect Junction6 V_dc.n_node as Connection19
+        connect Junction7 V_dc_sense.n_node as Connection20
+        connect Junction8 C_dc.n_node as Connection21
+        connect Junction9 R_bal.n_node as Connection22
+        connect Junction10 Leg_A.neg_out as Connection23
+        connect Junction6 Junction7 as Connection24
+        connect Junction7 Junction8 as Connection25
+        connect Junction8 Junction9 as Connection26
+        connect Junction9 Junction10 as Connection27
+        connect Junction10 Leg_B.neg_out as Connection28
+        [
+            breakpoints = 9520, 8352
+        ]
+        connect ITECH.n_node Junction6 as Connection29
+        [
+            breakpoints = 6976, 8352
+        ]
+        connect Leg_A.a_in i_L1.p_node as Connection30
+        connect i_L1.n_node i_L1_sense.p_node as Connection31
+        connect i_L1_sense.n_node R_Lf1.p_node as Connection32
+        connect R_Lf1.n_node L_f1.p_node as Connection33
+        connect i_L1_sense.out Tag_i_L1_sense_4 as Connection34
+        [
+            breakpoints = 8208, 7952
+        ]
+        connect Leg_B.a_in i_L2.p_node as Connection35
+        connect i_L2.n_node R_Lf2.p_node as Connection36
+        connect R_Lf2.n_node L_f2.p_node as Connection37
+        connect v_o_sense.out Tag_v_o_sense_5 as Connection38
+        [
+            breakpoints = 8808, 7824
+        ]
+        connect i_o.n_node i_o_sense.p_node as Connection39
+        connect i_o_sense.out Tag_i_o_sense_6 as Connection40
+        [
+            breakpoints = 8656, 7952
+        ]
+        connect Load_A.out Load_A_switch.ctrl_in as Connection41
+        connect Load_A_switch.a_out R_load_A.p_node as Connection42
+        connect Load_B.out Load_B_switch.ctrl_in as Connection43
+        connect Load_B_switch.a_out R_load_B.p_node as Connection44
+        connect Junction11 Junction12 as Connection45
+        connect Junction12 Junction13 as Connection46
+        connect R_bleed1.p_node Junction11 as Connection47
+        [
+            breakpoints = 8480, 7616
+        ]
+        connect C_f1.p_node Junction11 as Connection48
+        connect v_o_sense.p_node Junction12 as Connection49
+        connect L_f1.n_node Junction13 as Connection50
+        connect i_o.p_node Junction13 as Connection51
+        connect v_o.p_node Junction13 as Connection52
+        [
+            breakpoints = 8480, 8256
+        ]
+        connect i_o_sense.n_node Junction14 as Connection53
+        connect Load_A_switch.a_in Junction14 as Connection54
+        connect Load_B_switch.a_in Junction14 as Connection55
+        [
+            breakpoints = 8784, 8128
+        ]
+        connect Junction15 Junction16 as Connection56
+        connect Junction16 Junction17 as Connection57
+        connect Junction17 Junction18 as Connection58
+        connect R_bleed2.p_node Junction15 as Connection59
+        [
+            breakpoints = 9136, 7616
+        ]
+        connect C_f2.p_node Junction15 as Connection60
+        connect v_o_sense.n_node Junction16 as Connection61
+        connect R_load_A.n_node Junction17 as Connection62
+        connect L_f2.n_node Junction17 as Connection63
+        connect R_load_B.n_node Junction18 as Connection64
+        connect v_o.n_node Junction18 as Connection65
+        [
+            breakpoints = 9136, 8256
+        ]
+        connect C_f1.n_node Junction19 as Connection66
+        connect C_f2.n_node Junction19 as Connection67
+        connect Junction19 Junction20 as Connection68
+        connect R_bleed1.n_node Junction20 as Connection69
+        connect R_bleed2.n_node Junction20 as Connection70
+        connect ITECH_Vset.out ITECH_err.in as Connection71
+        connect ITECH_err.out ITECH_CC.in as Connection72
+        connect ITECH_CC.out ITECH_vcmd.in as Connection73
+        connect Tag_V_dc_7 ITECH_err.in1 as Connection74
+        [
+            breakpoints = 7000, 8720; 7000, 8672
+        ]
+        connect Tag_V_dc_8 ITECH_vcmd.in1 as Connection75
+        [
+            breakpoints = 7224, 8728; 7224, 8680
+        ]
+        connect ITECH_vcmd.out Tag_v_itech_9 as Connection76
+        connect Tag_v_o_sense_10 VProbe1_bnc.in as Connection77
+        connect VProbe1_atten.out VProbe1_bnc.in1 as Connection78
+        [
+            breakpoints = 7736, 8640; 7736, 8608
+        ]
+        connect VProbe1_bnc.out VProbe1_filter.in as Connection79
+        connect VProbe1_filter.out VProbe1_gain.in as Connection80
+        connect VProbe1_gain.out VProbe1_sum.in as Connection81
+        connect VProbe1_offset.out VProbe1_sum.in1 as Connection82
+        [
+            breakpoints = 8096, 8656; 8096, 8616
+        ]
+        connect VProbe1_sum.out VProbe1_rails.in as Connection83
+        connect VProbe1_rails.out ADC_VProbe1.in as Connection84
+        connect Tag_V_dc_sense_11 VProbe2_bnc.in as Connection85
+        connect VProbe2_atten.out VProbe2_bnc.in1 as Connection86
+        [
+            breakpoints = 7736, 8768; 7736, 8736
+        ]
+        connect VProbe2_bnc.out VProbe2_filter.in as Connection87
+        connect VProbe2_filter.out VProbe2_gain.in as Connection88
+        connect VProbe2_gain.out VProbe2_sum.in as Connection89
+        connect VProbe2_offset.out VProbe2_sum.in1 as Connection90
+        [
+            breakpoints = 8096, 8784; 8096, 8744
+        ]
+        connect VProbe2_sum.out VProbe2_rails.in as Connection91
+        connect VProbe2_rails.out ADC_VProbe2.in as Connection92
+        connect Tag_i_L1_sense_12 CProbe1_bnc.in as Connection93
+        connect CProbe1_mV_per_A.out CProbe1_mV_to_V.in as Connection94
+        connect CProbe1_mV_to_V.out CProbe1_bnc.in1 as Connection95
+        [
+            breakpoints = 7736, 8896; 7736, 8864
+        ]
+        connect CProbe1_bnc.out CProbe1_filter.in as Connection96
+        connect CProbe1_filter.out CProbe1_gain.in as Connection97
+        connect CProbe1_gain.out CProbe1_sum.in as Connection98
+        connect CProbe1_offset.out CProbe1_sum.in1 as Connection99
+        [
+            breakpoints = 8096, 8912; 8096, 8872
+        ]
+        connect CProbe1_sum.out CProbe1_rails.in as Connection100
+        connect CProbe1_rails.out ADC_CProbe1.in as Connection101
+        connect Tag_i_o_sense_13 CProbe2_bnc.in as Connection102
+        connect CProbe2_mV_per_A.out CProbe2_mV_to_V.in as Connection103
+        connect CProbe2_mV_to_V.out CProbe2_bnc.in1 as Connection104
+        [
+            breakpoints = 7736, 9024; 7736, 8992
+        ]
+        connect CProbe2_bnc.out CProbe2_filter.in as Connection105
+        connect CProbe2_filter.out CProbe2_gain.in as Connection106
+        connect CProbe2_gain.out CProbe2_sum.in as Connection107
+        connect CProbe2_offset.out CProbe2_sum.in1 as Connection108
+        [
+            breakpoints = 8096, 9040; 8096, 9000
+        ]
+        connect CProbe2_sum.out CProbe2_rails.in as Connection109
+        connect CProbe2_rails.out ADC_CProbe2.in as Connection110
+    }
+
+    default {
+        "core/Capacitor" {
+            signal_access = "inherit"
+            capacitance = "1e-6"
+            initial_voltage = "0"
+            pole_shift_ignore = "False"
+            visible = "True"
+        }
+
+        "core/Constant" {
+            value = "1"
+            signal_type = "real"
+            execution_rate = "100e-6"
+            _tunable = "False"
+        }
+
+        "core/Discrete Transfer Function" {
+            domain = "Z-domain"
+            method = "Zero-order hold"
+            b_coeff = "[1,1]"
+            a_coeff = "[1,1]"
+            signal_out_type = "inherit"
+            execution_rate = "inherit"
+        }
+
+        "core/Gain" {
+            gain = "1"
+            multiplication = "Element-wise(K.*u)"
+            force_tml = "True"
+            _tunable = "False"
+            execution_rate = "inherit"
+        }
+
+        "core/Inductor" {
+            signal_access = "inherit"
+            inductance = "1e-3"
+            initial_current = "0.0"
+            pole_shift_ignore = "False"
+            visible = "True"
+        }
+
+        "core/Initial Settings" {
+            analog_outputs = "[]"
+            digital_outputs = "[]"
+            hil_id = "0"
+            overridable_switches_dict = "{}"
+            signal = ""
+            model_load_legacy = "0"
+        }
+
+        "core/Limit" {
+            upper_limit = "[\'inf\']"
+            lower_limit = "[\'-inf\']"
+            execution_rate = "inherit"
+        }
+
+        "core/Probe" {
+            signal_access = "inherit"
+            addr = "0"
+            override_signal_name = "False"
+            signal_name = ""
+            signal_type = "generic"
+            streaming_en = "False"
+            streaming_er_idx = "0"
+            execution_rate = "inherit"
+        }
+
+        "core/Product" {
+            signs = "2"
+            execution_rate = "inherit"
+        }
+
+        "core/Resistor" {
+            resistance = "1"
+            param_set = ""
+        }
+
+        "core/SCADA Input" {
+            signal_access = "inherit"
+            addr = "0"
+            format = "real"
+            override_signal_name = "False"
+            signal_name = ""
+            signal_type = "real"
+            min = "-1e6"
+            max = "1e6"
+            def_value = "0"
+            unit = " "
+            execution_rate = "100e-6"
+        }
+
+        "core/Sum" {
+            signs = "2"
+            execution_rate = "inherit"
+        }
+
+        "core/Current Measurement" {
+            signal_access = "inherit"
+            bw_limit = "False"
+            frequency = "10e3"
+            comparator_enable = "False"
+            operator = "greater"
+            threshold = "0"
+            cmp_abs_value = "False"
+            feed_forward = "false"
+            sig_output = "False"
+            sig_output_filt_and_full_bw = "False"
+            execution_rate = "100e-6"
+            addr = "0"
+            nd_msr_estimation = "false"
+            dev_cpl_msr = "false"
+            host_device = "0"
+            output_to_device = "0"
+            dev_cpl_index = "0"
+            dev_cpl_var_nb = "0"
+            visible = "True"
+            override_signal_name = "False"
+            signal_name = ""
+        }
+
+        "core/Half Bridge" {
+            signal_access = "inherit"
+            model_type = "Global GDS oversampling"
+            ctrl_src = "Digital input per switch"
+            op_mode = "Fixed carrier frequency"
+            carrier_freq = "10000.0"
+            phase_op_mode = "Fixed carrier phase offset"
+            carr_ph_offset = "0.0"
+            d_time = "5e-6"
+            ref_sig_min_max = "[-1.0, 1.0]"
+            load_mode = "on min"
+            execution_rate = "inherit"
+            S_top = "1"
+            S_top_logic = "active high"
+            S_bot = "2"
+            S_bot_logic = "active high"
+            S_top_I = "False"
+            S_bot_I = "False"
+            _control_property = "all high"
+            switches_names_at_mask = "[\'S1\', \'S2\']"
+            switches_names_at_mask_previous = "[\'S_top\', \'S_bot\']"
+            pwm_enabling = "False"
+            pwm_enable_di = "13"
+            pwm_enable_inv = "active high"
+            delay_enabled = "False"
+            fixed_delay = "1e-6"
+            var_delay_lut = "[-10.0, 1e-6, 10.0, 1e-6]"
+            preview_var_delay = "Preview"
+            vout_cmp_pullup_mode = "False"
+            vout_cmp_timeout = "5e-6"
+            show_monitoring = "False"
+            fvd = "False"
+            losses_estimation = "False"
+            load_xml_en = "User tables"
+            fvd_def_method = "Voltage and Resistance"
+            Switch_type = "IGBT"
+            Import_igbt_xml = "not selected"
+            Import_diode_xml = "not selected"
+            xml_data = "{}"
+            transistor_data = "{\'package_class\': \'IGBT\', \'variables\': {}, \'constants\': {}, \'custom_tables\': {}, \'turn_on_losses\': {\'type\': \'Table only\', \'formula\': None, \'current_axis\': [0.0, 400.0, 800.0, 1200.0], \'voltage_axis\': [0.0, 1800.0], \'temperature_axis\': [25.0, 125.0], \'energy\': [[[0.0, 0.0, 0.0, 0.0], [0.0, 0.4068, 1.001, 1.822]], [[0.0, 0.0, 0.0, 0.0], [0.0, 0.6317, 1.38, 1.784]]], \'parsed_formula\': \'E_turn_on_losses\'}, \'turn_off_losses\': {\'type\': \'Table only\', \'formula\': None, \'current_axis\': [0.0, 400.0, 800.0, 1200.0], \'voltage_axis\': [0.0, 1800.0], \'temperature_axis\': [25.0, 125.0], \'energy\': [[[0.0, 0.0, 0.0, 0.0], [0.0, 0.6, 0.88, 1.177]], [[0.0, 0.0, 0.0, 0.0], [0.0, 0.9094, 1.25, 1.784]]], \'parsed_formula\': \'E_turn_off_losses\'}, \'conduction_losses\': {\'type\': \'Table only\', \'formula\': None, \'current_axis\': [0.0, 100.0, 200.0, 400.0, 600.0, 700.0, 800.0, 900.0, 1000.0, 1200.0, 1400.0, 1600.0], \'temperature_axis\': [25.0, 125.0], \'voltage_drop\': [[0.0, 1.5, 1.8, 2.3, 2.69, 2.9, 3.1, 3.25, 3.41, 3.73, 4.0, 4.31], [0.0, 1.63, 2.09, 2.77, 3.37, 3.63, 3.8, 4.11, 4.37, 4.81, 5.29, 5.7]], \'parsed_formula\': \'v_conduction_losses\'}, \'c_function_code\': {\'output_fnc\': \'E_turn_on_losses = lookup3d(turn_on_losses_table, i, v, T, current_axis_turn_on_losses, voltage_axis_turn_on_losses, temperature_axis_turn_on_losses, 4, 2, 2);\nE_turn_off_losses = lookup3d(turn_off_losses_table, i, v, T,current_axis_turn_off_losses, voltage_axis_turn_off_losses, temperature_axis_turn_off_losses, 4, 2, 2);\nv_conduction_losses = lookup2d(conduction_losses_table, i, T,current_axis_conduction_losses, temperature_axis_conduction_losses, 12, 2);\ne_t_on = E_turn_on_losses;\ne_t_off = E_turn_off_losses;\nv_ce = v_conduction_losses;\n\', \'arb_defs\': \'real current_axis_turn_off_losses[4] = { 0.0, 400.0, 800.0, 1200.0 };\nreal voltage_axis_turn_off_losses[2] = { 0.0, 1800.0 };\nreal temperature_axis_turn_off_losses[2] = { 25.0, 125.0 };\nreal E_turn_off_losses;\nreal turn_off_losses_table[16] = { 0.0, 0.0, 0.0, 0.0, 0.0, 0.6, 0.88, 1.177, 0.0, 0.0, 0.0, 0.0, 0.0, 0.9094, 1.25, 1.784 };\nreal current_axis_conduction_losses[12] = { 0.0, 100.0, 200.0, 400.0, 600.0, 700.0, 800.0, 900.0, 1000.0, 1200.0, 1400.0, 1600.0 };\nreal temperature_axis_conduction_losses[2] = { 25.0, 125.0 };\nreal v_conduction_losses;\nreal conduction_losses_table[24] = { 0.0, 1.5, 1.8, 2.3, 2.69, 2.9, 3.1, 3.25, 3.41, 3.73, 4.0, 4.31, 0.0, 1.63, 2.09, 2.77, 3.37, 3.63, 3.8, 4.11, 4.37, 4.81, 5.29, 5.7 };\nreal current_axis_turn_on_losses[4] = { 0.0, 400.0, 800.0, 1200.0 };\nreal voltage_axis_turn_on_losses[2] = { 0.0, 1800.0 };\nreal temperature_axis_turn_on_losses[2] = { 25.0, 125.0 };\nreal E_turn_on_losses;\nreal turn_on_losses_table[16] = { 0.0, 0.0, 0.0, 0.0, 0.0, 0.4068, 1.001, 1.822, 0.0, 0.0, 0.0, 0.0, 0.0, 0.6317, 1.38, 1.784 };\n\'}}"
+            diode_data = "{\'package_class\': \'Diode\', \'variables\': {}, \'constants\': {}, \'custom_tables\': {}, \'turn_on_losses\': {\'type\': \'Table only\', \'formula\': None, \'current_axis\': [0.0, 400.0, 800.0, 1200.0], \'voltage_axis\': [0.0, 1800.0], \'temperature_axis\': [25.0, 125.0], \'energy\': [[[0.0, 0.0, 0.0, 0.0], [0.0, 0.4068, 1.001, 1.822]], [[0.0, 0.0, 0.0, 0.0], [0.0, 0.6317, 1.38, 1.784]]], \'parsed_formula\': \'E_turn_on_losses\'}, \'turn_off_losses\': {\'type\': \'Table only\', \'formula\': None, \'current_axis\': [0.0, 400.0, 800.0, 1200.0], \'voltage_axis\': [0.0, 1800.0], \'temperature_axis\': [25.0, 125.0], \'energy\': [[[0.0, 0.0, 0.0, 0.0], [0.0, 0.6, 0.88, 1.177]], [[0.0, 0.0, 0.0, 0.0], [0.0, 0.9094, 1.25, 1.784]]], \'parsed_formula\': \'E_turn_off_losses\'}, \'conduction_losses\': {\'type\': \'Table only\', \'formula\': None, \'current_axis\': [0.0, 100.0, 200.0, 400.0, 600.0, 700.0, 800.0, 900.0, 1000.0, 1200.0, 1400.0, 1600.0], \'temperature_axis\': [25.0, 125.0], \'voltage_drop\': [[0.0, 1.5, 1.8, 2.3, 2.69, 2.9, 3.1, 3.25, 3.41, 3.73, 4.0, 4.31], [0.0, 1.63, 2.09, 2.77, 3.37, 3.63, 3.8, 4.11, 4.37, 4.81, 5.29, 5.7]], \'parsed_formula\': \'v_conduction_losses\'}, \'c_function_code\': {\'output_fnc\': \'E_turn_on_losses = lookup3d(turn_on_losses_table, i, v, T, current_axis_turn_on_losses, voltage_axis_turn_on_losses, temperature_axis_turn_on_losses, 4, 2, 2);\nE_turn_off_losses = lookup3d(turn_off_losses_table, i, v, T,current_axis_turn_off_losses, voltage_axis_turn_off_losses, temperature_axis_turn_off_losses, 4, 2, 2);\nv_conduction_losses = lookup2d(conduction_losses_table, i, T,current_axis_conduction_losses, temperature_axis_conduction_losses, 12, 2);\ne_t_on = E_turn_on_losses;\ne_t_off = E_turn_off_losses;\nv_ce = v_conduction_losses;\n\', \'arb_defs\': \'real current_axis_turn_off_losses[4] = { 0.0, 400.0, 800.0, 1200.0 };\nreal voltage_axis_turn_off_losses[2] = { 0.0, 1800.0 };\nreal temperature_axis_turn_off_losses[2] = { 25.0, 125.0 };\nreal E_turn_off_losses;\nreal turn_off_losses_table[16] = { 0.0, 0.0, 0.0, 0.0, 0.0, 0.6, 0.88, 1.177, 0.0, 0.0, 0.0, 0.0, 0.0, 0.9094, 1.25, 1.784 };\nreal current_axis_conduction_losses[12] = { 0.0, 100.0, 200.0, 400.0, 600.0, 700.0, 800.0, 900.0, 1000.0, 1200.0, 1400.0, 1600.0 };\nreal temperature_axis_conduction_losses[2] = { 25.0, 125.0 };\nreal v_conduction_losses;\nreal conduction_losses_table[24] = { 0.0, 1.5, 1.8, 2.3, 2.69, 2.9, 3.1, 3.25, 3.41, 3.73, 4.0, 4.31, 0.0, 1.63, 2.09, 2.77, 3.37, 3.63, 3.8, 4.11, 4.37, 4.81, 5.29, 5.7 };\nreal current_axis_turn_on_losses[4] = { 0.0, 400.0, 800.0, 1200.0 };\nreal voltage_axis_turn_on_losses[2] = { 0.0, 1800.0 };\nreal temperature_axis_turn_on_losses[2] = { 25.0, 125.0 };\nreal E_turn_on_losses;\nreal turn_on_losses_table[16] = { 0.0, 0.0, 0.0, 0.0, 0.0, 0.4068, 1.001, 1.822, 0.0, 0.0, 0.0, 0.0, 0.0, 0.6317, 1.38, 1.784 };\n\'}}"
+            user_vars_transistor = "User variables transistor"
+            user_vars_diode = "User variables diode"
+            Vce = "1.3"
+            Rce = "0"
+            Vd = "1.2"
+            Rd = "0"
+            i_sw = "[0.0, 6.0, 12.0, 18.0, 24.0]"
+            v_sw = "[0.0, 600.0]"
+            temp_sw = "[25.0, 50.0, 75.0, 100.0, 125.0]"
+            vce_table_out = "[1.3, 1.3, 1.3, 1.3, 1.3]"
+            vd_table_out = "[1.2, 1.2, 1.2, 1.2, 1.2]"
+            et_on_table_out = "[[0.0, 0.0275e-3, 0.15e-3, 0.275e-3, 0.3e-3], [0.35*3.8e-3, 0.4*3.8e-3, 0.8*3.8e-3, 0.68*3.8e-3, 0.9*3.8e-3], [0.65*3.8e-3, 0.9*3.8e-3, 1.2*3.8e-3, 1.5*3.8e-3, 1.7*3.8e-3], [0.9*3.8e-3, 1.3*3.8e-3, 1.7*3.8e-3, 1.9*3.8e-3, 2.25*3.8e-3], [1.1*3.8e-3, 1.7*3.8e-3, 2.1*3.8e-3, 2.3*3.8e-3, 2.5*3.8e-3]]"
+            et_off_table_out = "[[0.0, 0.0275e-3, 0.15e-3, 0.275e-3, 0.3e-3], [0.35*2.1e-3, 0.4*2.1e-3, 0.8*2.1e-3, 0.68*2.1e-3, 0.9*2.1e-3], [0.65*2.1e-3, 0.9*2.1e-3, 1.2*2.1e-3, 1.5*2.1e-3, 1.7*2.1e-3], [0.9*2.1e-3, 1.3*2.1e-3, 1.7*2.1e-3, 1.9*2.1e-3, 2.25*2.1e-3], [1.1*2.1e-3, 1.7*2.1e-3, 2.1*2.1e-3, 2.3*2.1e-3, 2.5*2.1e-3]]"
+            ed_off_table_out = "[[0.0, 0.0275e-3, 0.15e-3, 0.275e-3, 0.3e-3], [0.35*2.2e-3, 0.4*2.2e-3, 0.8*2.2e-3, 0.68*2.2e-3, 0.9*2.2e-3], [0.65*2.2e-3, 0.9*2.2e-3, 1.2*2.2e-3, 1.5*2.2e-3, 1.7*2.2e-3], [0.9*2.2e-3, 1.3*2.2e-3, 1.7*2.2e-3, 1.9*2.2e-3, 2.25*2.2e-3], [1.1*2.2e-3, 1.7*2.2e-3, 2.1*2.2e-3, 2.3*2.2e-3, 2.5*2.2e-3]]"
+            load_switching_data_from_xml = "Import losses data from xml files"
+            temp_estimation = "False"
+            thermal_networks_type = "Foster"
+            switch_Rth = "[0.159, 0.133, 0.120, 0.038]"
+            switch_Tth = "[1.1e-1, 1.56e-2, 1.35e-3, 1.51e-4]"
+            switch_Cth = "[0.0029, 0.0097, 0.1068, 0.8500]"
+            diode_Rth = "[0.159, 0.133, 0.120, 0.038]"
+            diode_Tth = "[1.1e-1, 1.56e-2, 1.35e-3, 1.51e-4]"
+            diode_Cth = "[0.0029, 0.0097, 0.1068, 0.8500]"
+            loss_exec_rate = "100e-6"
+            visualize_luts = "Visualize Lookup Tables"
+            show_cnt_out = "False"
+            PESB_Optimization = "True"
+            dtv_flag_en = "True"
+            reserved_parameter1 = "0"
+            predictive_diode_turn_off = "False"
+        }
+
+        "core/Signal Controlled Voltage Source" {
+            execution_rate = "inherit"
+        }
+
+        "core/Single Pole Single Throw Contactor" {
+            signal_access = "inherit"
+            switches_option = "False"
+            resistance = "1.0"
+            ctrl_src = "Digital input"
+            ctrl_mode = "switch"
+            Sa = "1"
+            Sa_logic = "active high"
+            pwm_enabling = "False"
+            pwm_enable_di = "13"
+            pwm_enable_inv = "active high"
+            enable_fb_out = "False"
+            fb_out_type = "real"
+            execution_rate = "inherit"
+            dtsm_switch_name = ""
+            dtsm_switch_ctrl = ""
+            initial_state = "off"
+            on_delay = "0"
+            off_delay = "0"
+            switching = "any current"
+            hide_int_meas = "False"
+        }
+
+        "core/Voltage Measurement" {
+            signal_access = "inherit"
+            bw_limit = "False"
+            frequency = "10e3"
+            comparator_enable = "False"
+            operator = "greater"
+            threshold = "0"
+            cmp_abs_value = "False"
+            feed_forward = "false"
+            sig_output = "False"
+            sig_output_filt_and_full_bw = "False"
+            execution_rate = "100e-6"
+            addr = "0"
+            nd_msr_estimation = "false"
+            dev_cpl_msr = "false"
+            host_device = "0"
+            output_to_device = "0"
+            dev_cpl_index = "0"
+            dev_cpl_var_nb = "0"
+            visible = "True"
+            override_signal_name = "False"
+            signal_name = ""
+        }
+    }
+
+    CODE model_init
+        # ENEL 585 Fall 2026 - Project B HIL plant parameters.
+        # Edit the load settings for your operating points, then recompile.
+        # Sources: Project B sheet (Rev13), Inverter Box Setup Guide v2, vault notes.
+        
+        # Load bank settings [Ohm] (12.5-250 Ohm bank). SCADA 'Load A' / 'Load B' switch them in.
+        R_load_A = 50.0
+        R_load_B = 25.0
+        
+        # Filter: two branches of the LCL board (Wurth 7443783533470, 47 uH +/-20 %)
+        L_f = 47e-6
+        R_Lf = 11.8e-3      # inductor DC resistance, typical
+        C_f = 62e-6
+        R_bleed = 100e3     # bleeder across each filter capacitor
+        
+        # DC link (SEMITEACH): 1.1 mF, 2 x 22 kOhm balancing resistors in series
+        C_dc = 1.1e-3
+        R_bal = 44e3
+        
+        # ITECH IT-M3632 in source mode: constant-voltage with a +/-10 A current limit
+        R_itech = 0.05      # assumed output resistance
+        I_lim_itech = 10.0
+        
+        # Interface-board sense chain: V_ADC = 1.62 V + K * H(s) * V_BNC
+        # Measured on IB01 (2026-11-30): ~81 Hz (V) / ~83 Hz (I) 1st-order low-pass pole (~330 nF cap).
+        V_adc_offset = 1.62
+        K_vch = 0.2125      # voltage channels
+        K_ich = 0.1538      # current channels
+        f_p1 = 10000.0   # Hz, FPGA anti-aliasing filter (before 50 kHz SP sampling)
+        f_cv = 81.0   # Hz, measured voltage-channel 1st-order pole
+        f_ci = 83.0   # Hz, measured current-channel 1st-order pole
+        tf_num_v = [1]
+        tf_den_v = [1/(2*3.141592653589793*f_cv), 1]
+        tf_num_i = [1]
+        tf_den_i = [1/(2*3.141592653589793*f_ci), 1]
+    ENDCODE
+}
