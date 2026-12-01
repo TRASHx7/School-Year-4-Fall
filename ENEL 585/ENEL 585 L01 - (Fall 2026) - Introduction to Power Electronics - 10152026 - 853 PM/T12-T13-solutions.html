@@ -1,0 +1,1154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ENEL 585 — T12 &amp; T13 Worked Solutions</title>
+<script>
+window.MathJax = { tex: { inlineMath: [['\\(','\\)']], displayMath: [['\\[','\\]']] }, chtml: { scale: 1.0 } };
+</script>
+<script async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+<style>
+:root{
+  --bg:#fbfaf7; --fg:#1d1d1f; --muted:#5f6368; --rule:#dedbd2; --card:#ffffff;
+  --f:#1f5fae; --fbg:#eaf1fb; --id:#7a3fb0; --idbg:#f3ecfa; --s:#9a5b00; --sbg:#fdf3e2;
+  --r:#1f7a3d; --rbg:#e8f5ec; --w:#55595e; --wbg:#f1f1ef; --acc:#b3261e;
+}
+@media (prefers-color-scheme: dark){
+  :root{ --bg:#17181a; --fg:#e8e6e1; --muted:#a4a7ab; --rule:#34363a; --card:#1f2023;
+    --f:#8db8f0; --fbg:#1c2633; --id:#c9a2ef; --idbg:#2a2133; --s:#f0b35b; --sbg:#33291a;
+    --r:#7fd39a; --rbg:#1b2c21; --w:#b9bcc0; --wbg:#26272a; --acc:#ff8a80; }
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.6 "Segoe UI",system-ui,-apple-system,sans-serif}
+header{padding:28px 32px 18px;border-bottom:1px solid var(--rule)}
+header h1{margin:0 0 4px;font-size:1.6rem}
+header .sub{color:var(--muted)}
+.layout{display:grid;grid-template-columns:250px 1fr}
+nav{position:sticky;top:0;align-self:start;max-height:100vh;overflow:auto;padding:18px 16px;border-right:1px solid var(--rule);font-size:.9rem}
+nav h4{margin:14px 0 6px;font-size:.78rem;text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
+nav a{display:block;padding:4px 8px;border-radius:6px;color:var(--fg);text-decoration:none}
+nav a:hover{background:var(--wbg)}
+nav a .ref{font-weight:600;margin-right:6px}
+nav button{width:100%;margin:4px 0;padding:7px 10px;border:1px solid var(--rule);background:var(--card);color:var(--fg);border-radius:8px;cursor:pointer;font:inherit}
+nav button:hover{background:var(--wbg)}
+main{padding:24px 36px 80px;max-width:980px;min-width:0}
+article,.howto{min-width:0;overflow-wrap:break-word}
+mjx-container[display="true"]{overflow-x:auto;overflow-y:hidden;max-width:100%}
+.howto{background:var(--card);border:1px solid var(--rule);border-radius:10px;padding:14px 18px;margin-bottom:28px}
+.howto p{margin:.3em 0}
+.legend span{display:inline-block;margin:2px 6px 2px 0}
+h2.topic{margin:40px 0 6px;font-size:1.35rem;border-bottom:2px solid var(--fg);padding-bottom:4px}
+article{background:var(--card);border:1px solid var(--rule);border-radius:12px;padding:22px 26px;margin:22px 0}
+article h3{margin:0 0 2px;font-size:1.25rem}
+article .src{color:var(--muted);font-size:.9rem;margin-bottom:12px}
+h4.sec{margin:18px 0 6px;font-size:1rem;text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}
+table.giv{display:block;overflow-x:auto;max-width:100%;border-collapse:collapse;margin:6px 0 4px;font-size:.95rem}
+table.giv td,table.giv th{border:1px solid var(--rule);padding:4px 10px;text-align:left;vertical-align:top}
+table.giv th{background:var(--wbg)}
+ol.forms{margin:6px 0;padding-left:22px}
+ol.forms li{margin:4px 0}
+.part{margin:22px 0 6px;padding-top:12px;border-top:1px dashed var(--rule)}
+.part > .q{font-weight:600}
+.part > .q .lbl{display:inline-block;min-width:30px;color:var(--acc)}
+details.sol{margin-top:8px}
+details.sol > summary{cursor:pointer;color:var(--muted);font-size:.9rem;margin-bottom:6px;user-select:none}
+.step{margin:12px 0 14px;padding-left:12px;border-left:3px solid var(--rule)}
+.step > .sh{font-weight:600;margin-bottom:4px}
+.row{display:grid;grid-template-columns:96px 1fr;gap:10px;align-items:start;margin:5px 0}
+.tag{display:inline-block;font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.05em;padding:2px 7px;border-radius:5px;text-align:center;margin-top:4px}
+.tag.f{color:var(--f);background:var(--fbg)}
+.tag.i{color:var(--id);background:var(--idbg)}
+.tag.s{color:var(--s);background:var(--sbg)}
+.tag.r{color:var(--r);background:var(--rbg)}
+.tag.w{color:var(--w);background:var(--wbg)}
+.row > div{overflow-x:auto;min-width:0}
+.row > div p{margin:.2em 0}
+.ans{margin:10px 0 0;padding:8px 14px;background:var(--rbg);border-radius:8px;border-left:4px solid var(--r)}
+.ans b{color:var(--r)}
+.note{color:var(--muted);font-size:.93rem}
+.final{margin-top:18px;padding:10px 16px;border:2px solid var(--r);border-radius:10px}
+.final h4{margin:0 0 4px;color:var(--r)}
+.final ul{margin:4px 0;padding-left:20px}
+svg.fig{display:block;margin:8px auto;max-width:100%;color:var(--fg)}
+@media (max-width:860px){.layout{grid-template-columns:1fr}nav{position:static;max-height:none;border-right:0;border-bottom:1px solid var(--rule)}main{padding:18px}.row{grid-template-columns:1fr}.row .tag{justify-self:start}}
+body.quiz .final{display:none}
+@media print{nav{display:none}.layout{display:block}details.sol{display:block}details.sol>summary{display:none}article{break-inside:auto}}
+</style>
+</head>
+<body>
+<header>
+  <h1>ENEL 585 — Topics 12 &amp; 13: Worked Solutions</h1>
+  <div class="sub">Every practice problem from <code>problems.html</code> for T12 (Three-Phase Converters) and T13 (Magnetics), worked step by step in the lecture notation.</div>
+</header>
+<div class="layout">
+<nav>
+  <button id="hideAll">Hide all solutions</button>
+  <button id="showAll">Show all solutions</button>
+  <h4>T12 — Three-Phase</h4>
+  <a href="#G1"><span class="ref">G.1</span>What the controller measures</a>
+  <a href="#G2"><span class="ref">G.2</span>Current reference &amp; modulation</a>
+  <a href="#G3"><span class="ref">G.3</span>A STATCOM, one pass</a>
+  <a href="#G4"><span class="ref">G.4</span>Sizing for the operating range</a>
+  <a href="#G5"><span class="ref">G.5</span>Delay compensation</a>
+  <a href="#G6"><span class="ref">G.6</span>Negative sequence</a>
+  <h4>T13 — Magnetics</h4>
+  <a href="#K201"><span class="ref">K 20.1</span>Buck inductor on an RM core</a>
+  <a href="#H1"><span class="ref">H.1</span>Full-bridge transformer</a>
+  <a href="#K203"><span class="ref">K 20.3</span>Input-filter inductor</a>
+  <a href="#K181"><span class="ref">K 18.1</span>Three-leg core, outer winding</a>
+</nav>
+<main>
+
+<div class="howto">
+  <p><b>How to use this.</b> Try each part yourself first: hit <i>Hide all solutions</i>, work the part, then open its solution and compare line by line. Every step is laid out the same way:</p>
+  <p class="legend"><span class="tag f">Formula</span> the equation used and where it comes from &nbsp; <span class="tag i">Identity</span> a trig/algebra identity or substitution used &nbsp; <span class="tag s">Substitute</span> numbers plugged in &nbsp; <span class="tag r">Result</span> the answer &nbsp; <span class="tag w">Why</span> the reasoning</p>
+  <p class="note">Conventions (from the Topic 12 notes): amplitude-invariant Clarke transform (the \(\tfrac23\) version), so a balanced set of peak \(\hat X\) gives \(x_\alpha=\hat X\cos\omega t,\ x_\beta=\hat X\sin\omega t\); currents positive toward the grid; \(Q_g&gt;0\) when the current lags the grid voltage; \(\omega=2\pi\cdot 60=376.99\) rad/s; \(\mu_0=4\pi\times10^{-7}\) H/m.</p>
+</div>
+
+<h2 class="topic">Topic 12 — Three-Phase Converters</h2>
+
+<!-- ======================= G.1 ======================= -->
+<article id="G1">
+<h3>G.1 — What the controller measures</h3>
+<div class="src">ENEL 585 practice problem G.1 · core</div>
+
+<h4 class="sec">The problem</h4>
+<p>A converter feeds a balanced 60 Hz grid with no neutral wire. At one sample it measures two line-to-line voltages and two phase currents. Turn those into \(\alpha\beta\) quantities, find the grid peak and angle, the instantaneous \(p\) and \(q\), the dc-link current, and explain why two current sensors suffice.</p>
+
+<h4 class="sec">Givens</h4>
+<table class="giv">
+<tr><th>Quantity</th><th>Value</th></tr>
+<tr><td>\(v_{AB}=v_{gA}-v_{gB}\)</td><td>54.1 V</td></tr>
+<tr><td>\(v_{BC}=v_{gB}-v_{gC}\)</td><td>238.8 V</td></tr>
+<tr><td>\(i_{LA}\), \(i_{LB}\)</td><td>14.12 A, 1.52 A (positive toward grid)</td></tr>
+<tr><td>Grid</td><td>balanced, 60 Hz, \(v_{gA}=\hat V_g\cos\omega t\), no neutral wire</td></tr>
+<tr><td>Commands</td><td>\(P^*=4.5\) kW, \(Q_g^*=1.2\) kvar</td></tr>
+<tr><td>DC link</td><td>\(v_d=400\) V, converter lossless</td></tr>
+</table>
+
+<h4 class="sec">Formulas used</h4>
+<ol class="forms">
+<li>Clarke rows: \(x_\alpha=\tfrac13(2x_A-x_B-x_C)\), \(\;x_\beta=\dfrac{x_B-x_C}{\sqrt3}\), \(\;x_0=\tfrac13(x_A+x_B+x_C)\)</li>
+<li>From two line-to-line probes: \(v_\alpha=\dfrac{2v_{AB}+v_{BC}}{3}\), \(\;v_\beta=\dfrac{v_{BC}}{\sqrt3}\)</li>
+<li>Balanced positive sequence: \(v_{g\alpha}=\hat V_g\cos\omega t,\ v_{g\beta}=\hat V_g\sin\omega t\;\Rightarrow\;\hat V_g=\sqrt{v_{g\alpha}^2+v_{g\beta}^2}\), \(\omega t=\operatorname{atan2}(v_{g\beta},v_{g\alpha})\)</li>
+<li>KCL at the floating neutral: \(i_{LA}+i_{LB}+i_{LC}=0\)</li>
+<li>Instantaneous power: \(p=\tfrac32(v_{g\alpha}i_{L\alpha}+v_{g\beta}i_{L\beta})\), \(\;q=\tfrac32(v_{g\beta}i_{L\alpha}-v_{g\alpha}i_{L\beta})\)</li>
+<li>Lossless converter power balance: \(v_d\,i_d=p\)</li>
+</ol>
+
+<div class="part"><div class="q"><span class="lbl">(a)</span>Find \(v_{g\alpha}\), \(v_{g\beta}\), \(\hat V_g\) and \(\omega t\).</div>
+<details class="sol" open><summary>Worked solution</summary>
+<div class="step"><div class="sh">Step 1 — Why the line-to-line formula works</div>
+<div class="row"><span class="tag f">Formula</span><div>\[v_\alpha=\tfrac13\left(2v_A-v_B-v_C\right)\]</div></div>
+<div class="row"><span class="tag i">Identity</span><div><p>Regroup the numerator into differences:</p>\[2v_A-v_B-v_C=2(v_A-v_B)+(v_B-v_C)=2v_{AB}+v_{BC}\]<p>and \(v_B-v_C=v_{BC}\) directly. So no neutral access is needed:</p>\[v_\alpha=\frac{2v_{AB}+v_{BC}}{3},\qquad v_\beta=\frac{v_{BC}}{\sqrt3}\]</div></div>
+</div>
+<div class="step"><div class="sh">Step 2 — Compute \(v_{g\alpha}\) and \(v_{g\beta}\)</div>
+<div class="row"><span class="tag s">Substitute</span><div>\[v_{g\alpha}=\frac{2(54.1)+238.8}{3}=\frac{108.2+238.8}{3}=\frac{347.0}{3}\]\[v_{g\beta}=\frac{238.8}{\sqrt3}=\frac{238.8}{1.7321}\]</div></div>
+<div class="row"><span class="tag r">Result</span><div>\(v_{g\alpha}=115.7\) V, \(\;v_{g\beta}=137.9\) V</div></div>
+</div>
+<div class="step"><div class="sh">Step 3 — Peak of the grid phase voltage</div>
+<div class="row"><span class="tag i">Identity</span><div>\[v_{g\alpha}^2+v_{g\beta}^2=\hat V_g^2\left(\cos^2\omega t+\sin^2\omega t\right)=\hat V_g^2\]</div></div>
+<div class="row"><span class="tag s">Substitute</span><div>\[\hat V_g=\sqrt{115.67^2+137.87^2}=\sqrt{13\,379+19\,008}=\sqrt{32\,387}\]</div></div>
+<div class="row"><span class="tag r">Result</span><div>\(\hat V_g=180.0\) V &nbsp;(i.e. 127.3 V rms per phase, 220 V line to line)</div></div>
+</div>
+<div class="step"><div class="sh">Step 4 — Angle of the sample</div>
+<div class="row"><span class="tag f">Formula</span><div>\[\tan\omega t=\frac{\hat V_g\sin\omega t}{\hat V_g\cos\omega t}=\frac{v_{g\beta}}{v_{g\alpha}}\]</div></div>
+<div class="row"><span class="tag s">Substitute</span><div>\[\tan\omega t=\frac{137.87}{115.67}=1.1920\;\Rightarrow\;\omega t=\tan^{-1}(1.1920)\]<p>Both components are positive, so the angle is in the first quadrant.</p></div></div>
+<div class="row"><span class="tag r">Result</span><div>\(\omega t=50.0^\circ\). Check: \(180\cos50^\circ=115.7\) V ✓</div></div>
+</div>
+<div class="ans"><b>(a)</b> \(v_{g\alpha}=115.7\) V, \(v_{g\beta}=137.9\) V, \(\hat V_g=180.0\) V, \(\omega t=50.0^\circ\)</div>
+</details></div>
+
+<div class="part"><div class="q"><span class="lbl">(b)</span>Find \(i_{LC}\), \(i_{L\alpha}\) and \(i_{L\beta}\).</div>
+<details class="sol" open><summary>Worked solution</summary>
+<div class="step"><div class="sh">Step 1 — Third current from KCL</div>
+<div class="row"><span class="tag f">Formula</span><div>No neutral wire, so KCL at \(n\): \(\;i_{LA}+i_{LB}+i_{LC}=0\;\Rightarrow\;i_{LC}=-(i_{LA}+i_{LB})\)</div></div>
+<div class="row"><span class="tag s">Substitute</span><div>\(i_{LC}=-(14.12+1.52)\)</div></div>
+<div class="row"><span class="tag r">Result</span><div>\(i_{LC}=-15.64\) A</div></div>
+</div>
+<div class="step"><div class="sh">Step 2 — \(i_{L\alpha}\)</div>
+<div class="row"><span class="tag f">Formula</span><div>\[i_{L\alpha}=\tfrac13\left(2i_{LA}-i_{LB}-i_{LC}\right)\]</div></div>
+<div class="row"><span class="tag s">Substitute</span><div>\[i_{L\alpha}=\tfrac13\left(2(14.12)-1.52-(-15.64)\right)=\tfrac13(28.24-1.52+15.64)=\tfrac{42.36}{3}\]</div></div>
+<div class="row"><span class="tag w">Why</span><div>Shortcut: row 1 is \(x_\alpha=x_A-x_0\), and \(i_0=0\) here, so \(i_{L\alpha}=i_{LA}\) directly.</div></div>
+<div class="row"><span class="tag r">Result</span><div>\(i_{L\alpha}=14.12\) A</div></div>
+</div>
+<div class="step"><div class="sh">Step 3 — \(i_{L\beta}\)</div>
+<div class="row"><span class="tag f">Formula</span><div>\[i_{L\beta}=\frac{i_{LB}-i_{LC}}{\sqrt3}\]</div></div>
+<div class="row"><span class="tag i">Identity</span><div>Substituting \(i_{LC}=-i_{LA}-i_{LB}\) gives the two-sensor form \(\;i_{L\beta}=\dfrac{i_{LA}+2i_{LB}}{\sqrt3}\).</div></div>
+<div class="row"><span class="tag s">Substitute</span><div>\[i_{L\beta}=\frac{1.52-(-15.64)}{\sqrt3}=\frac{17.16}{1.7321}\quad\left(=\frac{14.12+2(1.52)}{\sqrt3}\ \text{✓}\right)\]</div></div>
+<div class="row"><span class="tag r">Result</span><div>\(i_{L\beta}=9.91\) A</div></div>
+</div>
+<div class="ans"><b>(b)</b> \(i_{LC}=-15.64\) A, \(i_{L\alpha}=14.12\) A, \(i_{L\beta}=9.91\) A</div>
+</details></div>
+
+<div class="part"><div class="q"><span class="lbl">(c)</span>Find \(p\) and \(q\). Is the controller tracking \(P^*=4.5\) kW, \(Q_g^*=1.2\) kvar? Does the current lead or lag, and by how much?</div>
+<details class="sol" open><summary>Worked solution</summary>
+<div class="step"><div class="sh">Step 1 — Real power</div>
+<div class="row"><span class="tag f">Formula</span><div>\[p=\tfrac32\left(v_{g\alpha}i_{L\alpha}+v_{g\beta}i_{L\beta}\right)\]</div></div>
+<div class="row"><span class="tag s">Substitute</span><div>\[p=\tfrac32\left[(115.67)(14.12)+(137.87)(9.907)\right]=\tfrac32\left[1633.2+1365.9\right]=\tfrac32(2999.1)\]</div></div>
+<div class="row"><span class="tag r">Result</span><div>\(p=4499\) W \(\approx 4.50\) kW</div></div>
+</div>
+<div class="step"><div class="sh">Step 2 — Reactive power</div>
+<div class="row"><span class="tag f">Formula</span><div>\[q=\tfrac32\left(v_{g\beta}i_{L\alpha}-v_{g\alpha}i_{L\beta}\right)\]</div></div>
+<div class="row"><span class="tag s">Substitute</span><div>\[q=\tfrac32\left[(137.87)(14.12)-(115.67)(9.907)\right]=\tfrac32\left[1946.7-1146.0\right]=\tfrac32(800.8)\]</div></div>
+<div class="row"><span class="tag r">Result</span><div>\(q=1201\) var \(\approx 1.20\) kvar → both match the commands: the controller is tracking.</div></div>
+</div>
+<div class="step"><div class="sh">Step 3 — Phase of the current against the voltage</div>
+<div class="row"><span class="tag f">Formula</span><div>Angle of a space vector: \(\theta=\operatorname{atan2}(x_\beta,x_\alpha)\). Phase difference \(\varphi=\theta_v-\theta_i\).</div></div>
+<div class="row"><span class="tag s">Substitute</span><div>\[\theta_i=\tan^{-1}\frac{9.907}{14.12}=35.06^\circ,\qquad \theta_v=50.0^\circ\]\[\varphi=50.0^\circ-35.06^\circ\]</div></div>
+<div class="row"><span class="tag w">Check</span><div>\(p=\tfrac32\hat V_g\hat I_L\cos\varphi\) and \(q=\tfrac32\hat V_g\hat I_L\sin\varphi\) so \(\tan\varphi=q/p=1.2/4.5=0.2667\Rightarrow\varphi=14.93^\circ\) ✓. Also \(\hat I_L=\sqrt{14.12^2+9.907^2}=17.25\) A.</div></div>
+<div class="row"><span class="tag r">Result</span><div>The current is at a smaller angle than the voltage, so it <b>lags by 14.9°</b> (consistent with \(q&gt;0\)).</div></div>
+</div>
+<div class="ans"><b>(c)</b> \(p=4.50\) kW, \(q=1.20\) kvar — on command; current lags \(v_g\) by 14.9°.</div>
+</details></div>
+
+<div class="part"><div class="q"><span class="lbl">(d)</span>With \(v_d=400\) V and a lossless converter, find the dc-link current. How does it vary through the cycle?</div>
+<details class="sol" open><summary>Worked solution</summary>
+<div class="step"><div class="sh">Step 1 — Power balance</div>
+<div class="row"><span class="tag f">Formula</span><div>Lossless: power in from the link = power out to the grid, \(\;v_d\,i_d=p\;\Rightarrow\;i_d=p/v_d\)</div></div>
+<div class="row"><span class="tag s">Substitute</span><div>\(i_d=\dfrac{4500}{400}\)</div></div>
+<div class="row"><span class="tag r">Result</span><div>\(i_d=11.25\) A (averaged over a switching period)</div></div>
+</div>
+<div class="step"><div class="sh">Step 2 — Is \(p\) constant through the line cycle?</div>
+<div class="row"><span class="tag f">Formula</span><div>Balanced currents: \(i_{L\alpha}=\hat I\cos(\omega t-\varphi),\ i_{L\beta}=\hat I\sin(\omega t-\varphi)\)</div></div>
+<div class="row"><span class="tag i">Identity</span><div>\[p=\tfrac32\hat V_g\hat I\left[\cos\omega t\cos(\omega t-\varphi)+\sin\omega t\sin(\omega t-\varphi)\right]=\tfrac32\hat V_g\hat I\cos\varphi\]<p>using \(\cos A\cos B+\sin A\sin B=\cos(A-B)\) with \(A-B=\varphi\). No \(\omega t\) is left.</p></div></div>
+<div class="row"><span class="tag w">Why</span><div>A single phase has \(p_A=P+P\cos2\omega t\); the three \(2\omega\) terms are a balanced set and sum to zero. So \(i_d\) has <b>no 120 Hz component</b> (unlike a single-phase inverter), only switching ripple.</div></div>
+</div>
+<div class="ans"><b>(d)</b> \(i_d=11.25\) A, constant over the line cycle.</div>
+</details></div>
+
+<div class="part"><div class="q"><span class="lbl">(e)</span>Why are two current sensors enough, and when would a third be needed?</div>
+<details class="sol" open><summary>Worked solution</summary>
+<div class="step">
+<div class="row"><span class="tag w">Why</span><div><p>No neutral wire → KCL forces \(i_{LA}+i_{LB}+i_{LC}=0\) at every instant, so the zero-sequence current \(i_0=\tfrac13(i_A+i_B+i_C)=0\) and the third current is fully determined: \(i_{LC}=-i_{LA}-i_{LB}\). The \(\alpha\beta\) currents only need two independent numbers.</p>
+<p>A third sensor is needed when current has another way back — a neutral wire, or a ground path during a fault (then \(i_0\neq0\)) — or to detect a failed sensor (redundancy check: the three should sum to zero).</p></div></div>
+</div>
+<div class="ans"><b>(e)</b> KCL with no neutral makes the third current redundant; add one if there is a neutral/ground return path or for fault detection.</div>
+</details></div>
+
+<div class="final"><h4>Final answers G.1</h4><ul>
+<li>(a) 115.7 V, 137.9 V; \(\hat V_g=180.0\) V; \(\omega t=50.0^\circ\)</li>
+<li>(b) \(i_{LC}=-15.64\) A; \(i_{L\alpha}=14.12\) A; \(i_{L\beta}=9.91\) A</li>
+<li>(c) \(p=4.50\) kW, \(q=1.20\) kvar; lags by 14.9°</li>
+<li>(d) \(i_d=11.25\) A, no 120 Hz part</li>
+<li>(e) KCL, \(i_0=0\)</li></ul></div>
+</article>
+
+<!-- ======================= G.2 ======================= -->
+<article id="G2">
+<h3>G.2 — A grid converter: current reference and modulation</h3>
+<div class="src">ENEL 585 practice problem G.2 · core</div>
+
+<h4 class="sec">The problem</h4>
+<p>A three-leg converter delivers \(P^*\) and \(Q_g^*\) into a 240 V (line-line rms) grid through 3 mH per phase from a 440 V link with sine-triangle PWM. Find the current, the references at one instant, the converter voltage and modulation index needed, and whether a 10 % grid rise can be handled.</p>
+
+<h4 class="sec">Givens</h4>
+<table class="giv">
+<tr><th>Quantity</th><th>Value</th></tr>
+<tr><td>Grid</td><td>240 V line-line rms, 60 Hz, balanced, \(v_{gA}=\hat V_g\cos\omega t\)</td></tr>
+<tr><td>\(L\) per phase</td><td>3 mH</td></tr>
+<tr><td>\(v_d\)</td><td>440 V, sine PWM, \(m_i\le1\)</td></tr>
+<tr><td>Commands</td><td>\(P^*=7.2\) kW, \(Q_g^*=2.4\) kvar (lagging)</td></tr>
+</table>
+
+<h4 class="sec">Formulas used</h4>
+<ol class="forms">
+<li>Peak phase voltage: \(\hat V_g=\sqrt2\,V_{LL}/\sqrt3\)</li>
+<li>\(P=\tfrac32\hat V_g\hat I\cos\varphi\), \(Q_g=\tfrac32\hat V_g\hat I\sin\varphi\;\Rightarrow\;\hat I=\dfrac{2S}{3\hat V_g}\), \(S=\sqrt{P^2+Q^2}\), \(\varphi=\tan^{-1}(Q/P)\)</li>
+<li>Current reference: \(\begin{bmatrix}i^*_{L\alpha}\\ i^*_{L\beta}\end{bmatrix}=\dfrac{2}{3\hat V_g}\begin{bmatrix}\cos\omega t&amp; \sin\omega t\\ \sin\omega t&amp; -\cos\omega t\end{bmatrix}\begin{bmatrix}P^*\\ Q_g^*\end{bmatrix}\)</li>
+<li>Inverse Clarke (\(x_0=0\)): \(x_A=x_\alpha\), \(x_B=-\tfrac12x_\alpha+\tfrac{\sqrt3}{2}x_\beta\), \(x_C=-\tfrac12x_\alpha-\tfrac{\sqrt3}{2}x_\beta\)</li>
+<li>Steady-state KVL per phase (phasors, peak values): \(\hat{\underline V}_t=\hat{\underline V}_g+j\omega L\,\hat{\underline I}\)</li>
+<li>Sine PWM leg: fundamental peak \(=m_i v_d/2\Rightarrow m_i=\dfrac{\hat V_t}{v_d/2}\le1\)</li>
+</ol>
+
+<div class="part"><div class="q"><span class="lbl">(a)</span>Find \(\hat V_g\), the peak phase current and its phase relative to the grid voltage.</div>
+<details class="sol" open><summary>Worked solution</summary>
+<div class="step"><div class="sh">Step 1 — Grid peak phase voltage</div>
+<div class="row"><span class="tag f">Formula</span><div>\(V_{ph,rms}=V_{LL}/\sqrt3\), \(\;\hat V_g=\sqrt2\,V_{ph,rms}\)</div></div>
+<div class="row"><span class="tag s">Substitute</span><div>\[\hat V_g=\sqrt2\cdot\frac{240}{\sqrt3}=\sqrt2\,(138.56)\]</div></div>
+<div class="row"><span class="tag r">Result</span><div>\(\hat V_g=195.96\) V</div></div>
+</div>
+<div class="step"><div class="sh">Step 2 — Apparent power and peak current</div>
+<div class="row"><span class="tag i">Identity</span><div>Square and add \(P\) and \(Q_g\): \(P^2+Q_g^2=\left(\tfrac32\hat V_g\hat I\right)^2(\cos^2\varphi+\sin^2\varphi)\;\Rightarrow\;S=\tfrac32\hat V_g\hat I\)</div></div>
+<div class="row"><span class="tag s">Substitute</span><div>\[S=\sqrt{7200^2+2400^2}=7589.5\ \text{VA},\qquad \hat I=\frac{2(7589.5)}{3(195.96)}=\frac{15\,179}{587.9}\]</div></div>
+<div class="row"><span class="tag r">Result</span><div>\(\hat I=25.82\) A</div></div>
+</div>
+<div class="step"><div class="sh">Step 3 — Phase angle</div>
+<div class="row"><span class="tag f">Formula</span><div>Divide: \(Q_g/P=\tan\varphi\)</div></div>
+<div class="row"><span class="tag s">Substitute</span><div>\(\varphi=\tan^{-1}(2400/7200)=\tan^{-1}(1/3)\)</div></div>
+<div class="row"><span class="tag r">Result</span><div>\(\varphi=18.43^\circ\); \(Q_g&gt;0\) → current <b>lags</b> \(v_{gA}\) by 18.4°.</div></div>
+</div>
+<div class="ans"><b>(a)</b> \(\hat V_g=196.0\) V; \(\hat I=25.8\) A, lagging by 18.4°.</div>
+</details></div>
+
+<div class="part"><div class="q"><span class="lbl">(b)</span>At \(\omega t=60^\circ\), find \(i^*_{L\alpha}\), \(i^*_{L\beta}\) and the three phase references.</div>
+<details class="sol" open><summary>Worked solution</summary>
+<div class="step"><div class="sh">Step 1 — The \(\alpha\beta\) references</div>
+<div class="row"><span class="tag f">Formula</span><div>\[i^*_{L\alpha}=\frac{2}{3\hat V_g}\left(P^*\cos\omega t+Q_g^*\sin\omega t\right),\qquad i^*_{L\beta}=\frac{2}{3\hat V_g}\left(P^*\sin\omega t-Q_g^*\cos\omega t\right)\]</div></div>
+<div class="row"><span class="tag s">Substitute</span><div>\[\frac{2}{3\hat V_g}=\frac{2}{3(195.96)}=3.4021\times10^{-3}\ \text{V}^{-1}\]\[i^*_{L\alpha}=3.4021\times10^{-3}\left[7200(0.5)+2400(0.8660)\right]=3.4021\times10^{-3}(3600+2078.5)\]\[i^*_{L\beta}=3.4021\times10^{-3}\left[7200(0.8660)-2400(0.5)\right]=3.4021\times10^{-3}(6235.4-1200)\]</div></div>
+<div class="row"><span class="tag r">Result</span><div>\(i^*_{L\alpha}=19.32\) A, \(\;i^*_{L\beta}=17.13\) A</div></div>
+<div class="row"><span class="tag w">Check</span><div>They should equal \(\hat I\cos(\omega t-\varphi)\) and \(\hat I\sin(\omega t-\varphi)\): \(25.82\cos41.57^\circ=19.32\) ✓, \(25.82\sin41.57^\circ=17.13\) ✓</div></div>
+</div>
+<div class="step"><div class="sh">Step 2 — Back to three phases with \(\mathbf T^{-1}\)</div>
+<div class="row"><span class="tag f">Formula</span><div>\(i_A=i_\alpha,\quad i_B=-\tfrac12 i_\alpha+\tfrac{\sqrt3}{2}i_\beta,\quad i_C=-\tfrac12 i_\alpha-\tfrac{\sqrt3}{2}i_\beta\)</div></div>
+<div class="row"><span class="tag s">Substitute</span><div>\[i^*_{LA}=19.32\]\[i^*_{LB}=-\tfrac12(19.32)+0.8660(17.13)=-9.659+14.835\]\[i^*_{LC}=-9.659-14.835\]</div></div>
+<div class="row"><span class="tag r">Result</span><div>\(i^*_{LA}=19.32\) A, \(i^*_{LB}=5.18\) A, \(i^*_{LC}=-24.49\) A &nbsp;(sum = 0 ✓)</div></div>
+</div>
+<div class="ans"><b>(b)</b> \(i^*_{L\alpha}=19.32\), \(i^*_{L\beta}=17.13\); \(i^*_{LA}=19.32\), \(i^*_{LB}=5.18\), \(i^*_{LC}=-24.49\) A</div>
+</details></div>
+
+<div class="part"><div class="q"><span class="lbl">(c)</span>Find the peak and phase of the fundamental of \(v_{tAN}\), the \(m_i\) it needs, whether 440 V is enough, and the smallest \(v_d\).</div>
+<details class="sol" open><summary>Worked solution</summary>
+<div class="step"><div class="sh">Step 1 — KVL in phasor form</div>
+<div class="row"><span class="tag f">Formula</span><div>Per phase: \(L\,di_{LA}/dt=v_{tAN}-v_{nN}-v_{gA}\). In \(\alpha\beta\) (or per phase in steady state, where \(v_{nN}\) has no fundamental), \(d/dt\to j\omega\):\[\hat{\underline V}_t=\hat{\underline V}_g+j\omega L\,\hat{\underline I}\]</div></div>
+<div class="row"><span class="tag i">Identity</span><div>\(j=1\angle90^\circ\), so \(j\,\hat I\angle(-\varphi)=\hat I\angle(90^\circ-\varphi)\). Then convert polar → rectangular: \(X\angle\theta=X\cos\theta+jX\sin\theta\).</div></div>
+</div>
+<div class="step"><div class="sh">Step 2 — The inductor drop</div>
+<div class="row"><span class="tag s">Substitute</span><div>\[\omega L=2\pi(60)(0.003)=1.131\ \Omega,\qquad \omega L\hat I=1.131(25.82)=29.20\ \text{V}\]\[j\omega L\hat{\underline I}=29.20\angle(90^\circ-18.43^\circ)=29.20\angle71.57^\circ=9.234+j\,27.70\ \text{V}\]</div></div>
+</div>
+<div class="step"><div class="sh">Step 3 — Converter voltage</div>
+<div class="row"><span class="tag s">Substitute</span><div>\[\hat{\underline V}_t=195.96+9.234+j27.70=205.19+j27.70\]\[|\hat V_t|=\sqrt{205.19^2+27.70^2},\qquad \angle\hat V_t=\tan^{-1}\frac{27.70}{205.19}\]</div></div>
+<div class="row"><span class="tag r">Result</span><div>\(\hat V_t=207.1\) V, leading \(v_{gA}\) by 7.7°</div></div>
+</div>
+<div class="step"><div class="sh">Step 4 — Modulation index and minimum \(v_d\)</div>
+<div class="row"><span class="tag f">Formula</span><div>\(m_i=\dfrac{\hat V_t}{v_d/2}\le1\;\Rightarrow\;v_{d,\min}=2\hat V_t\)</div></div>
+<div class="row"><span class="tag s">Substitute</span><div>\(m_i=\dfrac{207.06}{440/2}=\dfrac{207.06}{220}\), &nbsp; \(v_{d,\min}=2(207.06)\)</div></div>
+<div class="row"><span class="tag r">Result</span><div>\(m_i=0.941\le1\) → 440 V is enough; smallest \(v_d=414\) V.</div></div>
+</div>
+<div class="ans"><b>(c)</b> \(\hat V_t=207.1\) V leading by 7.7°; \(m_i=0.941\); \(v_{d,\min}=414\) V.</div>
+</details></div>
+
+<div class="part"><div class="q"><span class="lbl">(d)</span>The grid rises 10 %. Can the converter still deliver the same \(P^*\), \(Q_g^*\)?</div>
+<details class="sol" open><summary>Worked solution</summary>
+<div class="step"><div class="sh">Step 1 — New grid and current</div>
+<div class="row"><span class="tag s">Substitute</span><div>\[\hat V_g'=1.1(195.96)=215.56\ \text{V},\qquad \hat I'=\frac{2(7589.5)}{3(215.56)}=23.47\ \text{A}\]<p>Same \(P,Q\) so same \(\varphi=18.43^\circ\); the current falls because the voltage rose.</p></div></div>
+</div>
+<div class="step"><div class="sh">Step 2 — New converter voltage</div>
+<div class="row"><span class="tag s">Substitute</span><div>\[\omega L\hat I'=1.131(23.47)=26.55\ \text{V}\angle71.57^\circ=8.396+j25.18\]\[\hat{\underline V}_t=215.56+8.40+j25.18=223.95+j25.18\;\Rightarrow\;|\hat V_t|=\sqrt{223.95^2+25.18^2}=225.4\ \text{V}\]\[m_i=\frac{225.4}{220}\]</div></div>
+<div class="row"><span class="tag r">Result</span><div>\(m_i=1.024&gt;1\) → <b>No</b>: the converter would overmodulate (it would need \(v_d\ge451\) V).</div></div>
+<div class="row"><span class="tag w">Why</span><div>The grid voltage rises by 19.6 V, while the smaller current cuts the \(\omega L\) drop by only ~2.7 V. The grid term dominates.</div></div>
+</div>
+<div class="ans"><b>(d)</b> No: \(\hat I\) falls to 23.5 A but \(\hat V_t=225.4\) V needs \(m_i=1.024&gt;1\).</div>
+</details></div>
+
+<div class="final"><h4>Final answers G.2</h4><ul>
+<li>(a) \(\hat V_g=196.0\) V; 25.8 A peak, lagging 18.4°</li>
+<li>(b) 19.32, 17.13 A; phases 19.32, 5.18, −24.49 A</li>
+<li>(c) 207.1 V leading 7.7°; \(m_i=0.941\); min \(v_d=414\) V</li>
+<li>(d) No, \(m_i=1.024\)</li></ul></div>
+</article>
+
+<!-- ======================= G.3 ======================= -->
+<article id="G3">
+<h3>G.3 — One pass through the controller: a STATCOM</h3>
+<div class="src">ENEL 585 practice problem G.3 · core</div>
+
+<h4 class="sec">The problem</h4>
+<p>A STATCOM exchanges only reactive power. Run one sample through the controller: current reference → feedforward (with the \(\omega L\) terms) → three leg commands → modulations and duty ratios; then flip the sign of \(Q_g^*\), and find what the dc link must supply.</p>
+
+<h4 class="sec">Givens</h4>
+<table class="giv">
+<tr><th>Quantity</th><th>Value</th></tr>
+<tr><td>Grid</td><td>120/208 V (120 V rms per phase), 60 Hz, balanced</td></tr>
+<tr><td>\(L\), \(v_d\)</td><td>2 mH per phase, 400 V</td></tr>
+<tr><td>Commands</td><td>\(P^*=0\), \(Q_g^*=5\) kvar</td></tr>
+<tr><td>Sample</td><td>\(\omega t=30^\circ\); steady state; no delay compensation; \(v_c=0\); \(v^*_{t0}=0\)</td></tr>
+</table>
+
+<h4 class="sec">Formulas used</h4>
+<ol class="forms">
+<li>Current reference (as in G.2)</li>
+<li>Feedforward: \(v^*_{t\alpha}=v_{g\alpha}-\omega L\,i^*_{L\beta}\), \(\;v^*_{t\beta}=v_{g\beta}+\omega L\,i^*_{L\alpha}\) (from \(L\,di^*/dt\) of a rotating reference)</li>
+<li>Inverse Clarke (with \(v_{t0}^*=0\))</li>
+<li>Leg modulation \(m_k=\dfrac{v^*_{tkN}}{v_d/2}\), duty ratio \(d_k=\dfrac{1+m_k}{2}\) (from \(m=2d-1\))</li>
+<li>Link power (lossless) \(=\) terminal power \(=\tfrac32(v_{t\alpha}i_{L\alpha}+v_{t\beta}i_{L\beta})\)</li>
+</ol>
+
+<div class="part"><div class="q"><span class="lbl">(a)</span>Find \(i^*_{L\alpha}\) and \(i^*_{L\beta}\).</div>
+<details class="sol" open><summary>Worked solution</summary>
+<div class="step"><div class="sh">Step 1 — Grid peak</div>
+<div class="row"><span class="tag s">Substitute</span><div>\(\hat V_g=\sqrt2(120)=169.71\) V, \(\;\dfrac{2}{3\hat V_g}=\dfrac{2}{509.12}=3.9284\times10^{-3}\ \text{V}^{-1}\)</div></div>
+</div>
+<div class="step"><div class="sh">Step 2 — References at \(\omega t=30^\circ\)</div>
+<div class="row"><span class="tag f">Formula</span><div>With \(P^*=0\): \(\;i^*_{L\alpha}=\dfrac{2}{3\hat V_g}Q_g^*\sin\omega t,\quad i^*_{L\beta}=-\dfrac{2}{3\hat V_g}Q_g^*\cos\omega t\)</div></div>
+<div class="row"><span class="tag s">Substitute</span><div>\[i^*_{L\alpha}=3.9284\times10^{-3}(5000)(0.5)=3.9284\times10^{-3}(2500)\]\[i^*_{L\beta}=-3.9284\times10^{-3}(5000)(0.8660)=-3.9284\times10^{-3}(4330.1)\]</div></div>
+<div class="row"><span class="tag r">Result</span><div>\(i^*_{L\alpha}=9.82\) A, \(\;i^*_{L\beta}=-17.01\) A</div></div>
+<div class="row"><span class="tag w">Check</span><div>Length \(\sqrt{9.82^2+17.01^2}=19.64\) A \(=2(5000)/(3\cdot169.71)\) ✓. Angle \(\tan^{-1}(-17.01/9.82)=-60^\circ=30^\circ-90^\circ\): exactly 90° behind \(v_g\) (pure reactive, lagging).</div></div>
+</div>
+<div class="ans"><b>(a)</b> \(i^*_{L\alpha}=9.82\) A, \(i^*_{L\beta}=-17.01\) A (19.6 A peak, 90° behind \(v_g\))</div>
+</details></div>
+
+<div class="part"><div class="q"><span class="lbl">(b)</span>Find the feedforward voltages \(v^*_{t\alpha}\), \(v^*_{t\beta}\) and the peak they describe.</div>
+<details class="sol" open><summary>Worked solution</summary>
+<div class="step"><div class="sh">Step 1 — Where the \(\omega L\) terms come from</div>
+<div class="row"><span class="tag f">Formula</span><div>Each axis: \(L\,di_{L\alpha}/dt=v_{t\alpha}-v_{g\alpha}\). For zero error, \(v^*_{t\alpha}=v_{g\alpha}+L\,di^*_{L\alpha}/dt\) (same for \(\beta\)); \(v_c=0\).</div></div>
+<div class="row"><span class="tag i">Identity</span><div>The reference is \(i^*_{L\alpha}=\hat I\cos(\omega t-\varphi)\), \(i^*_{L\beta}=\hat I\sin(\omega t-\varphi)\). Differentiate:\[\frac{d}{dt}i^*_{L\alpha}=-\omega\hat I\sin(\omega t-\varphi)=-\omega\,i^*_{L\beta},\qquad \frac{d}{dt}i^*_{L\beta}=\omega\hat I\cos(\omega t-\varphi)=\omega\,i^*_{L\alpha}\]so \(L\,\dfrac{d}{dt}\begin{bmatrix}i^*_{L\alpha}\\ i^*_{L\beta}\end{bmatrix}=\omega L\begin{bmatrix}-i^*_{L\beta}\\ i^*_{L\alpha}\end{bmatrix}\)</div></div>
+</div>
+<div class="step"><div class="sh">Step 2 — Numbers</div>
+<div class="row"><span class="tag s">Substitute</span><div>\[v_{g\alpha}=169.71\cos30^\circ=146.97\ \text{V},\quad v_{g\beta}=169.71\sin30^\circ=84.85\ \text{V}\]\[\omega L=2\pi(60)(0.002)=0.7540\ \Omega\]\[v^*_{t\alpha}=146.97-0.7540(-17.01)=146.97+12.83\]\[v^*_{t\beta}=84.85+0.7540(9.821)=84.85+7.40\]</div></div>
+<div class="row"><span class="tag r">Result</span><div>\(v^*_{t\alpha}=159.8\) V, \(\;v^*_{t\beta}=92.3\) V</div></div>
+</div>
+<div class="step"><div class="sh">Step 3 — Peak and angle</div>
+<div class="row"><span class="tag s">Substitute</span><div>\[\hat V_t=\sqrt{159.80^2+92.26^2}=184.5\ \text{V},\qquad \tan^{-1}\frac{92.26}{159.80}=30.0^\circ\]</div></div>
+<div class="row"><span class="tag w">Why</span><div>Angle = 30° = the grid's angle, so \(v_t\) is <b>in phase</b> with \(v_g\). With the current 90° behind \(v_g\), \(j\omega L\hat I\) points along \(v_g\): \(\hat V_t=\hat V_g+\omega L\hat I=169.71+0.754(19.64)=169.71+14.81=184.5\) V ✓</div></div>
+</div>
+<div class="ans"><b>(b)</b> \(v^*_{t\alpha}=159.8\) V, \(v^*_{t\beta}=92.3\) V; 184.5 V peak, in phase with \(v_g\).</div>
+</details></div>
+
+<div class="part"><div class="q"><span class="lbl">(c)</span>Find the three leg voltage commands, their modulations \(m_k\) and duty ratios \(d_k\).</div>
+<details class="sol" open><summary>Worked solution</summary>
+<div class="step"><div class="sh">Step 1 — Inverse Clarke</div>
+<div class="row"><span class="tag s">Substitute</span><div>\[v^*_{tAN}=v^*_{t\alpha}=159.80\ \text{V}\]\[v^*_{tBN}=-\tfrac12(159.80)+\tfrac{\sqrt3}{2}(92.26)=-79.90+79.90=0\ \text{V}\]\[v^*_{tCN}=-79.90-79.90=-159.80\ \text{V}\]</div></div>
+<div class="row"><span class="tag w">Why</span><div>Phase B's angle is \(30^\circ-120^\circ=-90^\circ\), and \(\cos(-90^\circ)=0\), so leg B sits at its midpoint at this instant.</div></div>
+</div>
+<div class="step"><div class="sh">Step 2 — Modulations</div>
+<div class="row"><span class="tag f">Formula</span><div>\(\langle v_{tkN}\rangle=m_k\,v_d/2\;\Rightarrow\;m_k=v^*_{tkN}/(v_d/2)\), here \(v_d/2=200\) V</div></div>
+<div class="row"><span class="tag s">Substitute</span><div>\(m_A=159.80/200,\quad m_B=0/200,\quad m_C=-159.80/200\)</div></div>
+<div class="row"><span class="tag r">Result</span><div>\(m_A=0.799,\ m_B=0,\ m_C=-0.799\)</div></div>
+</div>
+<div class="step"><div class="sh">Step 3 — Duty ratios</div>
+<div class="row"><span class="tag f">Formula</span><div>\(m_k=2d_k-1\;\Rightarrow\;d_k=\dfrac{1+m_k}{2}\)</div></div>
+<div class="row"><span class="tag s">Substitute</span><div>\(d_A=\dfrac{1+0.799}{2},\quad d_B=\dfrac{1+0}{2},\quad d_C=\dfrac{1-0.799}{2}\)</div></div>
+<div class="row"><span class="tag r">Result</span><div>\(d_A=0.899,\ d_B=0.500,\ d_C=0.101\)</div></div>
+</div>
+<div class="ans"><b>(c)</b> 159.8, 0, −159.8 V; \(m_k=0.799, 0, -0.799\); \(d_k=0.899, 0.500, 0.101\)</div>
+</details></div>
+
+<div class="part"><div class="q"><span class="lbl">(d)</span>\(Q_g^*\) changes to −5 kvar. Find the new converter peak. What decides whether it sits above or below \(\hat V_g\)?</div>
+<details class="sol" open><summary>Worked solution</summary>
+<div class="step"><div class="sh">Step 1 — The current flips</div>
+<div class="row"><span class="tag s">Substitute</span><div>\(i^*_{L\alpha}=3.9284\times10^{-3}(-5000)(0.5)=-9.82\) A, \(\;i^*_{L\beta}=+17.01\) A → current now <b>leads</b> \(v_g\) by 90°.</div></div>
+</div>
+<div class="step"><div class="sh">Step 2 — Feedforward</div>
+<div class="row"><span class="tag s">Substitute</span><div>\[v^*_{t\alpha}=146.97-0.754(17.01)=146.97-12.83=134.14\]\[v^*_{t\beta}=84.85+0.754(-9.82)=84.85-7.40=77.45\]\[\hat V_t=\sqrt{134.14^2+77.45^2}=154.9\ \text{V}\quad(=169.71-14.81)\]</div></div>
+<div class="row"><span class="tag r">Result</span><div>\(\hat V_t=154.9\) V, below \(\hat V_g\)</div></div>
+<div class="row"><span class="tag w">Why</span><div>The current's phase decides. Lagging (\(Q_g&gt;0\)): \(j\omega L\hat I\) points <i>along</i> \(v_g\), so the 14.8 V drop adds → \(\hat V_t&gt;\hat V_g\). Leading (\(Q_g&lt;0\)): it points <i>against</i> \(v_g\) → \(\hat V_t&lt;\hat V_g\). A STATCOM sets its reactive power just by raising or lowering its voltage magnitude, in phase with the grid.</div></div>
+</div>
+<div class="ans"><b>(d)</b> 154.9 V; the sign of \(Q_g\) (lag vs lead) decides above vs below.</div>
+</details></div>
+
+<div class="part"><div class="q"><span class="lbl">(e)</span>Find the power drawn from the dc link through the line cycle. What does it mean for the dc side?</div>
+<details class="sol" open><summary>Worked solution</summary>
+<div class="step">
+<div class="row"><span class="tag f">Formula</span><div>Lossless switches: \(\langle p_d\rangle_{T_s}=\tfrac32\left(v_{t\alpha}i_{L\alpha}+v_{t\beta}i_{L\beta}\right)\)</div></div>
+<div class="row"><span class="tag i">Identity</span><div>\(v_t=\hat V_t(\cos\omega t,\sin\omega t)\), \(i_L=\hat I(\cos(\omega t-90^\circ),\sin(\omega t-90^\circ))=\hat I(\sin\omega t,-\cos\omega t)\):\[\tfrac32\hat V_t\hat I\left(\cos\omega t\sin\omega t-\sin\omega t\cos\omega t\right)=0\]</div></div>
+<div class="row"><span class="tag s">Substitute</span><div>At the sample: \(\tfrac32\left[159.80(9.821)+92.26(-17.01)\right]=\tfrac32(1569.4-1569.4)=0\) ✓</div></div>
+<div class="row"><span class="tag w">Why</span><div>Also the inductors' total stored energy \(\tfrac12L(i_A^2+i_B^2+i_C^2)=\tfrac34L\hat I^2\) is constant, so they absorb no net power either. With \(P^*=0\) and balanced currents the link supplies <b>zero power at every instant</b>: a capacitor alone can hold it. In practice a small \(P^*\) is commanded to cover losses and regulate the capacitor voltage.</div></div>
+</div>
+<div class="ans"><b>(e)</b> Zero throughout; the dc side is just a capacitor (plus a small \(P^*\) for losses).</div>
+</details></div>
+
+<div class="final"><h4>Final answers G.3</h4><ul>
+<li>(a) \(\hat V_g=169.7\) V; 9.82 A, −17.01 A</li>
+<li>(b) 159.8 V, 92.3 V; 184.5 V in phase with \(v_g\)</li>
+<li>(c) 159.8, 0, −159.8 V; 0.799, 0, −0.799; 0.899, 0.500, 0.101</li>
+<li>(d) 154.9 V; set by the current's phase</li>
+<li>(e) 0 W; a capacitor suffices</li></ul></div>
+</article>
+
+<!-- ======================= G.4 ======================= -->
+<article id="G4">
+<h3>G.4 — Sizing a grid converter for its operating range</h3>
+<div class="src">ENEL 585 practice problem G.4 · stretch</div>
+
+<h4 class="sec">The problem</h4>
+<p>A 5 kVA converter feeds a 120/208 V grid at any power factor between 0.9 leading and 0.9 lagging. Find which operating point needs the most converter voltage, the smallest dc link, the effect of a 10 % high grid, and the largest \(L\) a 380 V link allows.</p>
+
+<h4 class="sec">Givens</h4>
+<table class="giv">
+<tr><th>Quantity</th><th>Value</th></tr>
+<tr><td>Rating</td><td>\(S=5\) kVA</td></tr>
+<tr><td>Grid</td><td>120 V rms per phase, 60 Hz, balanced</td></tr>
+<tr><td>Power factor</td><td>0.9 leading … 1 … 0.9 lagging</td></tr>
+<tr><td>\(L\)</td><td>3 mH (parts b, c)</td></tr>
+<tr><td>PWM</td><td>sine-triangle, \(m_i\le1\)</td></tr>
+</table>
+
+<h4 class="sec">Formulas used</h4>
+<ol class="forms">
+<li>\(\hat I=\dfrac{2S}{3\hat V_g}\)</li>
+<li>Phasor KVL: \(\hat{\underline V}_t=\hat V_g+j\omega L\,\hat I\angle(-\varphi)\) (\(\varphi&gt;0\) lagging)</li>
+<li>Magnitude form (derived below): \(\hat V_t^2=\hat V_g^2+2\hat V_g X\sin\varphi+X^2\), with \(X=\omega L\hat I\)</li>
+<li>\(v_d\ge2\hat V_t\) (from \(m_i\le1\))</li>
+<li>Quadratic formula: \(X=\dfrac{-b+\sqrt{b^2-4c}}{2}\)</li>
+</ol>
+
+<div class="part"><div class="q"><span class="lbl">(a)</span>Peak phase current at full rating.</div>
+<details class="sol" open><summary>Worked solution</summary>
+<div class="step">
+<div class="row"><span class="tag f">Formula</span><div>\(S=\tfrac32\hat V_g\hat I\;\Rightarrow\;\hat I=\dfrac{2S}{3\hat V_g}\), with \(\hat V_g=\sqrt2(120)=169.71\) V</div></div>
+<div class="row"><span class="tag s">Substitute</span><div>\[\hat I=\frac{2(5000)}{3(169.71)}=\frac{10\,000}{509.12}\]</div></div>
+<div class="row"><span class="tag r">Result</span><div>\(\hat I=19.64\) A</div></div>
+</div>
+<div class="ans"><b>(a)</b> 19.6 A peak</div>
+</details></div>
+
+<div class="part"><div class="q"><span class="lbl">(b)</span>With \(L=3\) mH, find \(\hat V_t\) at 0.9 lagging, 1 and 0.9 leading. Which sets the dc link? Smallest \(v_d\)?</div>
+<details class="sol" open><summary>Worked solution</summary>
+<div class="step"><div class="sh">Step 1 — A general magnitude formula</div>
+<div class="row"><span class="tag i">Identity</span><div>\(j\,\hat I\angle(-\varphi)=j\hat I(\cos\varphi-j\sin\varphi)=\hat I\sin\varphi+j\hat I\cos\varphi\) (using \(j^2=-1\)). So\[\hat{\underline V}_t=\underbrace{(\hat V_g+X\sin\varphi)}_{\text{real}}+j\underbrace{X\cos\varphi}_{\text{imag}}\]\[\hat V_t^2=(\hat V_g+X\sin\varphi)^2+X^2\cos^2\varphi=\hat V_g^2+2\hat V_gX\sin\varphi+X^2\]using \(\sin^2\varphi+\cos^2\varphi=1\).</div></div>
+<div class="row"><span class="tag w">Why</span><div>Only the middle term depends on the power factor, through \(\sin\varphi\). Largest when \(\sin\varphi\) is largest positive → <b>lagging</b> needs the most voltage.</div></div>
+</div>
+<div class="step"><div class="sh">Step 2 — Numbers</div>
+<div class="row"><span class="tag s">Substitute</span><div>\[\omega L=2\pi(60)(0.003)=1.131\ \Omega,\quad X=1.131(19.64)=22.21\ \text{V}\]\[\cos\varphi=0.9,\quad \sin\varphi=\sqrt{1-0.9^2}=0.4359\]
+<p><b>0.9 lagging</b> (\(\sin\varphi=+0.4359\)):</p>\[\hat{\underline V}_t=(169.71+22.21\cdot0.4359)+j(22.21\cdot0.9)=179.39+j19.99\;\Rightarrow\;\hat V_t=180.5\ \text{V}\]
+<p><b>Unity</b> (\(\varphi=0\)):</p>\[\hat{\underline V}_t=169.71+j22.21\;\Rightarrow\;\hat V_t=171.2\ \text{V}\]
+<p><b>0.9 leading</b> (\(\sin\varphi=-0.4359\)):</p>\[\hat{\underline V}_t=(169.71-9.68)+j19.99=160.02+j19.99\;\Rightarrow\;\hat V_t=161.3\ \text{V}\]</div></div>
+<div class="row"><span class="tag s">Substitute</span><div>Lagging case sets the link: \(v_d\ge2(180.5)\)</div></div>
+<div class="row"><span class="tag r">Result</span><div>180.5 V (lag), 171.2 V (unity), 161.3 V (lead); \(v_{d,\min}=361\) V</div></div>
+</div>
+<div class="ans"><b>(b)</b> 0.9 lagging sets it: \(v_d\ge361\) V</div>
+</details></div>
+
+<div class="part"><div class="q"><span class="lbl">(c)</span>Grid 10 % high, still 5 kVA. Smallest \(v_d\)?</div>
+<details class="sol" open><summary>Worked solution</summary>
+<div class="step">
+<div class="row"><span class="tag s">Substitute</span><div>\[\hat V_g'=1.1(169.71)=186.68\ \text{V},\qquad \hat I'=\frac{10\,000}{3(186.68)}=17.86\ \text{A},\qquad X'=1.131(17.86)=20.19\ \text{V}\]
+<p>Worst case is still lagging:</p>\[\hat V_t^2=186.68^2+2(186.68)(20.19)(0.4359)+20.19^2=34\,849+3\,286+408=38\,543\]\[\hat V_t=196.3\ \text{V}\;\Rightarrow\;v_d\ge2(196.3)\]</div></div>
+<div class="row"><span class="tag r">Result</span><div>\(v_{d,\min}=393\) V</div></div>
+<div class="row"><span class="tag w">Why</span><div>The current fell (19.6 → 17.9 A), which shrinks the \(\omega L\) term a little, but the grid itself rose by 17.0 V — that dominates.</div></div>
+</div>
+<div class="ans"><b>(c)</b> 393 V</div>
+</details></div>
+
+<div class="part"><div class="q"><span class="lbl">(d)</span>With \(v_d=380\) V at nominal grid, what is the largest \(L\) covering the whole range at full rating?</div>
+<details class="sol" open><summary>Worked solution</summary>
+<div class="step"><div class="sh">Step 1 — The voltage limit</div>
+<div class="row"><span class="tag f">Formula</span><div>\(m_i\le1\Rightarrow \hat V_t\le v_d/2=190\) V. The worst case (0.9 lagging) must just meet it.</div></div>
+</div>
+<div class="step"><div class="sh">Step 2 — Solve for \(X=\omega L\hat I\)</div>
+<div class="row"><span class="tag f">Formula</span><div>\[190^2=\hat V_g^2+2\hat V_g\sin\varphi\,X+X^2\;\Rightarrow\;X^2+(2\hat V_g\sin\varphi)X-(190^2-\hat V_g^2)=0\]</div></div>
+<div class="row"><span class="tag s">Substitute</span><div>\[b=2(169.71)(0.4359)=147.95,\qquad c=-(36\,100-28\,800)=-7\,300\]\[X=\frac{-147.95+\sqrt{147.95^2+4(7300)}}{2}=\frac{-147.95+\sqrt{21\,889+29\,200}}{2}=\frac{-147.95+226.03}{2}=39.04\ \text{V}\]<p>(take the positive root: \(X\) is a magnitude)</p></div></div>
+</div>
+<div class="step"><div class="sh">Step 3 — Back to \(L\)</div>
+<div class="row"><span class="tag f">Formula</span><div>\(L=\dfrac{X}{\omega\hat I}\)</div></div>
+<div class="row"><span class="tag s">Substitute</span><div>\[L=\frac{39.04}{(376.99)(19.64)}=\frac{39.04}{7404}\]</div></div>
+<div class="row"><span class="tag r">Result</span><div>\(L_{\max}=5.27\) mH</div></div>
+</div>
+<div class="ans"><b>(d)</b> \(L=5.27\) mH</div>
+</details></div>
+
+<div class="final"><h4>Final answers G.4</h4><ul>
+<li>(a) 19.6 A</li>
+<li>(b) 180.5 / 171.2 / 161.3 V; lagging sets it; \(v_d\ge361\) V</li>
+<li>(c) 393 V</li>
+<li>(d) 5.27 mH</li></ul></div>
+</article>
+
+<!-- ======================= G.5 ======================= -->
+<article id="G5">
+<h3>G.5 — Delay compensation in α and β</h3>
+<div class="src">ENEL 585 practice problem G.5 · stretch</div>
+
+<h4 class="sec">The problem</h4>
+<p>G.2's converter at \(P^*=7.2\) kW, \(Q_g^*=0\), sampled at 12 kHz with each command acting \(1.5T_s\) late. Find the rotation angle \(\delta\), the feedforward error if the rotation is skipped, the proportional gain for a 1 kHz crossover and its phase margin, the resulting steady current error, and what a resonant term does.</p>
+
+<h4 class="sec">Givens</h4>
+<table class="giv">
+<tr><th>Quantity</th><th>Value</th></tr>
+<tr><td>Grid / \(L\)</td><td>240 V line-line rms (\(\hat V_g=195.96\) V), \(L=3\) mH, 60 Hz</td></tr>
+<tr><td>Commands</td><td>\(P^*=7.2\) kW, \(Q_g^*=0\)</td></tr>
+<tr><td>Sampling</td><td>\(f_s=12\) kHz, \(\tau=1.5T_s\)</td></tr>
+<tr><td>Loop</td><td>\(G_c=K_p\), crossover \(f_c=1\) kHz</td></tr>
+</table>
+
+<h4 class="sec">Formulas used</h4>
+<ol class="forms">
+<li>\(\delta=\omega\tau\)</li>
+<li>Feedforward with compensation: \(v_{ff}=R(\delta)\left(\begin{bmatrix}v_{g\alpha}\\ v_{g\beta}\end{bmatrix}+\omega L\begin{bmatrix}-i^*_{L\beta}\\ i^*_{L\alpha}\end{bmatrix}\right)\), \(R(\delta)=\begin{bmatrix}\cos\delta&amp; -\sin\delta\\ \sin\delta&amp; \cos\delta\end{bmatrix}\)</li>
+<li>Chord length: \(|R(\delta)\mathbf x-\mathbf x|=2|\mathbf x|\sin(\delta/2)\)</li>
+<li>Loop gain per axis: \(T(s)=\dfrac{G_c\,e^{-s\tau}}{sL}\); crossover \(|T(j\omega_c)|=1\)</li>
+<li>Phase margin with delay: \(\phi_m=180^\circ+\angle T(j\omega_c)=90^\circ-360^\circ f_c\tau\)</li>
+<li>Steady error from a feedforward shortfall \(D\): \(|e|\approx\dfrac{|D|}{|G_c(j\omega_1)+j\omega_1L|}\approx\dfrac{|D|}{|G_c(j\omega_1)|}\)</li>
+</ol>
+
+<div class="part"><div class="q"><span class="lbl">(a)</span>Find \(\delta\).</div>
+<details class="sol" open><summary>Worked solution</summary>
+<div class="step">
+<div class="row"><span class="tag s">Substitute</span><div>\[T_s=\frac{1}{12\,000}=83.33\ \mu\text{s},\quad \tau=1.5(83.33)=125\ \mu\text{s}\]\[\delta=\omega\tau=(376.99)(125\times10^{-6})=0.04712\ \text{rad}\times\frac{180^\circ}{\pi}\]</div></div>
+<div class="row"><span class="tag r">Result</span><div>\(\tau=125\ \mu\)s, \(\delta=2.70^\circ\)</div></div>
+</div>
+<div class="ans"><b>(a)</b> \(\delta=2.70^\circ\)</div>
+</details></div>
+
+<div class="part"><div class="q"><span class="lbl">(b)</span>At \(\omega t=0\): feedforward before rotation and its length. If the rotation is left out, how far off is it when the command acts?</div>
+<details class="sol" open><summary>Worked solution</summary>
+<div class="step"><div class="sh">Step 1 — Grid and current reference at \(\omega t=0\)</div>
+<div class="row"><span class="tag s">Substitute</span><div>\[v_{g\alpha}=195.96\cos0=195.96\ \text{V},\quad v_{g\beta}=195.96\sin0=0\]\[i^*_{L\alpha}=\frac{2}{3(195.96)}(7200\cdot1+0)=24.49\ \text{A},\quad i^*_{L\beta}=\frac{2}{3(195.96)}(7200\cdot0-0)=0\]</div></div>
+</div>
+<div class="step"><div class="sh">Step 2 — Feedforward before rotation</div>
+<div class="row"><span class="tag s">Substitute</span><div>\[\omega L=1.131\ \Omega\]\[\begin{bmatrix}v_\alpha\\ v_\beta\end{bmatrix}=\begin{bmatrix}195.96\\ 0\end{bmatrix}+1.131\begin{bmatrix}-0\\ 24.49\end{bmatrix}=\begin{bmatrix}195.96\\ 27.70\end{bmatrix}\ \text{V}\]\[|\mathbf x|=\sqrt{195.96^2+27.70^2}=197.9\ \text{V}\]</div></div>
+</div>
+<div class="step"><div class="sh">Step 3 — Error from skipping \(R(\delta)\)</div>
+<div class="row"><span class="tag i">Identity</span><div>\[R(\delta)\mathbf x-\mathbf x=(R(\delta)-I)\mathbf x,\qquad |R(\delta)\mathbf x-\mathbf x|=|\mathbf x|\sqrt{(\cos\delta-1)^2+\sin^2\delta}=|\mathbf x|\sqrt{2-2\cos\delta}\]and with \(1-\cos\delta=2\sin^2(\delta/2)\): \(\;=2|\mathbf x|\sin(\delta/2)\approx|\mathbf x|\,\delta\) for small \(\delta\).</div></div>
+<div class="row"><span class="tag s">Substitute</span><div>\[|D|=2(197.9)\sin(1.35^\circ)=2(197.9)(0.02356)\quad(\approx197.9\times0.04712)\]</div></div>
+<div class="row"><span class="tag r">Result</span><div>\(|D|=9.33\) V</div></div>
+</div>
+<div class="ans"><b>(b)</b> (196.0, 27.7) V, length 197.9 V; 9.3 V off without the rotation.</div>
+</details></div>
+
+<div class="part"><div class="q"><span class="lbl">(c)</span>With \(G_c=K_p\), choose \(K_p\) for 1 kHz crossover, find \(\phi_m\), and estimate the steady current error from the missing rotation.</div>
+<details class="sol" open><summary>Worked solution</summary>
+<div class="step"><div class="sh">Step 1 — \(K_p\) from the crossover</div>
+<div class="row"><span class="tag f">Formula</span><div>\(|T(j\omega_c)|=\dfrac{K_p}{\omega_cL}=1\) (the delay has \(|e^{-j\omega\tau}|=1\)) \(\Rightarrow\;K_p=2\pi f_cL\)</div></div>
+<div class="row"><span class="tag s">Substitute</span><div>\(K_p=2\pi(1000)(0.003)\)</div></div>
+<div class="row"><span class="tag r">Result</span><div>\(K_p=18.85\ \Omega\)</div></div>
+</div>
+<div class="step"><div class="sh">Step 2 — Phase margin</div>
+<div class="row"><span class="tag f">Formula</span><div>\(\angle T(j\omega_c)=\underbrace{-90^\circ}_{1/(sL)}-\underbrace{360^\circ f_c\tau}_{\text{delay}}\), \(\;\phi_m=180^\circ+\angle T\)</div></div>
+<div class="row"><span class="tag s">Substitute</span><div>\(360^\circ(1000)(125\times10^{-6})=45^\circ\;\Rightarrow\;\phi_m=180^\circ-90^\circ-45^\circ\)</div></div>
+<div class="row"><span class="tag r">Result</span><div>\(\phi_m=45^\circ\)</div></div>
+</div>
+<div class="step"><div class="sh">Step 3 — Steady error</div>
+<div class="row"><span class="tag f">Formula</span><div>Per axis, the command is \(v_t=v_g+L\,di^*/dt-D+K_pe\) (feedforward short by \(D\)), and the plant is \(L\,di/dt=v_t-v_g\). With \(e=i^*-i\):\[L\frac{de}{dt}=L\frac{di^*}{dt}-L\frac{di}{dt}=D-K_pe\;\Rightarrow\;\text{at }\omega_1:\ \ e=\frac{D}{K_p+j\omega_1L}\]</div></div>
+<div class="row"><span class="tag s">Substitute</span><div>\[|e|=\frac{9.33}{|18.85+j1.131|}=\frac{9.33}{18.88}\approx0.50\ \text{A}\]\[\hat I=\frac{2(7200)}{3(195.96)}=24.49\ \text{A}\;\Rightarrow\;\frac{0.50}{24.49}=2.0\%\]</div></div>
+<div class="row"><span class="tag r">Result</span><div>About 0.50 A steady error, 2.0 % of the 24.5 A peak</div></div>
+</div>
+<div class="ans"><b>(c)</b> \(K_p=18.85\ \Omega\), \(\phi_m=45^\circ\); error ≈ 0.50 A (2.0 %).</div>
+</details></div>
+
+<div class="part"><div class="q"><span class="lbl">(d)</span>Qualitatively, what does a resonant term at 60 Hz on each axis do?</div>
+<details class="sol" open><summary>Worked solution</summary>
+<div class="step">
+<div class="row"><span class="tag f">Formula</span><div>PR: \(G_c(s)=K_p+G_r(s)\). The practical PR has \(|G_c(j\omega_1)|=K_p+K_r\) (ideal PR: infinite).</div></div>
+<div class="row"><span class="tag s">Substitute</span><div>Topic 11's \(K_r=10K_p\): \(\;|e|\approx\dfrac{9.33}{11(18.85)}=0.045\) A</div></div>
+<div class="row"><span class="tag w">Why</span><div>The big gain at exactly 60 Hz drives the steady 60 Hz error toward zero on each axis (≈0.05 A, ideal PR → 0), at the cost of some phase lag above 60 Hz (a few degrees less \(\phi_m\)). The rotation \(R(\delta)\) is still worth keeping: it helps during transients, before the resonant term has built up.</div></div>
+</div>
+<div class="ans"><b>(d)</b> Steady error → ~0.05 A (or zero for an ideal PR), small phase-margin cost.</div>
+</details></div>
+
+<div class="final"><h4>Final answers G.5</h4><ul>
+<li>(a) \(\tau=125\ \mu\)s, \(\delta=2.70^\circ\)</li>
+<li>(b) (196.0, 27.7) V, 197.9 V; 9.3 V error</li>
+<li>(c) \(K_p=18.85\ \Omega\), \(\phi_m=45^\circ\), 0.50 A (2.0 %)</li>
+<li>(d) Resonant term removes the 60 Hz steady error</li></ul></div>
+</article>
+
+<!-- ======================= G.6 ======================= -->
+<article id="G6">
+<h3>G.6 — Negative sequence in the grid voltage</h3>
+<div class="src">ENEL 585 practice problem G.6 · stretch</div>
+
+<h4 class="sec">The problem</h4>
+<p>The grid is a 180 V positive-sequence set plus an 18 V negative-sequence set. Find \(v_{g\alpha},v_{g\beta}\), the path they trace, and compare two controllers: one building its reference straight from the measured voltages (no PLL), one using a PLL locked to the positive sequence.</p>
+
+<h4 class="sec">Givens</h4>
+<table class="giv">
+<tr><th>Quantity</th><th>Value</th></tr>
+<tr><td>\(v_{gA}\)</td><td>\(180\cos\omega t+18\cos\omega t\) V</td></tr>
+<tr><td>\(v_{gB}\)</td><td>\(180\cos(\omega t-120^\circ)+18\cos(\omega t+120^\circ)\) V</td></tr>
+<tr><td>\(v_{gC}\)</td><td>\(180\cos(\omega t+120^\circ)+18\cos(\omega t-120^\circ)\) V</td></tr>
+<tr><td>Commands</td><td>\(P^*=6\) kW, \(Q_g^*=0\)</td></tr>
+</table>
+
+<h4 class="sec">Formulas used</h4>
+<ol class="forms">
+<li>Clarke rows (as in G.1)</li>
+<li>Sum-to-product: \(\cos A-\cos B=-2\sin\frac{A+B}{2}\sin\frac{A-B}{2}\)</li>
+<li>General current reference: \(\begin{bmatrix}i^*_{L\alpha}\\ i^*_{L\beta}\end{bmatrix}=\dfrac{2}{3(v_{g\alpha}^2+v_{g\beta}^2)}\begin{bmatrix}v_{g\alpha}&amp; v_{g\beta}\\ v_{g\beta}&amp; -v_{g\alpha}\end{bmatrix}\begin{bmatrix}P^*\\ Q_g^*\end{bmatrix}\)</li>
+<li>\(p=\tfrac32(v_{g\alpha}i_{L\alpha}+v_{g\beta}i_{L\beta})\)</li>
+<li>Double-angle: \(\cos^2x=\tfrac12(1+\cos2x)\), \(\sin^2x=\tfrac12(1-\cos2x)\)</li>
+</ol>
+
+<div class="part"><div class="q"><span class="lbl">(a)</span>Find \(v_{g\alpha}\) and \(v_{g\beta}\) as functions of \(\omega t\).</div>
+<details class="sol" open><summary>Worked solution</summary>
+<div class="step"><div class="sh">Step 1 — \(v_{g\alpha}\)</div>
+<div class="row"><span class="tag i">Identity</span><div>A balanced set sums to zero: \(\cos x+\cos(x-120^\circ)+\cos(x+120^\circ)=0\). Both the + and − sets are balanced, so \(v_{g0}=0\) and \(v_{g\alpha}=v_{gA}-v_{g0}=v_{gA}\).</div></div>
+<div class="row"><span class="tag s">Substitute</span><div>\(v_{g\alpha}=180\cos\omega t+18\cos\omega t\)</div></div>
+<div class="row"><span class="tag r">Result</span><div>\(v_{g\alpha}=198\cos\omega t\) V</div></div>
+</div>
+<div class="step"><div class="sh">Step 2 — \(v_{g\beta}\)</div>
+<div class="row"><span class="tag f">Formula</span><div>\(v_{g\beta}=(v_{gB}-v_{gC})/\sqrt3\)</div></div>
+<div class="row"><span class="tag i">Identity</span><div><p>Positive part, \(A=\omega t-120^\circ,\ B=\omega t+120^\circ\): \(\frac{A+B}{2}=\omega t\), \(\frac{A-B}{2}=-120^\circ\)</p>\[\cos(\omega t-120^\circ)-\cos(\omega t+120^\circ)=-2\sin\omega t\,\sin(-120^\circ)=2\sin\omega t\,\tfrac{\sqrt3}{2}=\sqrt3\sin\omega t\]<p>Negative part has \(B\) and \(C\) swapped, so it gives \(-\sqrt3\sin\omega t\).</p></div></div>
+<div class="row"><span class="tag s">Substitute</span><div>\[v_{g\beta}=\frac{180\sqrt3\sin\omega t-18\sqrt3\sin\omega t}{\sqrt3}=(180-18)\sin\omega t\]</div></div>
+<div class="row"><span class="tag r">Result</span><div>\(v_{g\beta}=162\sin\omega t\) V</div></div>
+</div>
+<div class="ans"><b>(a)</b> \(v_{g\alpha}=198\cos\omega t\) V, \(v_{g\beta}=162\sin\omega t\) V</div>
+</details></div>
+
+<div class="part"><div class="q"><span class="lbl">(b)</span>Sketch the path of \((v_{g\alpha},v_{g\beta})\); mark the largest/smallest distances and the direction.</div>
+<details class="sol" open><summary>Worked solution</summary>
+<div class="step">
+<div class="row"><span class="tag i">Identity</span><div>\(\left(\dfrac{v_{g\alpha}}{198}\right)^2+\left(\dfrac{v_{g\beta}}{162}\right)^2=\cos^2\omega t+\sin^2\omega t=1\) → an <b>ellipse</b>, semi-axes 198 V (\(\alpha\)) and 162 V (\(\beta\)).</div></div>
+<div class="row"><span class="tag w">Why</span><div>The positive sequence alone is a circle of radius 180 turning counter-clockwise; the negative sequence is a circle of radius 18 turning clockwise. Where they line up (on \(\alpha\)) they add to 180 + 18; where they oppose (on \(\beta\)) they give 180 − 18.</div></div>
+<div class="row"><span class="tag s">Points</span><div>\(\omega t=0\): (198, 0) &nbsp;→&nbsp; \(\omega t=90^\circ\): (0, 162) &nbsp;→&nbsp; \(180^\circ\): (−198, 0) &nbsp;→&nbsp; \(270^\circ\): (0, −162): <b>counter-clockwise</b>.</div></div>
+</div>
+<svg class="fig" viewBox="0 0 360 300" width="360" height="300" aria-label="Ellipse traced by the grid voltage space vector">
+  <defs><marker id="ar" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="currentColor"/></marker></defs>
+  <line x1="20" y1="150" x2="340" y2="150" stroke="currentColor" stroke-width="1" opacity=".5" marker-end="url(#ar)"/>
+  <line x1="180" y1="285" x2="180" y2="15" stroke="currentColor" stroke-width="1" opacity=".5" marker-end="url(#ar)"/>
+  <text x="330" y="168" font-size="13" fill="currentColor">α</text>
+  <text x="188" y="22" font-size="13" fill="currentColor">β</text>
+  <circle cx="180" cy="150" r="108" fill="none" stroke="currentColor" stroke-dasharray="4 4" opacity=".35"/>
+  <ellipse cx="180" cy="150" rx="119" ry="97" fill="none" stroke="#1f7a3d" stroke-width="2.5"/>
+  <path d="M 271 88 A 119 97 0 0 1 232 63" fill="none" stroke="#1f7a3d" stroke-width="2.5" marker-end="url(#ar)" style="color:#1f7a3d"/>
+  <circle cx="299" cy="150" r="3.5" fill="currentColor"/><text x="268" y="142" font-size="12" fill="currentColor">198 V</text>
+  <text x="270" y="178" font-size="11" fill="currentColor" opacity=".8">ωt = 0°</text>
+  <circle cx="180" cy="53" r="3.5" fill="currentColor"/><text x="186" y="48" font-size="12" fill="currentColor">162 V (ωt = 90°)</text>
+  <circle cx="61" cy="150" r="3.5" fill="currentColor"/><text x="24" y="142" font-size="12" fill="currentColor">−198</text>
+  <circle cx="180" cy="247" r="3.5" fill="currentColor"/><text x="186" y="264" font-size="12" fill="currentColor">−162 (270°)</text>
+  <text x="20" y="292" font-size="11" fill="currentColor" opacity=".7">dashed: 180 V positive-sequence circle</text>
+</svg>
+<div class="ans"><b>(b)</b> Ellipse, counter-clockwise; 198 V on \(\alpha\) (0°, 180°), 162 V on \(\beta\) (90°, 270°).</div>
+</details></div>
+
+<div class="part"><div class="q"><span class="lbl">(c)</span>No PLL: reference from the measured voltages, \(P^*=6\) kW, \(Q_g^*=0\). Write \(i^*_{L\alpha}(\omega t)\), evaluate at 0. Sinusoidal? Find \(p\).</div>
+<details class="sol" open><summary>Worked solution</summary>
+<div class="step"><div class="sh">Step 1 — The reference</div>
+<div class="row"><span class="tag f">Formula</span><div>With \(Q_g^*=0\): \(\;i^*_{L\alpha}=\dfrac{2P^*v_{g\alpha}}{3(v_{g\alpha}^2+v_{g\beta}^2)},\quad i^*_{L\beta}=\dfrac{2P^*v_{g\beta}}{3(v_{g\alpha}^2+v_{g\beta}^2)}\)</div></div>
+<div class="row"><span class="tag s">Substitute</span><div>\[i^*_{L\alpha}=\frac{2(6000)(198\cos\omega t)}{3\left(198^2\cos^2\omega t+162^2\sin^2\omega t\right)}=\frac{792\,000\cos\omega t}{198^2\cos^2\omega t+162^2\sin^2\omega t}\ \text{A}\]<p>At \(\omega t=0\): \(\;i^*_{L\alpha}=\dfrac{792\,000}{198^2}=\dfrac{792\,000}{39\,204}\)</p></div></div>
+<div class="row"><span class="tag r">Result</span><div>\(i^*_{L\alpha}(0)=20.2\) A</div></div>
+</div>
+<div class="step"><div class="sh">Step 2 — Is it sinusoidal?</div>
+<div class="row"><span class="tag i">Identity</span><div>Rewrite the denominator with the double-angle forms:\[39\,204\cos^2\omega t+26\,244\sin^2\omega t=\frac{39\,204+26\,244}{2}+\frac{39\,204-26\,244}{2}\cos2\omega t=32\,724+6\,480\cos2\omega t\]</div></div>
+<div class="row"><span class="tag w">Why</span><div><b>Not sinusoidal</b>: a cosine divided by something varying at \(2\omega\) contains harmonics (3rd, 5th, …). E.g. \(i^*_{L\beta}(90^\circ)=648\,000/162^2=24.7\) A ≠ 20.2 A, so the \(\alpha\beta\) currents are not even a circle.</div></div>
+</div>
+<div class="step"><div class="sh">Step 3 — Power</div>
+<div class="row"><span class="tag s">Substitute</span><div>\[p=\tfrac32\left(v_{g\alpha}i^*_{L\alpha}+v_{g\beta}i^*_{L\beta}\right)=\tfrac32\cdot\frac{2P^*}{3(v_{g\alpha}^2+v_{g\beta}^2)}\left(v_{g\alpha}^2+v_{g\beta}^2\right)=P^*\]</div></div>
+<div class="row"><span class="tag r">Result</span><div>\(p=6\) kW at every instant — the price is distorted currents.</div></div>
+</div>
+<div class="ans"><b>(c)</b> \(i^*_{L\alpha}=\dfrac{792\,000\cos\omega t}{198^2\cos^2\omega t+162^2\sin^2\omega t}\) A, 20.2 A at 0; non-sinusoidal; \(p=6\) kW constant.</div>
+</details></div>
+
+<div class="part"><div class="q"><span class="lbl">(d)</span>PLL on the positive sequence; balanced currents in phase with it, sized for 6 kW. Find their peak and \(p(t)\). What does it mean for the dc link?</div>
+<details class="sol" open><summary>Worked solution</summary>
+<div class="step"><div class="sh">Step 1 — Current peak</div>
+<div class="row"><span class="tag f">Formula</span><div>Sized as if only the 180 V set existed, unity pf: \(P=\tfrac32\hat V_+\hat I\Rightarrow\hat I=\dfrac{2P^*}{3\hat V_+}\)</div></div>
+<div class="row"><span class="tag s">Substitute</span><div>\(\hat I=\dfrac{2(6000)}{3(180)}=\dfrac{12\,000}{540}\)</div></div>
+<div class="row"><span class="tag r">Result</span><div>\(\hat I=22.2\) A; \(i_{L\alpha}=22.22\cos\omega t\), \(i_{L\beta}=22.22\sin\omega t\)</div></div>
+</div>
+<div class="step"><div class="sh">Step 2 — Instantaneous power</div>
+<div class="row"><span class="tag s">Substitute</span><div>\[p=\tfrac32\left[(198\cos\omega t)(22.22\cos\omega t)+(162\sin\omega t)(22.22\sin\omega t)\right]=33.33\left(198\cos^2\omega t+162\sin^2\omega t\right)\]</div></div>
+<div class="row"><span class="tag i">Identity</span><div>\(198\cos^2\omega t+162\sin^2\omega t=\tfrac{198+162}{2}+\tfrac{198-162}{2}\cos2\omega t=180+18\cos2\omega t\)</div></div>
+<div class="row"><span class="tag s">Substitute</span><div>\(p=33.33(180+18\cos2\omega t)\)</div></div>
+<div class="row"><span class="tag r">Result</span><div>\(p=6000+600\cos2\omega t\) W</div></div>
+<div class="row"><span class="tag w">Why</span><div>6 kW on average, but a 600 W ripple at 120 Hz. The dc link must buffer it, just like a single-phase converter (bigger capacitor or a 120 Hz voltage ripple). The trade-off: (c) gives constant power with distorted currents; (d) gives clean sinusoidal currents with pulsating power.</div></div>
+</div>
+<div class="ans"><b>(d)</b> \(\hat I=22.2\) A; \(p=6000+600\cos2\omega t\) W → 120 Hz power the link must buffer.</div>
+</details></div>
+
+<div class="final"><h4>Final answers G.6</h4><ul>
+<li>(a) \(198\cos\omega t\), \(162\sin\omega t\) V</li>
+<li>(b) CCW ellipse, 198 V / 162 V</li>
+<li>(c) 20.2 A at 0; harmonics; \(p=6\) kW constant</li>
+<li>(d) 22.2 A; \(p=6000+600\cos2\omega t\) W</li></ul></div>
+</article>
+
+<h2 class="topic">Topic 13 — Magnetics</h2>
+
+<!-- ======================= K 20.1 ======================= -->
+<article id="K201">
+<h3>Kassakian 20.1 — A buck converter's inductor on an RM core</h3>
+<div class="src">Kassakian Problem 20.1 (restated in lecture notation) · core</div>
+
+<h4 class="sec">The problem</h4>
+<p>Design-check a 200 µH buck inductor: get the peak and rms current, then for two candidate cores find the minimum turns, the largest wire, and the resistance; pick the viable core, check current density, set the gap, find the copper loss, and judge the skin effect.</p>
+
+<h4 class="sec">Givens</h4>
+<table class="giv">
+<tr><th>Quantity</th><th>Value</th></tr>
+<tr><td>Converter</td><td>buck, \(V_g=200\) V → \(V=100\) V, \(f_s=250\) kHz, CCM, \(I_o=4.5\) A</td></tr>
+<tr><td>Inductor</td><td>\(L=200\ \mu\)H, \(R\le50\) mΩ at 75 °C (\(\rho=2.09\times10^{-8}\) Ω·m), \(J\le5\) A/mm²</td></tr>
+<tr><td>Core</td><td>ferrite, \(\mu_r=1000\), \(B_{\max}=0.32\) T, \(k_u=0.5\)</td></tr>
+</table>
+<table class="giv">
+<tr><th>core</th><th>\(A_{c,\min}\) (mm²)</th><th>\(A_c\) (mm²)</th><th>\(\ell_c\) (mm)</th><th>\(W_A\) (mm²)</th><th>\(\ell_t\) (mm)</th></tr>
+<tr><td>RM10</td><td>86.6</td><td>98.0</td><td>44.0</td><td>41.5</td><td>52</td></tr>
+<tr><td>RM12</td><td>121</td><td>140</td><td>56.9</td><td>73.0</td><td>61</td></tr>
+</table>
+
+<h4 class="sec">Formulas used</h4>
+<ol class="forms">
+<li>Buck: \(D=V/V_g\), \(\;\Delta I=\dfrac{(V_g-V)DT_s}{L}\), \(\;I_{\max}=I_o+\tfrac12\Delta I\)</li>
+<li>RMS of dc + triangle ripple: \(I_{rms}=\sqrt{I_o^2+\left(\dfrac{\Delta I}{2\sqrt3}\right)^2}\)</li>
+<li>No saturation (\(\lambda=N\Phi=NBA=Li\)): \(N\ge\dfrac{LI_{\max}}{A_{c,\min}B_{\max}}\)</li>
+<li>Window fit: \(NA_w\le k_uW_A\Rightarrow A_{w,\max}=\dfrac{k_uW_A}{N}\)</li>
+<li>Winding resistance: \(R=\rho\dfrac{N\ell_t}{A_w}\); current density \(J=I_{rms}/A_w\); loss \(P_w=I_{rms}^2R\)</li>
+<li>Gapped inductance: \(L=\dfrac{\mu_0A_cN^2}{g+\ell_c/\mu_r}\Rightarrow g=\dfrac{\mu_0A_cN^2}{L}-\dfrac{\ell_c}{\mu_r}\)</li>
+<li>Skin depth: \(\delta=\sqrt{\dfrac{2\rho}{\omega\mu_0}}\); round-wire diameter \(d=\sqrt{4A_w/\pi}\)</li>
+</ol>
+
+<div class="part"><div class="q"><span class="lbl">(a)</span>Find \(\Delta I\), \(I_{\max}\) and \(I_{rms}\).</div>
+<details class="sol" open><summary>Worked solution</summary>
+<div class="step"><div class="sh">Step 1 — Ripple</div>
+<div class="row"><span class="tag f">Formula</span><div>During the on-time the inductor sees \(V_g-V\): \(\;\Delta I=\dfrac{(V_g-V)\,DT_s}{L}\), with \(D=V/V_g\), \(T_s=1/f_s\)</div></div>
+<div class="row"><span class="tag s">Substitute</span><div>\[D=\frac{100}{200}=0.5,\quad T_s=\frac{1}{250\,000}=4\ \mu\text{s}\]\[\Delta I=\frac{(200-100)(0.5)(4\times10^{-6})}{200\times10^{-6}}=\frac{2\times10^{-4}}{2\times10^{-4}}\]</div></div>
+<div class="row"><span class="tag r">Result</span><div>\(\Delta I=1.00\) A</div></div>
+</div>
+<div class="step"><div class="sh">Step 2 — Peak</div>
+<div class="row"><span class="tag s">Substitute</span><div>\(I_{\max}=4.5+\tfrac12(1.00)\)</div></div>
+<div class="row"><span class="tag r">Result</span><div>\(I_{\max}=5.00\) A</div></div>
+</div>
+<div class="step"><div class="sh">Step 3 — RMS</div>
+<div class="row"><span class="tag i">Identity</span><div>The ripple is a ramp \(x\) from \(-\Delta I/2\) to \(+\Delta I/2\) (each segment is linear, so the average of \(x^2\) over a segment equals that of a uniform ramp):\[\overline{x^2}=\frac{1}{\Delta I}\int_{-\Delta I/2}^{\Delta I/2}x^2\,dx=\frac{\Delta I^2}{12}\;\Rightarrow\;I_{\text{ripple,rms}}=\frac{\Delta I}{\sqrt{12}}=\frac{\Delta I}{2\sqrt3}\]The dc and the zero-mean ripple are orthogonal (cross term averages to 0), so their squares add.</div></div>
+<div class="row"><span class="tag s">Substitute</span><div>\[I_{\text{ripple,rms}}=\frac{1.00}{2\sqrt3}=0.2887\ \text{A},\qquad I_{rms}=\sqrt{4.5^2+0.2887^2}=\sqrt{20.25+0.0833}\]</div></div>
+<div class="row"><span class="tag r">Result</span><div>\(I_{rms}=4.51\) A (almost the dc alone)</div></div>
+</div>
+<div class="ans"><b>(a)</b> \(\Delta I=1.00\) A, \(I_{\max}=5.00\) A, \(I_{rms}=4.51\) A</div>
+</details></div>
+
+<div class="part"><div class="q"><span class="lbl">(b)</span>For each core: fewest turns, largest copper area per turn, winding resistance. Which is viable?</div>
+<details class="sol" open><summary>Worked solution</summary>
+<div class="step"><div class="sh">Step 1 — Where the turns formula comes from</div>
+<div class="row"><span class="tag i">Identity</span><div>Flux linkage two ways: \(\lambda=Li\) and \(\lambda=N\Phi=NBA\). At \(I_{\max}\): \(NB_{pk}A=LI_{\max}\Rightarrow B_{pk}=\dfrac{LI_{\max}}{NA}\). Requiring \(B_{pk}\le B_{\max}\) gives \(N\ge\dfrac{LI_{\max}}{A_{c,\min}B_{\max}}\). Use \(A_{c,\min}\): the narrowest section has the highest \(B\). Always round \(N\) <b>up</b>.</div></div>
+<div class="row"><span class="tag s">Note</span><div>\(LI_{\max}=(200\times10^{-6})(5.00)=1.0\times10^{-3}\) Wb-turn</div></div>
+</div>
+<div class="step"><div class="sh">Step 2 — RM10</div>
+<div class="row"><span class="tag s">Substitute</span><div>\[N\ge\frac{1.0\times10^{-3}}{(86.6\times10^{-6})(0.32)}=\frac{1.0\times10^{-3}}{2.771\times10^{-5}}=36.1\;\Rightarrow\;N=37\]\[A_w=\frac{0.5(41.5)}{37}=0.561\ \text{mm}^2\]\[R=\frac{(2.09\times10^{-8})(37)(0.052)}{0.561\times10^{-6}}=\frac{4.021\times10^{-8}}{5.61\times10^{-7}}\]</div></div>
+<div class="row"><span class="tag r">Result</span><div>\(R=71.7\) mΩ \(&gt;50\) mΩ → <b>not viable</b></div></div>
+</div>
+<div class="step"><div class="sh">Step 3 — RM12</div>
+<div class="row"><span class="tag s">Substitute</span><div>\[N\ge\frac{1.0\times10^{-3}}{(121\times10^{-6})(0.32)}=\frac{1.0\times10^{-3}}{3.872\times10^{-5}}=25.8\;\Rightarrow\;N=26\]\[B_{pk}=\frac{1.0\times10^{-3}}{26(121\times10^{-6})}=0.318\ \text{T}\le0.32\ \checkmark\]\[A_w=\frac{0.5(73.0)}{26}=1.404\ \text{mm}^2\]\[R=\frac{(2.09\times10^{-8})(26)(0.061)}{1.404\times10^{-6}}=\frac{3.315\times10^{-8}}{1.404\times10^{-6}}\]</div></div>
+<div class="row"><span class="tag r">Result</span><div>\(R=23.6\) mΩ \(\le50\) mΩ → <b>viable</b></div></div>
+<div class="row"><span class="tag w">Why</span><div>Note \(R=\rho N^2\ell_t/(k_uW_A)\propto N^2\): the bigger core needs fewer turns and has a bigger window, so \(R\) drops by 3×.</div></div>
+</div>
+<div class="ans"><b>(b)</b> RM10: 37 turns, 0.561 mm², 71.7 mΩ ✗. RM12: 26 turns, 1.40 mm², 23.6 mΩ ✓.</div>
+</details></div>
+
+<div class="part"><div class="q"><span class="lbl">(c)</span>On RM12: current density OK? Gap for 200 µH? Winding loss?</div>
+<details class="sol" open><summary>Worked solution</summary>
+<div class="step"><div class="sh">Step 1 — Current density</div>
+<div class="row"><span class="tag s">Substitute</span><div>\(J=\dfrac{I_{rms}}{A_w}=\dfrac{4.509}{1.404}\)</div></div>
+<div class="row"><span class="tag r">Result</span><div>\(J=3.21\) A/mm² \(\le5\) ✓</div></div>
+</div>
+<div class="step"><div class="sh">Step 2 — Gap</div>
+<div class="row"><span class="tag i">Identity</span><div>Series reluctances: \(\mathcal R=\mathcal R_{core}+\mathcal R_{gap}=\dfrac{\ell_c}{\mu_r\mu_0A_c}+\dfrac{g}{\mu_0A_c}=\dfrac{g+\ell_c/\mu_r}{\mu_0A_c}\), and \(L=N^2/\mathcal R\). Solve for \(g\):\[g=\frac{\mu_0A_cN^2}{L}-\frac{\ell_c}{\mu_r}\]</div></div>
+<div class="row"><span class="tag s">Substitute</span><div>\[\frac{\mu_0A_cN^2}{L}=\frac{(4\pi\times10^{-7})(140\times10^{-6})(26^2)}{200\times10^{-6}}=\frac{(1.759\times10^{-10})(676)}{2\times10^{-4}}=5.946\times10^{-4}\ \text{m}=0.5946\ \text{mm}\]\[\frac{\ell_c}{\mu_r}=\frac{56.9}{1000}=0.0569\ \text{mm}\qquad g=0.5946-0.0569\]</div></div>
+<div class="row"><span class="tag r">Result</span><div>\(g=0.54\) mm</div></div>
+</div>
+<div class="step"><div class="sh">Step 3 — Winding loss</div>
+<div class="row"><span class="tag s">Substitute</span><div>\(P_w=I_{rms}^2R=(4.509)^2(0.02361)=20.33(0.02361)\)</div></div>
+<div class="row"><span class="tag r">Result</span><div>\(P_w=0.48\) W</div></div>
+</div>
+<div class="ans"><b>(c)</b> 3.21 A/mm² ✓; \(g=0.54\) mm; \(P_w=0.48\) W</div>
+</details></div>
+
+<div class="part"><div class="q"><span class="lbl">(d)</span>Skin depth at 250 kHz vs the wire diameter. Which part of the current does it matter for, and how large is it?</div>
+<details class="sol" open><summary>Worked solution</summary>
+<div class="step"><div class="sh">Step 1 — Skin depth</div>
+<div class="row"><span class="tag s">Substitute</span><div>\[\delta=\sqrt{\frac{2(2.09\times10^{-8})}{(2\pi\cdot250\times10^3)(4\pi\times10^{-7})}}=\sqrt{\frac{4.18\times10^{-8}}{1.974}}=\sqrt{2.118\times10^{-8}}\]</div></div>
+<div class="row"><span class="tag r">Result</span><div>\(\delta=0.146\) mm</div></div>
+</div>
+<div class="step"><div class="sh">Step 2 — Wire diameter</div>
+<div class="row"><span class="tag f">Formula</span><div>\(A_w=\pi d^2/4\Rightarrow d=\sqrt{4A_w/\pi}\)</div></div>
+<div class="row"><span class="tag s">Substitute</span><div>\(d=\sqrt{4(1.404)/\pi}=\sqrt{1.787}\)</div></div>
+<div class="row"><span class="tag r">Result</span><div>\(d=1.34\) mm; radius 0.67 mm ≫ \(\delta\) → a 250 kHz current would crowd into the outer ~0.15 mm.</div></div>
+</div>
+<div class="step"><div class="sh">Step 3 — Which current it affects</div>
+<div class="row"><span class="tag w">Why</span><div>Skin effect only applies to the ac part. The dc (4.5 A) uses the whole copper; only the 250 kHz ripple, \(I_{\text{ripple,rms}}=0.29\) A, is crowded. Estimate: \(F_R\approx\dfrac{d^2}{4\delta(d-\delta)}=\dfrac{1.337^2}{4(0.1455)(1.191)}\approx2.6\), so ripple loss \(\approx0.0833(0.0236)(2.6)\approx5\) mW vs dc loss \(4.5^2(0.0236)=0.478\) W.</div></div>
+</div>
+<div class="ans"><b>(d)</b> \(\delta=0.146\) mm vs \(d=1.34\) mm; matters only for the 0.29 A rms ripple — loss is almost all dc.</div>
+</details></div>
+
+<div class="final"><h4>Final answers K 20.1</h4><ul>
+<li>(a) 1.00 A, 5.00 A, 4.51 A</li>
+<li>(b) RM10: 37 t, 0.561 mm², 71.7 mΩ ✗; RM12: 26 t, 1.40 mm², 23.6 mΩ ✓</li>
+<li>(c) 3.21 A/mm²; \(g=0.54\) mm; 0.48 W</li>
+<li>(d) \(\delta=0.146\) mm vs 1.34 mm; ripple only (0.29 A rms)</li></ul></div>
+</article>
+
+<!-- ======================= H.1 ======================= -->
+<article id="H1">
+<h3>H.1 — A full-bridge transformer</h3>
+<div class="src">ENEL 585 practice problem H.1 · core</div>
+
+<h4 class="sec">The problem</h4>
+<p>A full bridge applies a ±100 V square wave to a 20:5 transformer on a ferrite core. Find the lowest frequency keeping \(B_{pk}\le0.1\) T (from either winding), \(B_{pk}\) at 200 kHz, how core and winding loss change if the turns go up, and the magnetizing inductance and current with and without a gap.</p>
+
+<h4 class="sec">Givens</h4>
+<table class="giv">
+<tr><th>Quantity</th><th>Value</th></tr>
+<tr><td>Primary drive</td><td>\(v_1=\pm100\) V, half period each, no dc</td></tr>
+<tr><td>Core</td><td>\(A_c=98\) mm², \(\ell_c=44\) mm, \(\mu_r=2000\)</td></tr>
+<tr><td>Turns</td><td>\(N_1=20\), \(N_2=5\)</td></tr>
+<tr><td>Limit</td><td>\(B_{pk}\le0.1\) T (core-loss limit)</td></tr>
+<tr><td>Steinmetz</td><td>\(\beta=2.59\) (part d)</td></tr>
+</table>
+
+<h4 class="sec">Formulas used</h4>
+<ol class="forms">
+<li>Faraday: \(v=NA_c\,dB/dt\)</li>
+<li>Square-wave flux: \(N_1A_c(2B_{pk})=V\,\dfrac{T}{2}\Rightarrow B_{pk}=\dfrac{V}{4fNA_c}\)</li>
+<li>Steinmetz: \(P_v=kf^\alpha B_{ac}^\beta\), \(P_c=P_vA_c\ell_c\)</li>
+<li>Full window: \(A_w=k_uW_A/N\Rightarrow R=\rho N\ell_t/A_w\propto N^2\)</li>
+<li>\(L_m=\dfrac{N_1^2}{\mathcal R}\); ungapped \(\mathcal R=\dfrac{\ell_c}{\mu_r\mu_0A_c}\); gapped \(\mathcal R=\dfrac{g+\ell_c/\mu_r}{\mu_0A_c}\)</li>
+<li>Magnetizing current: \(L_m\,di_m/dt=v_1\Rightarrow 2i_{m,pk}=\dfrac{V(T/2)}{L_m}\Rightarrow i_{m,pk}=\dfrac{V}{4fL_m}\)</li>
+</ol>
+
+<div class="part"><div class="q"><span class="lbl">(a)</span>Lowest switching frequency that keeps \(B_{pk}\le0.1\) T.</div>
+<details class="sol" open><summary>Worked solution</summary>
+<div class="step"><div class="sh">Step 1 — Derive \(B_{pk}\)</div>
+<div class="row"><span class="tag f">Formula</span><div>Integrate Faraday over one half period, where \(v_1=+V\) constant: \(\Delta B=\dfrac{1}{N_1A_c}\displaystyle\int_0^{T/2}V\,dt=\dfrac{V\,T/2}{N_1A_c}\)</div></div>
+<div class="row"><span class="tag w">Why</span><div>No dc → \(B\) swings symmetrically from \(-B_{pk}\) to \(+B_{pk}\), so \(\Delta B=2B_{pk}\):\[2B_{pk}=\frac{V}{2fN_1A_c}\;\Rightarrow\;B_{pk}=\frac{V}{4fN_1A_c}\]\(B_{pk}\propto1/f\): lower frequency = more volt-seconds = more flux. So the limit sets a <b>minimum</b> \(f\).</div></div>
+</div>
+<div class="step"><div class="sh">Step 2 — Solve for \(f\)</div>
+<div class="row"><span class="tag s">Substitute</span><div>\[f\ge\frac{V}{4N_1A_cB_{pk}}=\frac{100}{4(20)(98\times10^{-6})(0.1)}=\frac{100}{7.84\times10^{-4}}\]</div></div>
+<div class="row"><span class="tag r">Result</span><div>\(f\ge127.6\) kHz</div></div>
+</div>
+<div class="ans"><b>(a)</b> \(f_{\min}=127.6\) kHz</div>
+</details></div>
+
+<div class="part"><div class="q"><span class="lbl">(b)</span>Repeat from the secondary and compare.</div>
+<details class="sol" open><summary>Worked solution</summary>
+<div class="step">
+<div class="row"><span class="tag s">Substitute</span><div>\[v_2=v_1\frac{N_2}{N_1}=\pm100\cdot\frac{5}{20}=\pm25\ \text{V}\]\[f\ge\frac{25}{4(5)(98\times10^{-6})(0.1)}=\frac{25}{1.96\times10^{-4}}=127.6\ \text{kHz}\]</div></div>
+<div class="row"><span class="tag w">Why</span><div>Same answer. Both windings link the same core flux, so the volts per turn are equal: \(V_1/N_1=V_2/N_2=5\) V/turn. \(B_{pk}\) depends only on volts-per-turn.</div></div>
+</div>
+<div class="ans"><b>(b)</b> ±25 V on 5 turns → same 127.6 kHz</div>
+</details></div>
+
+<div class="part"><div class="q"><span class="lbl">(c)</span>\(B_{pk}\) at 200 kHz.</div>
+<details class="sol" open><summary>Worked solution</summary>
+<div class="step">
+<div class="row"><span class="tag s">Substitute</span><div>\[B_{pk}=\frac{100}{4(200\times10^3)(20)(98\times10^{-6})}=\frac{100}{1568}\]</div></div>
+<div class="row"><span class="tag r">Result</span><div>\(B_{pk}=0.0638\) T = 63.8 mT &nbsp;(check: \(0.1\times127.6/200=0.0638\) ✓)</div></div>
+</div>
+<div class="ans"><b>(c)</b> 63.8 mT</div>
+</details></div>
+
+<div class="part"><div class="q"><span class="lbl">(d)</span>At 200 kHz the turns go to 24:6 (window still full). Factor change in core loss (\(\beta=2.59\))? In winding loss (same load)?</div>
+<details class="sol" open><summary>Worked solution</summary>
+<div class="step"><div class="sh">Step 1 — Core loss</div>
+<div class="row"><span class="tag f">Formula</span><div>\(B_{pk}\propto1/N_1\) (same \(V\), \(f\), \(A_c\)), and \(P_c=kf^\alpha B_{pk}^\beta A_c\ell_c\propto B_{pk}^\beta\). So \(\dfrac{P_c'}{P_c}=\left(\dfrac{N_1}{N_1'}\right)^\beta\)</div></div>
+<div class="row"><span class="tag s">Substitute</span><div>\[\frac{P_c'}{P_c}=\left(\frac{20}{24}\right)^{2.59}=e^{2.59\ln(0.8333)}=e^{2.59(-0.1823)}=e^{-0.4722}\]<p>(\(B_{pk}\) falls to \(63.8\times20/24=53.1\) mT)</p></div></div>
+<div class="row"><span class="tag r">Result</span><div>Core loss × 0.62</div></div>
+</div>
+<div class="step"><div class="sh">Step 2 — Winding loss</div>
+<div class="row"><span class="tag i">Identity</span><div>Window full: \(A_w=\dfrac{(\text{share of }k_uW_A)}{N}\), so \(R=\rho\dfrac{N\ell_t}{A_w}=\dfrac{\rho\ell_t N^2}{(\text{share of }k_uW_A)}\propto N^2\) for each winding.</div></div>
+<div class="row"><span class="tag w">Why</span><div>The ratio is still 4:1 → same \(v_2\), same load current \(i_2\), same \(i_1=(N_2/N_1)i_2\). So \(P_w=i^2R\propto N^2\).</div></div>
+<div class="row"><span class="tag s">Substitute</span><div>\(\dfrac{P_w'}{P_w}=\left(\dfrac{24}{20}\right)^2=1.2^2\)</div></div>
+<div class="row"><span class="tag r">Result</span><div>Winding loss × 1.44 — the core-vs-copper trade-off.</div></div>
+</div>
+<div class="ans"><b>(d)</b> Core loss × 0.62; winding loss × 1.44</div>
+</details></div>
+
+<div class="part"><div class="q"><span class="lbl">(e)</span>At 200 kHz, \(N_1=20\): \(L_m\) and \(i_{m,pk}\) (i) no gap, (ii) a 0.05 mm gap.</div>
+<details class="sol" open><summary>Worked solution</summary>
+<div class="step"><div class="sh">(i) No gap</div>
+<div class="row"><span class="tag f">Formula</span><div>\(L_m=\dfrac{N_1^2}{\mathcal R_{core}}=\dfrac{\mu_r\mu_0A_cN_1^2}{\ell_c}\)</div></div>
+<div class="row"><span class="tag s">Substitute</span><div>\[L_m=\frac{(2000)(4\pi\times10^{-7})(98\times10^{-6})(20^2)}{0.044}=\frac{(2.513\times10^{-3})(98\times10^{-6})(400)}{0.044}=\frac{9.852\times10^{-5}}{0.044}\]\[i_{m,pk}=\frac{V}{4fL_m}=\frac{100}{4(200\times10^3)(2.239\times10^{-3})}=\frac{100}{1791}\]</div></div>
+<div class="row"><span class="tag r">Result</span><div>\(L_m=2.24\) mH, \(i_{m,pk}=56\) mA</div></div>
+<div class="row"><span class="tag w">Check</span><div>Via Ampère: \(H=\dfrac{B_{pk}}{\mu_r\mu_0}=\dfrac{0.0638}{2.513\times10^{-3}}=25.4\) A/m, \(i_m=\dfrac{H\ell_c}{N_1}=\dfrac{25.4(0.044)}{20}=0.056\) A ✓</div></div>
+</div>
+<div class="step"><div class="sh">(ii) With a 0.05 mm gap</div>
+<div class="row"><span class="tag f">Formula</span><div>\(L_m=\dfrac{\mu_0A_cN_1^2}{g+\ell_c/\mu_r}\)</div></div>
+<div class="row"><span class="tag s">Substitute</span><div>\[\frac{\ell_c}{\mu_r}=\frac{44}{2000}=0.022\ \text{mm},\qquad g+\frac{\ell_c}{\mu_r}=0.050+0.022=0.072\ \text{mm}\]\[L_m=\frac{(4\pi\times10^{-7})(98\times10^{-6})(400)}{0.072\times10^{-3}}=\frac{4.926\times10^{-8}}{7.2\times10^{-5}}\]\[i_{m,pk}=\frac{100}{4(200\times10^3)(6.84\times10^{-4})}=\frac{100}{547.3}\]</div></div>
+<div class="row"><span class="tag r">Result</span><div>\(L_m=0.684\) mH, \(i_{m,pk}=183\) mA</div></div>
+<div class="row"><span class="tag w">Why</span><div>The volt-seconds fix \(\Phi\) (and \(B_{pk}\), still 63.8 mT). A gap only raises \(\mathcal R\), so \(i_m=\mathcal R\Phi/N_1\) rises by \(0.072/0.022=3.3\times\). That current does no useful work but adds copper loss — so transformers normally have <b>no gap</b>.</div></div>
+</div>
+<div class="ans"><b>(e)</b> (i) 2.24 mH, 56 mA; (ii) 0.68 mH, 183 mA (3.3×)</div>
+</details></div>
+
+<div class="final"><h4>Final answers H.1</h4><ul>
+<li>(a) \(f\ge127.6\) kHz</li>
+<li>(b) Same, 127.6 kHz (same V/turn)</li>
+<li>(c) 63.8 mT</li>
+<li>(d) Core × 0.62, winding × 1.44</li>
+<li>(e) 2.24 mH / 56 mA; 0.68 mH / 183 mA</li></ul></div>
+</article>
+
+<!-- ======================= K 20.3 ======================= -->
+<article id="K203">
+<h3>Kassakian 20.3 — An input-filter inductor sized by its loss</h3>
+<div class="src">Kassakian Problem 20.3 (with 18.2) · stretch</div>
+
+<h4 class="sec">The problem</h4>
+<p>A 10 µH, 20 A (essentially dc) inductor must lose ≤ 1 W and rise ≤ 25 °C. Try three RM cores, pick the smallest that works, set its gap, find where the stored energy sits, and see how much \(L\) depends on the ferrite's \(\mu_r\).</p>
+
+<h4 class="sec">Givens</h4>
+<table class="giv">
+<tr><th>Quantity</th><th>Value</th></tr>
+<tr><td>Inductor</td><td>\(L=10\ \mu\)H, \(I_{\max}=I_{rms}=20\) A, core loss neglected</td></tr>
+<tr><td>Limits</td><td>\(P\le1\) W, \(\Delta T\le25\) °C (50 °C ambient)</td></tr>
+<tr><td>Core</td><td>\(\mu_r=2000\), \(B_{\max}=0.3\) T, \(k_u=0.5\), \(\rho=2.09\times10^{-8}\) Ω·m</td></tr>
+</table>
+<table class="giv">
+<tr><th>core</th><th>\(A_{c,\min}\)</th><th>\(A_c\)</th><th>\(\ell_c\)</th><th>\(W_A\)</th><th>\(\ell_t\)</th><th>\(R_{th}\)</th></tr>
+<tr><td>RM8</td><td>53.5</td><td>64.0</td><td>38.0</td><td>30.0</td><td>42</td><td>38</td></tr>
+<tr><td>RM10</td><td>86.6</td><td>98.0</td><td>44.0</td><td>41.5</td><td>52</td><td>30</td></tr>
+<tr><td>RM12</td><td>121</td><td>140</td><td>56.9</td><td>73.0</td><td>61</td><td>23</td></tr>
+<tr><td colspan="7" class="note">areas mm², lengths mm, \(R_{th}\) °C/W</td></tr>
+</table>
+
+<h4 class="sec">Formulas used</h4>
+<ol class="forms">
+<li>\(N\ge\dfrac{LI_{\max}}{A_{c,\min}B_{\max}}\) (round up)</li>
+<li>\(A_w=\dfrac{k_uW_A}{N}\), \(R=\rho\dfrac{N\ell_t}{A_w}\), \(P=I_{rms}^2R\)</li>
+<li>Temperature rise: \(\Delta T=R_{th}P\)</li>
+<li>Gap: \(g=\dfrac{\mu_0A_cN^2}{L}-\dfrac{\ell_c}{\mu_r}\)</li>
+<li>Energy: \(W=\tfrac12LI^2=\tfrac12\Phi^2(\mathcal R_{core}+\mathcal R_{gap})\) → gap share \(=\dfrac{\mathcal R_{gap}}{\mathcal R_{core}+\mathcal R_{gap}}=\dfrac{g}{g+\ell_c/\mu_r}\)</li>
+<li>\(L\propto\dfrac{1}{g+\ell_c/\mu_r}\)</li>
+</ol>
+
+<div class="part"><div class="q"><span class="lbl">(a)</span>Smallest core meeting every limit; for each core tried give turns, \(R\), loss, rise.</div>
+<details class="sol" open><summary>Worked solution</summary>
+<div class="step"><div class="sh">Common number</div>
+<div class="row"><span class="tag s">Substitute</span><div>\(LI_{\max}=(10\times10^{-6})(20)=2.0\times10^{-4}\) Wb-turn; \(I_{rms}^2=400\) A²</div></div>
+</div>
+<div class="step"><div class="sh">RM8</div>
+<div class="row"><span class="tag s">Substitute</span><div>\[N\ge\frac{2.0\times10^{-4}}{(53.5\times10^{-6})(0.3)}=\frac{2.0\times10^{-4}}{1.605\times10^{-5}}=12.46\Rightarrow N=13\]\[A_w=\frac{0.5(30.0)}{13}=1.154\ \text{mm}^2,\quad R=\frac{(2.09\times10^{-8})(13)(0.042)}{1.154\times10^{-6}}=9.89\ \text{m}\Omega\]\[P=400(0.00989)=3.96\ \text{W},\quad \Delta T=38(3.96)=150\ ^\circ\text{C}\]</div></div>
+<div class="row"><span class="tag r">Result</span><div>✗ (4 W, 150 °C)</div></div>
+</div>
+<div class="step"><div class="sh">RM10</div>
+<div class="row"><span class="tag s">Substitute</span><div>\[N\ge\frac{2.0\times10^{-4}}{(86.6\times10^{-6})(0.3)}=\frac{2.0\times10^{-4}}{2.598\times10^{-5}}=7.70\Rightarrow N=8\]\[A_w=\frac{0.5(41.5)}{8}=2.594\ \text{mm}^2,\quad R=\frac{(2.09\times10^{-8})(8)(0.052)}{2.594\times10^{-6}}=3.35\ \text{m}\Omega\]\[P=400(0.00335)=1.34\ \text{W},\quad \Delta T=30(1.34)=40\ ^\circ\text{C}\]</div></div>
+<div class="row"><span class="tag r">Result</span><div>✗ (1.34 W &gt; 1 W, 40 °C &gt; 25 °C)</div></div>
+</div>
+<div class="step"><div class="sh">RM12</div>
+<div class="row"><span class="tag s">Substitute</span><div>\[N\ge\frac{2.0\times10^{-4}}{(121\times10^{-6})(0.3)}=\frac{2.0\times10^{-4}}{3.63\times10^{-5}}=5.51\Rightarrow N=6,\quad B_{pk}=\frac{2.0\times10^{-4}}{6(121\times10^{-6})}=0.28\ \text{T}\]\[A_w=\frac{0.5(73.0)}{6}=6.083\ \text{mm}^2,\quad R=\frac{(2.09\times10^{-8})(6)(0.061)}{6.083\times10^{-6}}=1.26\ \text{m}\Omega\]\[P=400(0.00126)=0.50\ \text{W},\quad \Delta T=23(0.503)=12\ ^\circ\text{C}\]</div></div>
+<div class="row"><span class="tag r">Result</span><div>✓ all limits met → <b>RM12</b></div></div>
+<div class="row"><span class="tag w">Why</span><div>Saturation is easily met on all three; it's the copper loss (\(\propto N^2/W_A\)) and the heat that set the size here.</div></div>
+</div>
+<div class="ans"><b>(a)</b> RM8: 13 t, 9.9 mΩ, 4.0 W, 150 °C ✗; RM10: 8 t, 3.35 mΩ, 1.34 W, 40 °C ✗; RM12: 6 t, 1.26 mΩ, 0.50 W, 12 °C ✓</div>
+</details></div>
+
+<div class="part"><div class="q"><span class="lbl">(b)</span>The gap on RM12.</div>
+<details class="sol" open><summary>Worked solution</summary>
+<div class="step">
+<div class="row"><span class="tag s">Substitute</span><div>\[\frac{\mu_0A_cN^2}{L}=\frac{(4\pi\times10^{-7})(140\times10^{-6})(36)}{10\times10^{-6}}=\frac{6.333\times10^{-9}}{1\times10^{-5}}=0.6333\ \text{mm}\]\[\frac{\ell_c}{\mu_r}=\frac{56.9}{2000}=0.0285\ \text{mm}\qquad g=0.6333-0.0285\]</div></div>
+<div class="row"><span class="tag r">Result</span><div>\(g=0.60\) mm</div></div>
+</div>
+<div class="ans"><b>(b)</b> \(g=0.60\) mm</div>
+</details></div>
+
+<div class="part"><div class="q"><span class="lbl">(c)</span>Energy stored at 20 A, and how much is in the gap.</div>
+<details class="sol" open><summary>Worked solution</summary>
+<div class="step">
+<div class="row"><span class="tag s">Substitute</span><div>\(W=\tfrac12LI^2=\tfrac12(10\times10^{-6})(20^2)=2.0\) mJ</div></div>
+<div class="row"><span class="tag i">Identity</span><div>Same \(\Phi\) through core and gap, \(W=\tfrac12\Phi^2\mathcal R\), so each piece holds its share of \(\mathcal R\). Both reluctances have the same \(\mu_0A_c\) in the denominator, so it cancels:\[\frac{W_{gap}}{W}=\frac{g/(\mu_0A_c)}{(g+\ell_c/\mu_r)/(\mu_0A_c)}=\frac{g}{g+\ell_c/\mu_r}\]</div></div>
+<div class="row"><span class="tag s">Substitute</span><div>\(\dfrac{0.6049}{0.6333}=0.955\;\Rightarrow\;W_{gap}=0.955(2.0)\)</div></div>
+<div class="row"><span class="tag w">Check</span><div>Energy density: \(B=\dfrac{LI}{NA_c}=\dfrac{2\times10^{-4}}{6(140\times10^{-6})}=0.238\) T, \(w=\dfrac{B^2}{2\mu_0}=22\,560\) J/m³, gap volume \(A_cg=8.47\times10^{-8}\) m³ → 1.91 mJ ✓</div></div>
+<div class="row"><span class="tag r">Result</span><div>\(W_{gap}=1.91\) mJ (95.5 %)</div></div>
+</div>
+<div class="ans"><b>(c)</b> 2.0 mJ total, 1.91 mJ (95.5 %) in the gap</div>
+</details></div>
+
+<div class="part"><div class="q"><span class="lbl">(d)</span>With this gap, how much would \(L\) change if \(\mu_r\) were 1000 instead of 2000?</div>
+<details class="sol" open><summary>Worked solution</summary>
+<div class="step">
+<div class="row"><span class="tag f">Formula</span><div>\(L\propto\dfrac{1}{g+\ell_c/\mu_r}\;\Rightarrow\;\dfrac{L'}{L}=\dfrac{g+\ell_c/2000}{g+\ell_c/1000}\)</div></div>
+<div class="row"><span class="tag s">Substitute</span><div>\[\frac{L'}{L}=\frac{0.6049+0.0285}{0.6049+0.0569}=\frac{0.6333}{0.6618}=0.957\;\Rightarrow\;L'=9.57\ \mu\text{H}\]</div></div>
+<div class="row"><span class="tag r">Result</span><div>\(L\) falls 4.3 % (an ungapped core would halve)</div></div>
+</div>
+<div class="ans"><b>(d)</b> −4.3 %, to 9.57 µH</div>
+</details></div>
+
+<div class="final"><h4>Final answers K 20.3</h4><ul>
+<li>(a) RM12 (6 t, 1.26 mΩ, 0.50 W, 12 °C)</li>
+<li>(b) \(g=0.60\) mm</li>
+<li>(c) 2.0 mJ; 1.91 mJ (95.5 %) in the gap</li>
+<li>(d) −4.3 %, 9.57 µH</li></ul></div>
+</article>
+
+<!-- ======================= K 18.1 ======================= -->
+<article id="K181">
+<h3>Kassakian 18.1 — A three-leg core wound on an outer leg</h3>
+<div class="src">Kassakian Problem 18.1 · stretch</div>
+
+<h4 class="sec">The problem</h4>
+<p>An ungapped three-leg (E-E style) core has a winding on one <i>outer</i> leg. Draw the magnetic circuit, find \(L\) in symbols, then numerically, and compare with the winding on the centre leg.</p>
+
+<h4 class="sec">Givens</h4>
+<table class="giv">
+<tr><th>Quantity</th><th>Value</th></tr>
+<tr><td>Centre leg</td><td>area \(A_1=100\) mm², length \(\ell_1=20\) mm</td></tr>
+<tr><td>Each outer path (leg + 2 yokes)</td><td>area \(A_2=50\) mm², length \(\ell_1+2\ell_2=20+30=50\) mm</td></tr>
+<tr><td>Material</td><td>\(\mu_c=2000\mu_0\)</td></tr>
+<tr><td>Winding</td><td>\(N=50\) turns on one outer leg</td></tr>
+</table>
+
+<h4 class="sec">Formulas used</h4>
+<ol class="forms">
+<li>Reluctance: \(\mathcal R=\dfrac{\ell}{\mu A}\)</li>
+<li>Series/parallel like resistors: \(\mathcal R_a\parallel\mathcal R_b=\dfrac{\mathcal R_a\mathcal R_b}{\mathcal R_a+\mathcal R_b}\)</li>
+<li>\(L=\dfrac{N^2}{\mathcal R_{eq}}\) (seen from the winding's MMF source)</li>
+<li>Flux divider (like a current divider): \(\Phi_1=\Phi\dfrac{\mathcal R_2}{\mathcal R_1+\mathcal R_2}\)</li>
+</ol>
+
+<div class="part"><div class="q"><span class="lbl">(a)</span>Draw the magnetic circuit and give each reluctance.</div>
+<details class="sol" open><summary>Worked solution</summary>
+<div class="step">
+<div class="row"><span class="tag f">Formula</span><div>\[\mathcal R_1=\frac{\ell_1}{\mu_cA_1}\ \text{(centre leg)},\qquad \mathcal R_2=\frac{\ell_1+2\ell_2}{\mu_cA_2}\ \text{(each outer path)}\]</div></div>
+<div class="row"><span class="tag w">Why</span><div>The winding's MMF \(Ni\) sits in its own outer path, so all the flux \(\Phi\) goes through that \(\mathcal R_2\). At the yoke junctions the flux splits and returns either through the centre leg (\(\mathcal R_1\)) or the far outer path (\(\mathcal R_2\)) — those two are in <b>parallel</b>, and that pair is in <b>series</b> with the wound path.</div></div>
+</div>
+<svg class="fig" viewBox="0 0 520 220" width="520" height="220" aria-label="Magnetic circuit: MMF source Ni in series with R2, feeding R1 in parallel with R2">
+  <g fill="none" stroke="currentColor" stroke-width="2">
+    <!-- left branch: source + R2 -->
+    <line x1="80" y1="30" x2="80" y2="55"/>
+    <rect x="66" y="55" width="28" height="44"/>
+    <line x1="80" y1="99" x2="80" y2="122"/>
+    <circle cx="80" cy="150" r="22"/>
+    <line x1="80" y1="172" x2="80" y2="195"/>
+    <!-- top and bottom rails -->
+    <line x1="80" y1="30" x2="420" y2="30"/>
+    <line x1="80" y1="195" x2="420" y2="195"/>
+    <!-- centre R1 -->
+    <line x1="250" y1="30" x2="250" y2="90"/>
+    <rect x="236" y="90" width="28" height="44"/>
+    <line x1="250" y1="134" x2="250" y2="195"/>
+    <!-- right R2 -->
+    <line x1="420" y1="30" x2="420" y2="90"/>
+    <rect x="406" y="90" width="28" height="44"/>
+    <line x1="420" y1="134" x2="420" y2="195"/>
+  </g>
+  <g fill="currentColor" font-size="14">
+    <text x="73" y="146">+</text><text x="75" y="166">−</text>
+    <text x="14" y="155">N i</text>
+    <text x="100" y="82">ℛ₂ (wound leg)</text>
+    <text x="272" y="117">ℛ₁ (centre)</text>
+    <text x="442" y="117">ℛ₂ (far leg)</text>
+    <text x="150" y="22">Φ →</text>
+    <text x="232" y="60" font-size="12">Φ₁</text>
+    <text x="402" y="60" font-size="12">Φ₂</text>
+  </g>
+</svg>
+<div class="ans"><b>(a)</b> \(Ni\) drives the wound \(\mathcal R_2\) in series with \((\mathcal R_1\parallel\mathcal R_2)\).</div>
+</details></div>
+
+<div class="part"><div class="q"><span class="lbl">(b)</span>Find \(L\) in symbols.</div>
+<details class="sol" open><summary>Worked solution</summary>
+<div class="step">
+<div class="row"><span class="tag f">Formula</span><div>\(\mathcal R_{eq}=\mathcal R_2+\mathcal R_1\parallel\mathcal R_2\), \(L=N^2/\mathcal R_{eq}\)</div></div>
+<div class="row"><span class="tag i">Identity</span><div>Common denominator:\[\mathcal R_{eq}=\mathcal R_2+\frac{\mathcal R_1\mathcal R_2}{\mathcal R_1+\mathcal R_2}=\frac{\mathcal R_2(\mathcal R_1+\mathcal R_2)+\mathcal R_1\mathcal R_2}{\mathcal R_1+\mathcal R_2}=\frac{\mathcal R_2(2\mathcal R_1+\mathcal R_2)}{\mathcal R_1+\mathcal R_2}\]</div></div>
+<div class="row"><span class="tag r">Result</span><div>\[L=\frac{N^2}{\mathcal R_2+\mathcal R_1\parallel\mathcal R_2}=\frac{N^2(\mathcal R_1+\mathcal R_2)}{\mathcal R_2(2\mathcal R_1+\mathcal R_2)}\]</div></div>
+</div>
+<div class="ans"><b>(b)</b> \(L=\dfrac{N^2(\mathcal R_1+\mathcal R_2)}{\mathcal R_2(2\mathcal R_1+\mathcal R_2)}\)</div>
+</details></div>
+
+<div class="part"><div class="q"><span class="lbl">(c)</span>Numbers: find \(L\), compare with the winding on the centre leg, and the fraction of flux returning through the centre leg.</div>
+<details class="sol" open><summary>Worked solution</summary>
+<div class="step"><div class="sh">Step 1 — Reluctances</div>
+<div class="row"><span class="tag s">Substitute</span><div>\[\mu_c=2000(4\pi\times10^{-7})=2.513\times10^{-3}\ \text{H/m}\]\[\mathcal R_1=\frac{0.020}{(2.513\times10^{-3})(100\times10^{-6})}=\frac{0.020}{2.513\times10^{-7}}=7.96\times10^4\ \text{H}^{-1}\]\[\mathcal R_2=\frac{0.050}{(2.513\times10^{-3})(50\times10^{-6})}=\frac{0.050}{1.257\times10^{-7}}=3.98\times10^5\ \text{H}^{-1}\]</div></div>
+</div>
+<div class="step"><div class="sh">Step 2 — Winding on the outer leg</div>
+<div class="row"><span class="tag s">Substitute</span><div>\[\mathcal R_1\parallel\mathcal R_2=\frac{(7.96\times10^4)(3.98\times10^5)}{7.96\times10^4+3.98\times10^5}=6.63\times10^4\]\[\mathcal R_{eq}=3.98\times10^5+0.663\times10^5=4.64\times10^5\ \text{H}^{-1}\]\[L=\frac{50^2}{4.64\times10^5}=\frac{2500}{4.642\times10^5}\]</div></div>
+<div class="row"><span class="tag r">Result</span><div>\(L=5.39\) mH</div></div>
+</div>
+<div class="step"><div class="sh">Step 3 — Same winding on the centre leg</div>
+<div class="row"><span class="tag f">Formula</span><div>Now \(Ni\) drives \(\mathcal R_1\) in series with the two outer paths in parallel: \(\mathcal R_{eq}=\mathcal R_1+\mathcal R_2\parallel\mathcal R_2=\mathcal R_1+\mathcal R_2/2\)</div></div>
+<div class="row"><span class="tag s">Substitute</span><div>\[\mathcal R_{eq}=7.96\times10^4+\frac{3.98\times10^5}{2}=7.96\times10^4+1.99\times10^5=2.785\times10^5\]\[L=\frac{2500}{2.785\times10^5}\]</div></div>
+<div class="row"><span class="tag r">Result</span><div>\(L=8.98\) mH — the centre leg gives 1.67× more, because its flux has two parallel return paths and the fat centre leg has low reluctance.</div></div>
+</div>
+<div class="step"><div class="sh">Step 4 — Flux split</div>
+<div class="row"><span class="tag f">Formula</span><div>Flux divider at the junction: \(\dfrac{\Phi_1}{\Phi}=\dfrac{\mathcal R_2}{\mathcal R_1+\mathcal R_2}\) (more flux takes the lower-reluctance path)</div></div>
+<div class="row"><span class="tag s">Substitute</span><div>\(\dfrac{3.98\times10^5}{7.96\times10^4+3.98\times10^5}=\dfrac{3.98}{4.775}\) (note \(\mathcal R_2=5\mathcal R_1\), so this is exactly \(5/6\))</div></div>
+<div class="row"><span class="tag r">Result</span><div>83 % of the flux returns through the centre leg</div></div>
+</div>
+<div class="ans"><b>(c)</b> \(\mathcal R_1=7.96\times10^4\), \(\mathcal R_2=3.98\times10^5\) H⁻¹; \(L=5.39\) mH vs 8.98 mH on the centre leg; 83 % through the centre.</div>
+</details></div>
+
+<div class="final"><h4>Final answers K 18.1</h4><ul>
+<li>(a) wound \(\mathcal R_2\) in series with \(\mathcal R_1\parallel\mathcal R_2\)</li>
+<li>(b) \(L=N^2(\mathcal R_1+\mathcal R_2)/[\mathcal R_2(2\mathcal R_1+\mathcal R_2)]\)</li>
+<li>(c) 5.39 mH vs 8.98 mH; 83 %</li></ul></div>
+</article>
+
+</main>
+</div>
+<script>
+document.getElementById('hideAll').onclick=function(){document.querySelectorAll('details.sol').forEach(function(d){d.open=false;});document.body.classList.add('quiz');};
+document.getElementById('showAll').onclick=function(){document.querySelectorAll('details.sol').forEach(function(d){d.open=true;});document.body.classList.remove('quiz');};
+</script>
+</body>
+</html>

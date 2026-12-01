@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>ENEL 585 Quiz 4 Cheat Sheet — T12 Three-Phase, T13 Magnetics</title>
+<script>
+window.MathJax = { tex: { inlineMath: [['\\(','\\)']], displayMath: [['\\[','\\]']] },
+  chtml: { scale: 0.92, displayAlign: 'left', displayIndent: '0.6em' } };
+</script>
+<script async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+<style>
+@page { size: letter; margin: 0.28in; }
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;background:#888}
+body{font:7.45pt/1.3 "Segoe UI",Arial,sans-serif;color:#000}
+.page{width:8.5in;height:11in;margin:12px auto;background:#fff;padding:0.28in;overflow:hidden;position:relative}
+.cols{column-count:3;column-gap:0.13in;column-rule:0.5px solid #bbb;height:100%;column-fill:auto}
+h1{font-size:9.4pt;margin:0 0 3px;padding:2px 5px;background:#111;color:#fff;column-span:all}
+.box{break-inside:avoid;border:0.6px solid #777;border-radius:3px;padding:2px 4px 3px;margin:0 0 4px}
+.box h2{font-size:7.6pt;margin:0 0 1px;padding:0 3px;background:#e3e3e3;border-radius:2px;letter-spacing:.02em}
+.box.k h2{background:#ffe7a8}
+.box.id h2{background:#e2d6f5}
+.box.rec h2{background:#cfe8d6}
+p{margin:1px 0}
+ul{margin:1px 0;padding-left:10px}
+li{margin:0.5px 0}
+mjx-container[display="true"]{margin:1px 0 !important}
+.n{color:#444;font-size:6.6pt}
+.w{color:#a00;font-weight:600}
+table{border-collapse:collapse;width:100%;font-size:6.7pt;margin:1px 0}
+td,th{border:0.5px solid #999;padding:0 2px;text-align:left}
+th{background:#eee}
+ol{margin:1px 0;padding-left:12px}
+@media print{html,body{background:#fff}.page{margin:0;width:auto;height:10.44in;padding:0;break-after:page}.page:last-child{break-after:auto}}
+</style>
+</head>
+<body>
+
+<!-- ============================ PAGE 1: TOPIC 12 ============================ -->
+<div class="page"><div class="cols">
+<h1>ENEL 585 Quiz 4 — Side 1: Topic 12, Three-Phase Converters &nbsp;·&nbsp; currents + toward grid · \(Q_g&gt;0\) ⇔ \(i\) lags \(v_g\) · \(\omega=2\pi60=376.99\)</h1>
+
+<div class="box"><h2>Units, peaks, quick numbers</h2>
+<p>\(\hat V=\sqrt2V_{rms}\); \(V_{LL}=\sqrt3V_{ph}\) ⇒ \(\hat V_{ph}=\sqrt2V_{LL}/\sqrt3=0.8165V_{LL}\)</p>
+<p>120/208 V: \(\hat V_g=169.7\) · 240 LL: 195.96 · 400 LL: 326.6 · 480 LL: 391.9 · 600 LL: 489.9</p>
+<p>\(\sqrt2=1.4142\), \(\sqrt3=1.7321\), \(1/\sqrt3=0.5774\), \(\sqrt3/2=0.8660\), \(\omega L\,[\Omega]=0.377\,L\,[\text{mH}]\)</p>
+</div>
+
+<div class="box"><h2>Sequences (Fortescue)</h2>
+<p>Positive: \(x_A=\hat X\cos\omega t\), \(x_B=\hat X\cos(\omega t-120^\circ)\), \(x_C=\hat X\cos(\omega t+120^\circ)\) (order A,B,C). Negative: B↔C swapped (A,C,B). Zero: all three equal.</p>
+<p>\(\underline V_A=\underline V_++\underline V_-+\underline V_0\); \(\underline V_B=\underline V_+\angle{-120^\circ}+\underline V_-\angle120^\circ+\underline V_0\); \(\underline V_C=\underline V_+\angle120^\circ+\underline V_-\angle{-120^\circ}+\underline V_0\)</p>
+<p>Inverse (\(a=1\angle120^\circ\)): \(\underline V_0=\tfrac13(\underline V_A+\underline V_B+\underline V_C)\), \(\underline V_+=\tfrac13(\underline V_A+a\underline V_B+a^2\underline V_C)\), \(\underline V_-=\tfrac13(\underline V_A+a^2\underline V_B+a\underline V_C)\)</p>
+<p>Each sequence solves alone (linear, equal \(R\)/\(L\) per phase). Zero seq sees \(R+3R_n\); <b>no neutral wire ⇒ \(i_0=0\)</b>. A zero-seq <i>voltage</i> just moves \(n\) w.r.t. \(N\), drives no current.</p>
+<p>One phase: \(p_A=P+P\cos2\omega t\). Balanced 3φ: \(2\omega\) terms cancel ⇒ \(p\) constant.</p>
+</div>
+
+<div class="box k"><h2>Clarke transform (amplitude-invariant)</h2>
+\[\begin{bmatrix}x_\alpha\\x_\beta\\x_0\end{bmatrix}=\tfrac23\begin{bmatrix}1&amp;-\tfrac12&amp;-\tfrac12\\0&amp;\tfrac{\sqrt3}2&amp;-\tfrac{\sqrt3}2\\\tfrac12&amp;\tfrac12&amp;\tfrac12\end{bmatrix}\begin{bmatrix}x_A\\x_B\\x_C\end{bmatrix}\]
+<p>\(x_0=\tfrac13(x_A+x_B+x_C)\); \(x_\alpha=x_A-x_0=\tfrac13(2x_A-x_B-x_C)\); \(x_\beta=\dfrac{x_B-x_C}{\sqrt3}\)</p>
+<p><b>Inverse:</b> \(x_A=x_\alpha+x_0\); \(x_B=-\tfrac12x_\alpha+\tfrac{\sqrt3}2x_\beta+x_0\); \(x_C=-\tfrac12x_\alpha-\tfrac{\sqrt3}2x_\beta+x_0\)</p>
+<p>Adding the same value to all 3 changes only \(x_0\). Ex: \((10,4,-2)\to(6,\,2\sqrt3,\,4)\).</p>
+</div>
+
+<div class="box k"><h2>Measuring: 2 probes, 2 sensors</h2>
+<p>\(2v_A-v_B-v_C=2v_{AB}+v_{BC}\) ⇒ \(v_\alpha=\dfrac{2v_{AB}+v_{BC}}3,\ v_\beta=\dfrac{v_{BC}}{\sqrt3}\) (exact, any waveforms; LL has no zero seq). Also \(v_{AB}+v_{BC}+v_{CA}=0\); \(v_\alpha=\tfrac13(v_{AB}-v_{CA})\).</p>
+<p>No neutral: \(i_C=-i_A-i_B\) ⇒ \(i_\alpha=i_A,\ i_\beta=\dfrac{i_A+2i_B}{\sqrt3}\). 3rd sensor only if neutral/ground-fault return path (then \(i_0\ne0\)) or for fault detection.</p>
+</div>
+
+<div class="box"><h2>Space vector: circle / ellipse</h2>
+<p>Positive seq: \(x_\alpha=\hat X\cos\omega t,\ x_\beta=\hat X\sin\omega t\) → circle radius \(\hat X\), <b>CCW</b>; \(x_\beta\) lags \(x_\alpha\) 90°. Negative seq: \(x_\beta=-\hat X\sin\omega t\) → <b>CW</b>. Clarke does NOT separate + and −.</p>
+<p>\(\hat X=\sqrt{x_\alpha^2+x_\beta^2}\), angle \(\theta=\operatorname{atan2}(x_\beta,x_\alpha)\) (check quadrant!). Current at angle \(\omega t-\varphi\) lags by \(\varphi\).</p>
+<p>\(+\hat X_+\) and \(-\hat X_-\) (both at 0°): \(x_\alpha=(\hat X_++\hat X_-)\cos\omega t,\ x_\beta=(\hat X_+-\hat X_-)\sin\omega t\) → ellipse, semi-axes \(\hat X_+\pm\hat X_-\), turning CCW if \(\hat X_+&gt;\hat X_-\).</p>
+</div>
+
+<div class="box k"><h2>The three-leg converter</h2>
+<p>Leg: \(v_{tkN}=\pm v_d/2\) (N = link midpoint, reference only). Average: \(\langle v_{tkN}\rangle=m_k\tfrac{v_d}2\); \(m_k=2d_k-1\); \(d_k=\tfrac{1+m_k}2\); \(-1\le m_k\le1\).</p>
+<p>KVL: \(L\dfrac{di_{Lk}}{dt}=v_{tkN}-v_{nN}-v_{gk}\), \(k=A,B,C\)</p>
+<p>No neutral + equal \(L\) + balanced grid: \(\displaystyle v_{nN}=\frac{v_{tAN}+v_{tBN}+v_{tCN}}3=v_{t0}\) (steps of \(v_d/3\); values \(0,\pm v_d/6,\pm v_d/2\)).</p>
+<p><b>In αβ, \(v_{nN}\) drops out:</b> \(L\dfrac{di_{L\alpha}}{dt}=v_{t\alpha}-v_{g\alpha},\ L\dfrac{di_{L\beta}}{dt}=v_{t\beta}-v_{g\beta}\) → two independent single-phase circuits.</p>
+<p>Sine-triangle PWM (one carrier, refs 120° apart, peak \(m_i\)): leg fundamental peak \(m_iv_d/2\); line-line \(v_{AB}\in\{0,\pm v_d\}\), fundamental peak \(\sqrt3m_iv_d/2\).</p>
+<p class="w">Limit: \(m_i\le1\) ⇒ \(\hat V_t\le v_d/2\) ⇒ \(v_{d,\min}=2\hat V_t\). (Half the H-bridge's \(v_d\).)</p>
+<p>\(m_\alpha=\dfrac{v^*_{t\alpha}}{v_d/2},\ m_\beta=\dfrac{v^*_{t\beta}}{v_d/2}\); per leg \(m_k=\dfrac{2v^*_{tkN}}{v_d}\). \(m_0\) only moves \(v_{nN}\).</p>
+</div>
+
+<div class="box k"><h2>Power in αβ (any waveforms, no neutral)</h2>
+\[p=\tfrac32(v_{g\alpha}i_{L\alpha}+v_{g\beta}i_{L\beta})\quad[+3v_0i_0]\]
+\[q=\tfrac32(v_{g\beta}i_{L\alpha}-v_{g\alpha}i_{L\beta})\]
+<p>Positive seq, steady, \(i\) lags by \(\varphi\): \(P=\tfrac32\hat V_g\hat I\cos\varphi=3V_{rms}I_{rms}\cos\varphi\); \(Q_g=\tfrac32\hat V_g\hat I\sin\varphi\); \(S=\tfrac32\hat V_g\hat I=\sqrt{P^2+Q^2}\)</p>
+<p>⇒ \(\hat I=\dfrac{2S}{3\hat V_g}\), \(\varphi=\tan^{-1}\dfrac{Q_g}{P}\), pf \(=\cos\varphi=P/S\), lagging if \(Q_g&gt;0\).</p>
+<p>Lossless link: \(v_di_d=p\). Balanced ⇒ \(p\) const ⇒ no 120 Hz in \(i_d\). Neg. seq. adds \(2\omega\) to \(p\) and \(q\). Inductors store \(\tfrac34L\hat I^2\) (const) ⇒ terminal power \(\tfrac32(v_{t\alpha}i_\alpha+v_{t\beta}i_\beta)=p\) in steady state.</p>
+</div>
+
+<div class="box k"><h2>Current reference from \(P^*,Q_g^*\)</h2>
+\[\begin{bmatrix}p\\q\end{bmatrix}=\tfrac32\mathbf M\begin{bmatrix}i_\alpha\\i_\beta\end{bmatrix},\quad \mathbf M=\begin{bmatrix}v_{g\alpha}&amp;v_{g\beta}\\v_{g\beta}&amp;-v_{g\alpha}\end{bmatrix}\]<p>\(\mathbf M^2=(v_{g\alpha}^2+v_{g\beta}^2)\mathbf I\) ⇒ invert:</p>
+\[\begin{bmatrix}i^*_{L\alpha}\\i^*_{L\beta}\end{bmatrix}=\frac{2}{3(v_{g\alpha}^2+v_{g\beta}^2)}\mathbf M\begin{bmatrix}P^*\\Q_g^*\end{bmatrix}\]
+<p>Positive seq (PLL gives \(\omega t,\hat V_g\)):</p>
+\[i^*_{L\alpha}=\tfrac{2}{3\hat V_g}(P^*\cos\omega t+Q_g^*\sin\omega t)\]\[i^*_{L\beta}=\tfrac{2}{3\hat V_g}(P^*\sin\omega t-Q_g^*\cos\omega t)\]
+<p>= \(\hat I\cos(\omega t-\varphi),\ \hat I\sin(\omega t-\varphi)\). \(P^*=0\): \(i\) 90° behind (\(Q&gt;0\)) / ahead (\(Q&lt;0\)) of \(v_g\).</p>
+<p>No PLL, distorted/unbalanced grid: use measured \(v_{g\alpha},v_{g\beta}\) → \(p=P^*\) exactly but currents distorted (denominator varies at \(2\omega\)). PLL on + seq with \(\hat I=2P/(3\hat V_+)\): sinusoidal \(i\), \(p=\tfrac32\hat I(\hat V_++\hat V_-\cos2\omega t)\) → 120 Hz ripple the link must buffer.</p>
+</div>
+
+<div class="box k"><h2>Feedforward &amp; converter voltage</h2>
+<p>Per axis: \(v^*_{t\alpha}=v_{g\alpha}+L\dfrac{di^*_{L\alpha}}{dt}+v_{c\alpha}\) (same β); \(v_c=G_c(s)e\), \(e=i^*-i\).</p>
+<p>Rotating ref (const \(P^*,Q^*\)): \(\dfrac{d}{dt}\begin{bmatrix}i^*_\alpha\\i^*_\beta\end{bmatrix}=\omega\begin{bmatrix}-i^*_\beta\\i^*_\alpha\end{bmatrix}\)</p>
+\[v^*_{t\alpha}=v_{g\alpha}-\omega L\,i^*_{L\beta},\qquad v^*_{t\beta}=v_{g\beta}+\omega L\,i^*_{L\alpha}\]
+<p><b>Steady-state phasor (per phase, peaks):</b> \(\hat{\underline V}_t=\hat{\underline V}_g+j\omega L\,\hat{\underline I}\), \(\hat{\underline I}=\hat I\angle{-\varphi}\)</p>
+<p>\(\hat{\underline V}_t=(\hat V_g+X\sin\varphi)+jX\cos\varphi,\ X=\omega L\hat I\)</p>
+\[\hat V_t^2=\hat V_g^2+2\hat V_gX\sin\varphi+X^2\]\[\angle\hat V_t=\tan^{-1}\frac{X\cos\varphi}{\hat V_g+X\sin\varphi}\]
+<p>\(v_t\) leads \(v_g\) when \(P&gt;0\). Worst case for \(v_d\): full \(S\), <b>max lagging</b>, <b>high grid</b>. Unity pf: \(\hat V_t=\sqrt{\hat V_g^2+X^2}\). STATCOM (\(P=0\)): \(v_t\) in phase, \(\hat V_t=\hat V_g\pm X\) (+ lag/\(Q_g&gt;0\), − lead). Max \(L\): solve quadratic for \(X\) at \(\hat V_t=v_d/2\), \(L=X/(\omega\hat I)\).</p>
+</div>
+
+<div class="box"><h2>Current loop (Topic 11 carried over)</h2>
+<p>Modulator \(2/v_d\) cancels the legs' \(v_d/2\) ⇒ per axis \(T(s)=G_c(s)/(sL)\). P: \(K_p=2\pi f_cL\), \(\phi_m=90^\circ\) (less \(360^\circ f_c\tau\) for a delay \(\tau\approx1.5T_s\)). PR: \(G_c=K_p+\dfrac{2K_is}{s^2+\omega_1^2}\) → ∞ gain at \(\omega_1\), zero steady 60 Hz error. Feedforward shortfall \(D\) with P only: \(|e|\approx|D|/|K_p+j\omega_1L|\).</p>
+</div>
+
+<div class="box rec"><h2>Recipe: command → switches (one sample)</h2>
+<ol>
+<li>\(\hat V_g\), \(\omega t\) (or \(v_{g\alpha},v_{g\beta}\) from probes)</li>
+<li>\(i^*_{L\alpha},i^*_{L\beta}\) from \(P^*,Q_g^*\)</li>
+<li>\(v^*_{t\alpha}=v_{g\alpha}-\omega Li^*_\beta\), \(v^*_{t\beta}=v_{g\beta}+\omega Li^*_\alpha\) (+\(v_c\))</li>
+<li>\(\mathbf T^{-1}\) (\(v^*_{t0}=0\)) → \(v^*_{tAN},v^*_{tBN},v^*_{tCN}\)</li>
+<li>\(m_k=2v^*_{tkN}/v_d\), \(d_k=(1+m_k)/2\); check \(|m_k|\le1\)</li>
+</ol>
+<p><b>Checks:</b> \(i_A+i_B+i_C=0\); \(|i^*|=2S/3\hat V_g\); \(p,q\) back from αβ match commands; \(\hat V_t\) from phasor matches \(\sqrt{v_{t\alpha}^2+v_{t\beta}^2}\).</p>
+</div>
+
+<div class="box id"><h2>Trig &amp; complex identities</h2>
+<p>\(\cos(A\pm B)=\cos A\cos B\mp\sin A\sin B\); \(\sin(A\pm B)=\sin A\cos B\pm\cos A\sin B\)</p>
+<p>\(\cos A\cos B+\sin A\sin B=\cos(A-B)\) (→ \(P\)); \(\sin A\cos B-\cos A\sin B=\sin(A-B)\) (→ \(Q\))</p>
+<p>\(\cos^2x=\tfrac12(1+\cos2x)\), \(\sin^2x=\tfrac12(1-\cos2x)\), \(\sin^2+\cos^2=1\)</p>
+<p>\(a\cos^2x+b\sin^2x=\tfrac{a+b}2+\tfrac{a-b}2\cos2x\)</p>
+<p>\(\cos A-\cos B=-2\sin\tfrac{A+B}2\sin\tfrac{A-B}2\); \(\cos A+\cos B=2\cos\tfrac{A+B}2\cos\tfrac{A-B}2\)</p>
+<p>\(\cos(x\mp120^\circ)=-\tfrac12\cos x\pm\tfrac{\sqrt3}2\sin x\); \(\cos x+\cos(x-120^\circ)+\cos(x+120^\circ)=0\); \(\cos(x-120^\circ)-\cos(x+120^\circ)=\sqrt3\sin x\)</p>
+<p>\(\tfrac{d}{dt}\cos\omega t=-\omega\sin\omega t\), \(\tfrac{d}{dt}\sin\omega t=\omega\cos\omega t\)</p><p>Phasor \(d/dt\to j\omega\); \(j\,X\angle\theta=X\angle(\theta+90^\circ)\); \(j^2=-1\)</p>
+<p>\(X\angle\theta=X\cos\theta+jX\sin\theta\); \(|a+jb|=\sqrt{a^2+b^2}\); \(1\angle\pm120^\circ=-\tfrac12\pm j\tfrac{\sqrt3}2\)</p>
+<p>\(x^2+bx+c=0\Rightarrow x=\tfrac{-b\pm\sqrt{b^2-4c}}2\)</p>
+</div>
+
+</div></div>
+
+<!-- ============================ PAGE 2: TOPIC 13 ============================ -->
+<div class="page"><div class="cols">
+<h1>ENEL 585 Quiz 4 — Side 2: Topic 13, Magnetics &nbsp;·&nbsp; \(\mu_0=4\pi\times10^{-7}=1.2566\times10^{-6}\) H/m · \(\rho_{Cu}=1.72\times10^{-8}\) (20 °C), \(2.09\times10^{-8}\) Ω·m (75 °C)</h1>
+
+<div class="box k"><h2>The map: \(v\leftrightarrow B\leftrightarrow H\leftrightarrow i\)</h2>
+<p>Faraday: \(v=N\dfrac{d\Phi}{dt}=NA_c\dfrac{dB}{dt}\) ⇒ \(B(t)=B(0)+\dfrac1{NA_c}\displaystyle\int_0^tv\,d\tau\), \(\Delta B=\dfrac{\text{volt-seconds}}{NA_c}\)</p>
+<p>Ampère: \(\oint\mathbf H\cdot d\boldsymbol\ell=I_{enc}\) ⇒ \(H\ell_c=Ni\) (\(\mathcal F=Ni\), MMF source)</p>
+<p>Material: \(B=\mu_r\mu_0H\) (linear, below \(B_s\)); \(\Phi=BA_c\); \(\lambda=N\Phi=Li\)</p>
+<p>Current first: \(i\to H\to B\to v\). Voltage first (transformer): \(v\to B\to H\to i\).</p>
+</div>
+
+<div class="box k"><h2>Reluctance &amp; inductance</h2>
+<table><tr><th>Electric</th><td>\(V\)</td><td>\(I\)</td><td>\(R=\ell/\sigma A\)</td><td>\(V=RI\)</td></tr>
+<tr><th>Magnetic</th><td>\(\mathcal F=Ni\)</td><td>\(\Phi\)</td><td>\(\mathcal R=\ell/\mu A\)</td><td>\(\mathcal F=\mathcal R\Phi\)</td></tr></table>
+<p>\(\mathcal R_{core}=\dfrac{\ell_c}{\mu_r\mu_0A_c}\) [A/Wb = H⁻¹]; \(\displaystyle L=\frac{N^2}{\mathcal R}=\frac{\mu_r\mu_0A_cN^2}{\ell_c}\) (\(L\propto N^2\))</p>
+<p>Series/parallel exactly like resistors; \(L=N^2/\mathcal R_{eq}\) seen from the winding's MMF. Flux divider: \(\Phi_1=\Phi\dfrac{\mathcal R_2}{\mathcal R_1+\mathcal R_2}\) (more flux in lower \(\mathcal R\)).</p>
+<p>E-core: winding on centre leg \(\mathcal R_{eq}=\mathcal R_1+\mathcal R_2/2\); on an outer leg \(\mathcal R_{eq}=\mathcal R_2+\mathcal R_1\|\mathcal R_2=\dfrac{\mathcal R_2(2\mathcal R_1+\mathcal R_2)}{\mathcal R_1+\mathcal R_2}\). Each leg/path: own \(\ell\), \(A\).</p>
+<p>Toroid: \(\ell_c=2\pi r_{mean}\); exact \(L=\dfrac{\mu hN^2}{2\pi}\ln\dfrac{r_o}{r_i}\) (mean-path \(L\) a bit low). Real field non-uniform: \(L\) off ~10 %.</p>
+</div>
+
+<div class="box k"><h2>Air gap</h2>
+<p>\(\mathcal R_{gap}=\dfrac{g}{\mu_0A_c}\) in series: \(\displaystyle L=\frac{\mu_0A_cN^2}{g+\ell_c/\mu_r}\)  ⇒  \(\displaystyle g=\frac{\mu_0A_cN^2}{L}-\frac{\ell_c}{\mu_r}\)</p>
+<p>\(g\gg\ell_c/\mu_r\): \(L\approx\mu_0A_cN^2/g\) (≈ independent of \(\mu_r\)). Same \(B\) in core and gap; \(H_{gap}=\mu_rH_{core}\).</p>
+<p>Gap's share of \(Ni\) (and of energy) \(=\dfrac{g}{g+\ell_c/\mu_r}\). Sensitivity: \(\dfrac{L'}{L}=\dfrac{g+\ell_c/\mu_{r}}{g+\ell_c/\mu_r'}\); ungapped: \(L\propto\mu_r\).</p>
+<p>Fringing (flux bulges past gap) and leakage both <b>raise</b> \(L\); small if \(g&lt;\) ~1/10 of leg width; trim gap to measured \(L\). Powder core = distributed gap.</p>
+</div>
+
+<div class="box k"><h2>Saturation</h2>
+<p>\(NBA=Li\) ⇒ \(\displaystyle B_{pk}=\frac{LI_{\max}}{NA_{c,\min}}\le B_{\max}\) ⇒ \(\displaystyle N\ge\frac{LI_{\max}}{A_{c,\min}B_{\max}}\) <b>round UP</b></p>
+<p>Use \(A_{c,\min}\) (narrowest section) for \(B_{pk}\); \(A_c\) (effective) for \(L\) and \(g\).</p>
+<p>\(I_{sat}=\dfrac{B_sA_c\mathcal R}{N}\); \(LI_{sat}=NB_sA_c\) (same for every gap: a gap trades \(L\) for \(I_{sat}\) by the same factor). Saturation ≠ loss; \(L\) collapses, \(i\) spikes.</p>
+<p>\(B_s\): ferrite 0.3–0.5 T (\(\mu_r\) 10³–4×10³, high-\(\rho\), to ~MHz); Si steel 2.0 T; Co alloy 2.3; met. glass 1.6; iron powder/MPP (\(\mu_r\)~200).</p>
+</div>
+
+<div class="box k"><h2>Energy</h2>
+<p>\(W=\tfrac12Li^2=\tfrac12\lambda i=\tfrac12\Phi^2\mathcal R\); each series piece holds its share of \(\mathcal R\).</p>
+<p>Density \(w=\dfrac{B^2}{2\mu}\) [J/m³] × volume; gap: \(W_{gap}\approx\dfrac{B^2}{2\mu_0}A_cg\).</p>
+<p>At \(B_{\max}\): ferrite 0.3 T → 0.036 J/cm³; iron 1.6 T → 1.0 J/cm³. Inductor energy lives in the gap.</p>
+</div>
+
+<div class="box k"><h2>Inductor current: peak, rms, flux parts</h2>
+<p>\(\Delta I=\dfrac{v_Lt_{on}}{L}\). Buck: \(\Delta I=\dfrac{(V_g-V)DT_s}{L}=\dfrac{V(1-D)T_s}{L}\), \(D=V/V_g\), \(I_L=I_o\). Boost: \(\Delta I=\dfrac{V_gDT_s}{L}\), \(I_L=\dfrac{I_o}{1-D}\), \(V=\dfrac{V_g}{1-D}\). Buck-boost: \(\Delta I=\dfrac{V_gDT_s}L\), \(I_L=\dfrac{I_o}{1-D}\).</p>
+<p>\(I_{\max}=I_L+\tfrac12\Delta I\) (sets saturation)</p>
+<p>Triangle ripple rms \(=\dfrac{\Delta I}{2\sqrt3}\) (\(\tfrac1{\Delta I}\int x^2dx=\Delta I^2/12\)); \(\displaystyle I_{rms}=\sqrt{I_L^2+\frac{\Delta I^2}{12}}\) (sets copper heat)</p>
+<p>\(B_{dc}=\dfrac{LI_L}{NA_c}\), \(\Delta B=\dfrac{L\Delta I}{NA_c}\), \(B_{ac}=\Delta B/2\) (sets core loss). Same ripple at \(f/2\) needs \(2L\).</p>
+<p>Other rms: sine \(\hat I/\sqrt2\); square ±\(I\): \(I\); dc+ac: \(\sqrt{I_{dc}^2+I_{ac,rms}^2}\).</p>
+</div>
+
+<div class="box k"><h2>Window, wire, resistance</h2>
+<p>Fit: \(NA_w\le k_uW_A\) ⇒ \(A_{w,\max}=\dfrac{k_uW_A}N\); \(k_u\approx0.5\)–0.64 (round wire ≤ π/4 = 79 %). Check \(k_{calc}=NA_w/W_A\le k_u\).</p>
+<p>\(\displaystyle R=\rho\frac{N\ell_t}{A_w}\) (\(\ell_t\) = mean turn length); full window: \(R=\dfrac{\rho\ell_tN^2}{k_uW_A}\propto N^2\)</p>
+<p>\(J=I_{rms}/A_w\) (≤ ~5 A/mm²); \(d=\sqrt{4A_w/\pi}\); \(P_w=I_{rms}^2R\)</p>
+<p>\(\rho(T)\approx\rho_{20}[1+0.00393(T-20)]\) → +21.6 % at 75 °C</p>
+</div>
+
+<div class="box k"><h2>AC resistance: skin &amp; proximity</h2>
+<p>\(\displaystyle\delta=\sqrt{\frac{2\rho}{\omega\mu_0}}=\sqrt{\frac{\rho}{\pi f\mu_0}}\); Cu 75 °C: \(\delta\approx\dfrac{72.8\text{ mm}}{\sqrt{f}}\) (20 °C: \(66/\sqrt f\)). 50 Hz ≈ 10 mm, 250 kHz 0.146, 500 kHz 0.10 mm.</p>
+<p>\(\delta\ge d/2\): \(F_R\approx1\). \(\delta\ll d\): \(A_\delta=\pi\delta(d-\delta)\), \(F_R=\dfrac{R_{ac}}R\approx\dfrac{d^2}{4\delta(d-\delta)}\)</p>
+<p>\(P_w=I_{dc}^2R+I_{rip,rms}^2F_RR\) — skin effect hits <b>only the ac part</b>. Proximity: other layers' field (\(H\) grows by \(i/w\) per turn toward the gap side) → \(F_R\) of 10–50 in multilayer. Fixes: fewer layers, conductors thinner than \(\delta\), litz wire.</p>
+</div>
+
+<div class="box k"><h2>Core loss (concepts) &amp; heat</h2>
+<p>Hysteresis: loop area \(\oint H\,dB\) [J/m³] × \(f\) × volume. Inductor: minor loop ±\(B_{ac}\) about \(B_{dc}\). Real core ≈ \(L\parallel R_c\); \(H_c\) coercivity, \(B_r\) remanence.</p>
+<p>Eddy: changing \(B\) induces loop currents; laminations (steel) / high resistivity (ferrite) cut them.</p>
+<p>Steinmetz \(P_v=kf^\alpha B_{ac}^\beta\) (β 1.6–3.5), \(P_c=P_vA_c\ell_c\). Scaling only: \(P_c\propto B_{ac}^\beta\); doubling \(B_{ac}\) → ×\(2^\beta\) (3–11×).</p>
+<p>\(\Delta T=R_{th}(P_w+P_c)\); \(T=T_{amb}+\Delta T\).</p>
+</div>
+
+<div class="box rec"><h2>Recipe: check / design an inductor</h2>
+<ol>
+<li>\(\Delta I\), \(I_{\max}\), \(I_{rms}\) from the converter</li>
+<li>\(N\ge LI_{\max}/(A_{c,\min}B_{\max})\), round up; \(B_{pk}\) check</li>
+<li>\(A_w=k_uW_A/N\) (or given wire: check \(NA_w\le k_uW_A\))</li>
+<li>\(R=\rho N\ell_t/A_w\le R_{\max}\); \(J\le J_{\max}\); \(P_w\); \(\Delta T=R_{th}P\)</li>
+<li>Gap \(g=\mu_0A_cN^2/L-\ell_c/\mu_r\)</li>
+<li>\(\delta\) vs \(d\): ripple only</li>
+</ol>
+<p>Fails? → bigger core (more \(A_c\) → fewer \(N\); more \(W_A\) → thicker wire; \(R\propto N^2/W_A\)). Core choice: \(A_cW_A\ge\dfrac{LI_{\max}I_{rms}}{k_uB_{\max}J}\).</p>
+</div>
+
+<div class="box k"><h2>Transformer</h2>
+<p>Volts per turn equal: \(\dfrac{v_1}{N_1}=\dfrac{v_2}{N_2}=\dfrac{d\Phi}{dt}\). Volt-seconds alone set \(\Phi\) (load adds no flux).</p>
+<p>\(N_1i_1-N_2i_2=\mathcal R\Phi\); \(i_1=\dfrac{N_2}{N_1}i_2+i_m\); \(N_1i_m=\mathcal R\Phi\); \(L_m=\dfrac{N_1^2}{\mathcal R}\), \(i_m=\dfrac{\lambda_1}{L_m}\). Reflect: \(Z'=(N_1/N_2)^2Z\).</p>
+<p><b>Full-bridge ±V square, no dc</b> (\(-B_{pk}\to+B_{pk}\) each half): \(N_1A_c(2B_{pk})=V\tfrac T2\)</p>
+\[B_{pk}=\frac{V}{4fN_1A_c}\]<p>\(\Rightarrow N_1\ge\dfrac{V}{4fA_cB_{pk}}\), \(\;f\ge\dfrac{V}{4N_1A_cB_{pk}}\)</p>
+<p>\(i_{m,pk}=\dfrac{V}{4fL_m}\) (\(2i_{m,pk}=V\tfrac T2/L_m\)); or \(i_m=H\ell_c/N_1\), \(H=B_{pk}/\mu_r\mu_0\). Sine: \(V_{rms}=4.44fNA_cB_{pk}\). General: \(\Delta B=\int v\,dt/(NA_c)\).</p>
+<p>Lower \(f\) → more flux (limit gives \(f_{\min}\)). At high \(f\), core loss (not \(B_s\)) sets \(B_{pk}\) because \(B\) swings fully.</p>
+<p><b>More turns</b> (same \(V,f\), full window): \(B_{pk}\propto1/N\), \(P_c\propto N^{-\beta}\), \(P_w\propto N^2\) (same load) → trade-off.</p>
+<p><b>Gap</b>: \(\Phi\) unchanged, \(\mathcal R\uparrow\) ⇒ \(L_m\downarrow\), \(i_m\uparrow\) by \(\dfrac{g+\ell_c/\mu_r}{\ell_c/\mu_r}\) → extra copper loss, no benefit ⇒ transformers ungapped. Flyback = coupled inductor, stores energy in \(L_m\) ⇒ gapped.</p>
+</div>
+
+<div class="box"><h2>Sanity checks &amp; traps</h2>
+<ul>
+<li>mm² → ×10⁻⁶ m²; mm → ×10⁻³ m; µH ×10⁻⁶</li>
+<li>Round \(N\) up, then recompute \(B_{pk}\), \(A_w\), \(R\) with the integer</li>
+<li>\(B_{pk}\) uses \(I_{\max}\); heat uses \(I_{rms}\); core loss uses \(\Delta B\)</li>
+<li>Use the hot \(\rho\) when told the winding temperature</li>
+<li>Gap from \(A_c\), not \(A_{c,\min}\); \(\ell_c/\mu_r\) is tiny but subtract it</li>
+<li>Show every step: no working = max half marks</li>
+</ul>
+</div>
+
+</div></div>
+</body>
+</html>
