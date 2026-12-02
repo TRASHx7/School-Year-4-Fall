@@ -74,7 +74,13 @@ details.sol > summary{cursor:pointer;color:var(--muted);font-size:.9rem;margin-b
 svg.fig{display:block;margin:8px auto;max-width:100%;color:var(--fg)}
 @media (max-width:860px){.layout{grid-template-columns:1fr}nav{position:static;max-height:none;border-right:0;border-bottom:1px solid var(--rule)}main{padding:18px}.row{grid-template-columns:1fr}.row .tag{justify-self:start}}
 body.quiz .final{display:none}
-@media print{nav{display:none}.layout{display:block}details.sol{display:block}details.sol>summary{display:none}article{break-inside:auto}}
+@page{size:letter;margin:0.55in 0.6in}
+@media print{nav,.howto button{display:none}.layout{display:block}main{max-width:none;padding:0}body{font-size:11pt;background:#fff}
+details.sol{display:block}details.sol>summary{display:none}
+article{break-inside:auto;border:0;padding:0;margin:0}article+article,h2.topic+article{break-before:page}
+h2.topic{break-before:page;break-after:avoid}.howto+h2.topic{break-before:auto}
+.step,.final,.ans,table.giv,svg.fig,.part>.q{break-inside:avoid}h3,h4.sec,.part>.q{break-after:avoid}
+body.quiz .final{display:block}}
 </style>
 </head>
 <body>
