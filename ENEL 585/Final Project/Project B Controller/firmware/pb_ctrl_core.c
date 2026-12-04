@@ -39,8 +39,6 @@ typedef struct {
     /* fixed parameters (C-Script "Parameters" or the test harness) */
     int   N;            /* table length = carrier periods per fundamental period */
     float Ts;           /* control period, s */
-    float v_scale, v_offset;   /* voltage channel: x = scale * Vpin + offset */
-    float i_scale, i_offset;   /* current channel */
     float trip_vo, trip_il, trip_io, trip_vdc_hi, trip_vdc_lo;
     float vdc_start_min;
     float m_max;
@@ -49,8 +47,9 @@ typedef struct {
 } pb_param_t;
 
 typedef struct {
-    /* measured pin voltages (V), in this order on the C-Script input */
-    float vpin_vdc, vpin_il, vpin_vo, vpin_io;
+    /* measurements in physical units (V, A), in this order on the C-Script input.
+     * The ADC blocks do the conversion (Scale and Offset), so no pin scaling happens here. */
+    float vdc, il, vo, io;
     /* operator inputs (tunable constants in the model) */
     float enable;       /* enableswitch: 0 off, 1 on */
     float vref_rms;     /* output voltage reference, V rms */
@@ -122,11 +121,11 @@ static void pb_step(const pb_in_t *in, const pb_state_t *s, const pb_param_t *p,
 
     *ns = *s;
 
-    /* measurements in physical units */
-    vdc = p->v_scale * in->vpin_vdc + p->v_offset;
-    il  = p->i_scale * in->vpin_il  + p->i_offset;
-    vo  = p->v_scale * in->vpin_vo  + p->v_offset;
-    io  = p->i_scale * in->vpin_io  + p->i_offset;
+    /* measurements, already in physical units from the ADC blocks */
+    vdc = in->vdc;
+    il  = in->il;
+    vo  = in->vo;
+    io  = in->io;
 
     sn = pb_sin[k];
     cs = pb_cos[k];

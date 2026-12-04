@@ -39,7 +39,8 @@ prefix).
 1. Paste the initialization commands from the generated file (open it in a text editor, or use
    `FW_INIT` in `gen_plecs.py`).
 2. Copy ADC1, ADC2 and Control Task Trigger from Tutorial 5's model. Rename the ADC blocks to ADC_A
-   and ADC_B, set Input to `ADC_A_CH` and `ADC_B_CH`, Scale 1, Offset 0.
+   and ADC_B, set Input to `ADC_A_CH` and `ADC_B_CH`, Scale `[Vscale Iscale]`, Offset `[Voffset Ioffset]`
+   (the blocks output volts and amps; the C-Script does no scaling).
 3. Wire the Tutorial 5 PWM block's trigger output to both ADC triggers, and ADC_B's
    end-of-conversion to Control Task Trigger.
 4. Replace `m_i` with the seven constants (Vref_rms = 25, Kp = Kp0, Ki = Ki0, FF = 1, Trip_vo = 0,
@@ -63,7 +64,7 @@ prefix).
 4. Open `Controller.h` and note the exact field names. You should find, in the parameter struct,
    `enableswitch_SwitchState`, `Vref_rms_Value`, `Kp_Value`, `Ki_Value`, `FF_Value`,
    `Trip_vo_Value`, `Trip_iL_Value`, `Trip_io_Value`. In the block-output struct, look for the
-   ADC outputs (pin voltages) and the C-Script output vector (12 values, order in §5).
+   ADC outputs (already in V and A) and the C-Script output vector (12 values, order in §5).
 5. Record in the bench log: date and time of the build, the git commit of this folder, and
    the CPU load shown by the `%` display (in External Mode on the bench).
 

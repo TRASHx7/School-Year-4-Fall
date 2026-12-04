@@ -6,29 +6,25 @@
 static pb_param_t P;
 static pb_state_t S;
 
-/* p: N, Ts, v_scale, v_offset, i_scale, i_offset, trip_vo, trip_il, trip_io,
+/* p: N, Ts, trip_vo, trip_il, trip_io,
  *    trip_vdc_hi, trip_vdc_lo, vdc_start_min, m_max, x_max, ramp_rate */
 void t_init(const double *p)
 {
     P.N = (int)(p[0] + 0.5);
     P.Ts = (float)p[1];
-    P.v_scale = (float)p[2];
-    P.v_offset = (float)p[3];
-    P.i_scale = (float)p[4];
-    P.i_offset = (float)p[5];
-    P.trip_vo = (float)p[6];
-    P.trip_il = (float)p[7];
-    P.trip_io = (float)p[8];
-    P.trip_vdc_hi = (float)p[9];
-    P.trip_vdc_lo = (float)p[10];
-    P.vdc_start_min = (float)p[11];
-    P.m_max = (float)p[12];
-    P.x_max = (float)p[13];
-    P.ramp_rate = (float)p[14];
+    P.trip_vo = (float)p[2];
+    P.trip_il = (float)p[3];
+    P.trip_io = (float)p[4];
+    P.trip_vdc_hi = (float)p[5];
+    P.trip_vdc_lo = (float)p[6];
+    P.vdc_start_min = (float)p[7];
+    P.m_max = (float)p[8];
+    P.x_max = (float)p[9];
+    P.ramp_rate = (float)p[10];
     pb_init(&S, &P);
 }
 
-/* in: vpin_vdc, vpin_il, vpin_vo, vpin_io, enable, vref_rms, kp, ki, ff,
+/* in: vdc, il, vo, io (physical units, scaled as the ADC block does), enable, vref_rms, kp, ki, ff,
  *     trip_vo_set, trip_il_set, trip_io_set
  * out: dA, dB, pwm_en, fault, amp, m, x_amp, vref, vdc, il, vo, io */
 void t_step(const double *in, double *out)
@@ -36,10 +32,10 @@ void t_step(const double *in, double *out)
     pb_in_t u;
     pb_out_t o;
     pb_state_t ns;
-    u.vpin_vdc = (float)in[0];
-    u.vpin_il = (float)in[1];
-    u.vpin_vo = (float)in[2];
-    u.vpin_io = (float)in[3];
+    u.vdc = (float)in[0];
+    u.il = (float)in[1];
+    u.vo = (float)in[2];
+    u.io = (float)in[3];
     u.enable = (float)in[4];
     u.vref_rms = (float)in[5];
     u.kp = (float)in[6];

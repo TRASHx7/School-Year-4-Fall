@@ -105,9 +105,9 @@ switching periods. This matters for the dead-time distortion (§7) and is why we
 
 Probes: two N2791A differential probes on 10:1, two 1146B current probes on 100 mV/A. Interface
 board (Inverter Box Setup Guide v3): V_pin = 1.62 V + 0.213 V_BNC (voltage channels),
-1.62 V + 0.154 V_BNC (current channels). The firmware converts pin voltage to physical units:
+1.62 V + 0.154 V_BNC (current channels). The ADC blocks convert pin voltage to physical units (Scale and Offset in each block):
 
-| Signal | Probe and setting | BNC | LaunchPad pin | Conversion in firmware |
+| Signal | Probe and setting | BNC | LaunchPad pin | Conversion in the ADC block |
 |---|---|---|---|---|
 | v_o (tap 1 + to tap 2 −) | VProbe1, N2791A 10:1 | VProbe 1 | **ADCINB2** | v = 46.95 V_pin − 76.06 |
 | v_dc | VProbe2, N2791A 10:1 | VProbe 2 | **ADCINA6** | v = 46.95 V_pin − 76.06 |

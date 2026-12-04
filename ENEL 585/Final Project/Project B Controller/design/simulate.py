@@ -55,17 +55,21 @@ class Controller:
         self.outb = (ctypes.c_double * 12)()
 
     def init(self, **over):
-        p = [P.MF, P.TS, P.V_SCALE, P.V_OFFSET, P.I_SCALE, P.I_OFFSET, P.TRIP_VO, P.TRIP_IL,
+        p = [P.MF, P.TS, P.TRIP_VO, P.TRIP_IL,
              P.TRIP_IO, P.TRIP_VDC_HI, P.TRIP_VDC_LO, P.VDC_START_MIN, P.M_MAX, P.X_MAX, P.RAMP_RATE]
-        names = ["N", "Ts", "v_scale", "v_offset", "i_scale", "i_offset", "trip_vo", "trip_il",
+        names = ["N", "Ts", "trip_vo", "trip_il",
                  "trip_io", "trip_vdc_hi", "trip_vdc_lo", "vdc_start_min", "m_max", "x_max", "ramp_rate"]
         for k, v in over.items():
             p[names.index(k)] = v
-        arr = (ctypes.c_double * 15)(*p)
+        arr = (ctypes.c_double * 11)(*p)
         self.lib.t_init(arr)
 
     def step(self, vpins, enable, vref_rms, kp, ki, ff, trips=(0.0, 0.0, 0.0)):
-        for i, v in enumerate(list(vpins) + [enable, vref_rms, kp, ki, ff] + list(trips)):
+        # the ADC blocks' Scale and Offset: pin volts -> V and A, as on the target
+        vdc, il, vo, io = vpins
+        meas = [P.V_SCALE * vdc + P.V_OFFSET, P.I_SCALE * il + P.I_OFFSET,
+                P.V_SCALE * vo + P.V_OFFSET, P.I_SCALE * io + P.I_OFFSET]
+        for i, v in enumerate(meas + [enable, vref_rms, kp, ki, ff] + list(trips)):
             self.inb[i] = v
         self.lib.t_step(self.inb, self.outb)
         return list(self.outb)
