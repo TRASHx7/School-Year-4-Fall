@@ -2,7 +2,7 @@
  * Implementation file for: Controller
  * Generated with         : PLECS 5.0.6
  *                          TI28P55x 2.3.3
- * Generated on           : 11 Nov 2026 16:56:06
+ * Generated on           : 6 Dec 2026 00:00:33
  */
 #include "Controller.h"
 #ifndef PLECS_HEADER_Controller_h_
@@ -143,7 +143,7 @@ Controller_Parameters Controller_P = {
 const char * Controller_errorStatus;
 const float Controller_sampleTime = 0.0001004f;
 const char * const Controller_checksum =
-   "e8aafbb01d6658bc09198b827612e1c3738ba6fc";
+   "70498a2d2b55c1903cf66379c5753943ea886c06";
 /* Target declarations */
 // tag step function to allow special linking
 #pragma CODE_SECTION(Controller_step, "step")
@@ -215,35 +215,32 @@ void Controller_initialize(void)
       static const char* warningStatus;
       static const char* rangeErrorMsg;
       static const float paramData[] = {
-         166.f,0.0001004f,46.9483568f,-76.056338f,64.9350649f,-105.194805f,
-         50.f,7.f,6.f,58.f,35.f,40.f,0.96f,15.f,100.f
+         166.f,0.0001004f,50.f,7.f,6.f,58.f,35.f,40.f,0.96f,15.f,100.f
       };
       static const float* const paramDataPtr[] = {
          paramData+0,paramData+1,paramData+2,paramData+3,paramData+4,
          paramData+5,paramData+6,paramData+7,paramData+8,paramData+9,
-         paramData+10,paramData+11,paramData+12,paramData+13,paramData+14
+         paramData+10
       };
-      static const char paramStringData[] = "\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0";
+      static const char paramStringData[] = "\0\0\0\0\0\0\0\0\0\0\0";
       static const char* const paramStringDataPtr[] = {
          paramStringData+0,paramStringData+1,paramStringData+2,
          paramStringData+3,paramStringData+4,paramStringData+5,
          paramStringData+6,paramStringData+7,paramStringData+8,
-         paramStringData+9,paramStringData+10,paramStringData+11,
-         paramStringData+12,paramStringData+13,paramStringData+14
+         paramStringData+9,paramStringData+10
       };
       static const int paramDim[] = {
-         1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1
+         1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1
       };
       static const int* const paramDimPtr[] = {
          paramDim+0,paramDim+2,paramDim+4,paramDim+6,paramDim+8,paramDim+10,
-         paramDim+12,paramDim+14,paramDim+16,paramDim+18,paramDim+20,paramDim+
-         22,paramDim+24,paramDim+26,paramDim+28
+         paramDim+12,paramDim+14,paramDim+16,paramDim+18,paramDim+20
       };
       static const int paramNumElements[] = {
-         1,1,1,1,1,1,1,1,1,1,1,1,1,1,1
+         1,1,1,1,1,1,1,1,1,1,1
       };
       static const int paramNumDims[] = {
-         2,2,2,2,2,2,2,2,2,2,2,2,2,2,2
+         2,2,2,2,2,2,2,2,2,2,2
       };
       errorStatus = NULL;
       warningStatus = NULL;
@@ -262,7 +259,7 @@ void Controller_initialize(void)
       Controller_cScriptStruct[0].numDiscStates = 0;
       Controller_cScriptStruct[0].discStates = NULL;
       Controller_cScriptStruct[0].numZCSignals = 0;
-      Controller_cScriptStruct[0].numParameters = 15;
+      Controller_cScriptStruct[0].numParameters = 11;
       Controller_cScriptStruct[0].paramNumDims = paramNumDims;
       Controller_cScriptStruct[0].paramDims = paramDimPtr;
       Controller_cScriptStruct[0].paramNumElements = paramNumElements;

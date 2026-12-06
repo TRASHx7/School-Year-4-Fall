@@ -1,7 +1,7 @@
 /*
  * Hardware configuration file for: TI28P55x
  * Generated with                 : PLECS 5.0.6
- * Generated on                   : Wed Nov 11 16:56:06 2026
+ * Generated on                   : Sun Dec  6 00:00:33 2026
  */
 
 /* HAL Includes */
@@ -72,7 +72,7 @@ PIL_CONFIG_DEF(uint32_t, ExtMode_ExtModeSignals_Size,
       #define CODE_GUID {0x09, 0x3c, 0x97, 0x5e, 0xdb, 0x2d, 0xb8, 0x40};
 
 PIL_CONST_DEF(unsigned char, Guid[], CODE_GUID);
-PIL_CONST_DEF(unsigned char, CompiledDate[], "11/11/2026 04:56 PM");
+PIL_CONST_DEF(unsigned char, CompiledDate[], "12/06/2026 12:00 AM");
 PIL_CONST_DEF(unsigned char, CompiledBy[], "PLECS Coder");
 PIL_CONST_DEF(uint16_t, FrameworkVersion, PIL_FRAMEWORK_VERSION);
 PIL_CONST_DEF(char, FirmwareDescription[], "TIC2000 Project (CPU0)");
@@ -422,8 +422,8 @@ void Controller_initHal()
    {
       PLX_AIN_ChannelParams_t params;
       PLX_AIN_setDefaultChannelParams(&params);
-      params.scale =  1.000000000e+00f;
-      params.offset = 0.000000000e+00f;
+      params.scale =  4.694835681e+01f;
+      params.offset = -7.605633803e+01f;
       // set SOC trigger to PWM1
       params.ADCSOCxCTL.bit.TRIGSEL = 5;
       params.ADCSOCxCTL.bit.ACQPS = 3;
@@ -433,8 +433,8 @@ void Controller_initHal()
    {
       PLX_AIN_ChannelParams_t params;
       PLX_AIN_setDefaultChannelParams(&params);
-      params.scale =  1.000000000e+00f;
-      params.offset = 0.000000000e+00f;
+      params.scale =  6.493506494e+01f;
+      params.offset = -1.051948052e+02f;
       // set SOC trigger to PWM1
       params.ADCSOCxCTL.bit.TRIGSEL = 5;
       params.ADCSOCxCTL.bit.ACQPS = 3;
@@ -450,8 +450,8 @@ void Controller_initHal()
    {
       PLX_AIN_ChannelParams_t params;
       PLX_AIN_setDefaultChannelParams(&params);
-      params.scale =  1.000000000e+00f;
-      params.offset = 0.000000000e+00f;
+      params.scale =  4.694835681e+01f;
+      params.offset = -7.605633803e+01f;
       // set SOC trigger to PWM1
       params.ADCSOCxCTL.bit.TRIGSEL = 5;
       params.ADCSOCxCTL.bit.ACQPS = 3;
@@ -461,8 +461,8 @@ void Controller_initHal()
    {
       PLX_AIN_ChannelParams_t params;
       PLX_AIN_setDefaultChannelParams(&params);
-      params.scale =  1.000000000e+00f;
-      params.offset = 0.000000000e+00f;
+      params.scale =  6.493506494e+01f;
+      params.offset = -1.051948052e+02f;
       // set SOC trigger to PWM1
       params.ADCSOCxCTL.bit.TRIGSEL = 5;
       params.ADCSOCxCTL.bit.ACQPS = 3;

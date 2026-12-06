@@ -1,7 +1,7 @@
 /*
  * C-Script file for: Controller/PB_controller
  * Generated with   : PLECS 5.0.6
- * Generated on     : 11 Nov 2026 16:56:06
+ * Generated on     : 6 Dec 2026 00:00:33
  */
 typedef float real_t;
 #define REAL_MAX FLT_MAX
@@ -49,8 +49,6 @@ typedef struct
    /* fixed parameters (C-Script "Parameters" or the test harness) */
    int N;               /* table length = carrier periods per fundamental period */
    float Ts;            /* control period, s */
-   float v_scale, v_offset;    /* voltage channel: x = scale * Vpin + offset */
-   float i_scale, i_offset;    /* current channel */
    float trip_vo, trip_il, trip_io, trip_vdc_hi, trip_vdc_lo;
    float vdc_start_min;
    float m_max;
@@ -60,8 +58,9 @@ typedef struct
 
 typedef struct
 {
-   /* measured pin voltages (V), in this order on the C-Script input */
-   float vpin_vdc, vpin_il, vpin_vo, vpin_io;
+   /* measurements in physical units (V, A), in this order on the C-Script input.
+    * The ADC blocks do the conversion (Scale and Offset), so no pin scaling happens here. */
+   float vdc, il, vo, io;
    /* operator inputs (tunable constants in the model) */
    float enable;        /* enableswitch: 0 off, 1 on */
    float vref_rms;      /* output voltage reference, V rms */
@@ -142,11 +141,11 @@ static void pb_step(const pb_in_t *in, const pb_state_t *s,
 
    *ns = *s;
 
-   /* measurements in physical units */
-   vdc = p->v_scale * in->vpin_vdc + p->v_offset;
-   il  = p->i_scale * in->vpin_il  + p->i_offset;
-   vo  = p->v_scale * in->vpin_vo  + p->v_offset;
-   io  = p->i_scale * in->vpin_io  + p->i_offset;
+   /* measurements, already in physical units from the ADC blocks */
+   vdc = in->vdc;
+   il  = in->il;
+   vo  = in->vo;
+   io  = in->io;
 
    sn = pb_sin[k];
    cs = pb_cos[k];
@@ -405,29 +404,25 @@ void Controller_0_cScriptStart(const struct CScriptStruct *cScriptStruct)
 {
    pbP.N = (int)(ParamRealData(0, 0) + 0.5);
    pbP.Ts = PRM(1);
-   pbP.v_scale = PRM(2);
-   pbP.v_offset = PRM(3);
-   pbP.i_scale = PRM(4);
-   pbP.i_offset = PRM(5);
-   pbP.trip_vo = PRM(6);
-   pbP.trip_il = PRM(7);
-   pbP.trip_io = PRM(8);
-   pbP.trip_vdc_hi = PRM(9);
-   pbP.trip_vdc_lo = PRM(10);
-   pbP.vdc_start_min = PRM(11);
-   pbP.m_max = PRM(12);
-   pbP.x_max = PRM(13);
-   pbP.ramp_rate = PRM(14);
+   pbP.trip_vo = PRM(2);
+   pbP.trip_il = PRM(3);
+   pbP.trip_io = PRM(4);
+   pbP.trip_vdc_hi = PRM(5);
+   pbP.trip_vdc_lo = PRM(6);
+   pbP.vdc_start_min = PRM(7);
+   pbP.m_max = PRM(8);
+   pbP.x_max = PRM(9);
+   pbP.ramp_rate = PRM(10);
    pb_init(&pbS, &pbP);
    pbNext = pbS;
 }
 
 void Controller_0_cScriptOutput(const struct CScriptStruct *cScriptStruct)
 {
-   pbIn.vpin_vdc = (float)Input(0);
-   pbIn.vpin_il = (float)Input(1);
-   pbIn.vpin_vo = (float)Input(2);
-   pbIn.vpin_io = (float)Input(3);
+   pbIn.vdc = (float)Input(0);
+   pbIn.il = (float)Input(1);
+   pbIn.vo = (float)Input(2);
+   pbIn.io = (float)Input(3);
    pbIn.enable = (float)Input(4);
    pbIn.vref_rms = (float)Input(5);
    pbIn.kp = (float)Input(6);

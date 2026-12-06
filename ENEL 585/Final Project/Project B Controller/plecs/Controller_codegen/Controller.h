@@ -2,7 +2,7 @@
  * Header file for: Controller
  * Generated with : PLECS 5.0.6
  *                  TI28P55x 2.3.3
- * Generated on   : 11 Nov 2026 16:56:06
+ * Generated on   : 6 Dec 2026 00:00:33
  */
 #ifndef PLECS_HEADER_Controller_h_
 #define PLECS_HEADER_Controller_h_

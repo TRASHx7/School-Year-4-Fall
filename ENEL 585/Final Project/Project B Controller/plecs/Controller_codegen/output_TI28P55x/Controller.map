@@ -1,10 +1,10 @@
 ******************************************************************************
              TMS320C2000 Linker PC v22.6.1                     
 ******************************************************************************
->> Linked Wed Nov 11 16:56:11 2026
+>> Linked Sun Dec  6 00:01:16 2026
 
 OUTPUT FILE NAME:   <./output_TI28P55x/Controller.out>
-ENTRY POINT SYMBOL: "_c_int00"  address: 00085e37
+ENTRY POINT SYMBOL: "_c_int00"  address: 00085dd4
 
 
 MEMORY CONFIGURATION
@@ -19,14 +19,14 @@ PAGE 0:
   CPUTOCLARAM           00001500   00000080  00000000  00000080  RWIX
   CLATODMARAM           00001680   00000080  00000000  00000080  RWIX
   DMATOCLARAM           00001700   00000080  00000000  00000080  RWIX
-  RAMLS                 00008000   00003f00  0000165e  000028a2  RWIX
+  RAMLS                 00008000   00003f00  00001656  000028aa  RWIX
   RAMLS7_RSVD           0000bf00   00000100  00000000  00000100  RWIX
   RAMGS0                0000c000   00002000  00000000  00002000  RWIX
   RAMGS1                0000e000   00002000  00000000  00002000  RWIX
   RAMGS2                00010000   00002000  00000000  00002000  RWIX
   RAMGS3                00012000   00002000  00000000  00002000  RWIX
   BEGIN                 00080000   00000002  00000002  00000000  RWIX
-  FLASH_BANK0           00080002   0001fffe  000060c1  00019f3d  RWIX
+  FLASH_BANK0           00080002   0001fffe  00006058  00019fa6  RWIX
   FLASH_BANK1           000a0000   00020000  00000000  00020000  RWIX
   FLASH_BANK2           000c0000   00020000  00000000  00020000  RWIX
   FLASH_BANK3           000e0000   00020000  00000000  00020000  RWIX
@@ -233,7 +233,7 @@ AnalogSubsysRegsFile
 *          1    0005d700    0000013a     UNINITIALIZED
                   0005d700    0000013a     f28p55x_globalvariabledefs.obj (AnalogSubsysRegsFile)
 
-.bss       0    00008410    00000e4a     UNINITIALIZED
+.bss       0    00008410    00000e42     UNINITIALIZED
                   00008410    00000400     Controller_0.obj (.bss:pb_cos)
                   00008810    00000400     Controller_0.obj (.bss:pb_sin)
                   00008c10    0000002a     dio_28p55x.obj (.bss)
@@ -242,99 +242,99 @@ AnalogSubsysRegsFile
                   00009022    00000098     Controller_hal.obj (.bss:AdcObj)
                   000090ba    00000005     sfo_driverlib.a : SFO_v8_fpu_lib_build_c28_driverlib.obj (.bss:MEP_SF)
                   000090bf    00000001     --HOLE--
-                  000090c0    00000066     Controller_0.obj (.bss)
-                  00009126    00000044     Controller.obj (.bss:Controller_cScriptStruct)
-                  0000916a    00000014     Controller_hal.obj (.bss:SerialObjs)
-                  0000917e    00000002     Controller_hal.obj (.bss:SciHandles)
+                  000090c0    0000005e     Controller_0.obj (.bss)
+                  0000911e    00000044     Controller.obj (.bss:Controller_cScriptStruct)
+                  00009162    00000018     Controller_hal.obj (.bss:EpwmObj)
+                  0000917a    00000005     sfo_driverlib.a : SFO_v8_fpu_lib_build_c28_driverlib.obj (.bss)
+                  0000917f    00000001     --HOLE--
                   00009180    0000003a     Controller.obj (.bss)
-                  000091ba    00000005     sfo_driverlib.a : SFO_v8_fpu_lib_build_c28_driverlib.obj (.bss)
-                  000091bf    00000001     --HOLE--
+                  000091ba    00000004     Controller_hal.obj (.bss:AdcHandles)
+                  000091be    00000002     Controller_hal.obj (.bss:SciHandles)
                   000091c0    00000038     dispatcher.obj (.bss)
-                  000091f8    00000004     Controller_hal.obj (.bss:AdcHandles)
-                  000091fc    00000004     Controller_hal.obj (.bss:EpwmHandles)
+                  000091f8    00000004     Controller_hal.obj (.bss:EpwmHandles)
+                  000091fc    00000002     Controller_hal.obj (.bss:SerialHandles)
+                  000091fe    00000002     ain_type5.obj (.bss)
                   00009200    00000032     power.obj (.bss)
-                  00009232    00000018     Controller_hal.obj (.bss:EpwmObj)
-                  0000924a    0000000a     Controller_hal.obj (.bss:TaskObj)
-                  00009254    00000002     Controller_hal.obj (.bss:SerialHandles)
-                  00009256    00000002     ain_type5.obj (.bss)
-                  00009258    00000002     epwm_type4.obj (.bss)
+                  00009232    00000014     Controller_hal.obj (.bss:SerialObjs)
+                  00009246    0000000a     Controller_hal.obj (.bss:TaskObj)
+                  00009250    00000002     epwm_type4.obj (.bss)
 
 codestart 
 *          0    00080000    00000002     
                   00080000    00000002     f28p55x_codestartbranch.obj (codestart)
 
-.text      0    00080828    00005692     
-                  00080828    000009fa     Controller_hal.obj (.text)
-                  00081222    0000070e     plx_driverlib_fpu32_eabi.lib : sysctl.obj (.text)
-                  00081930    0000067c     rts2800_fpu32_eabi.lib : k_rem_pio2.c.obj (.text)
-                  00081fac    0000061f     pil_c28_fpu32_eabi.lib : probes.obj (.text)
-                  000825cb    000005c4                            : scope.obj (.text)
-                  00082b8f    0000048a     epwm_type4.obj (.text)
-                  00083019    00000476     pil_c28_fpu32_eabi.lib : pil.obj (.text)
-                  0008348f    00000470     Controller_0.obj (.text)
-                  000838ff    00000431     rts2800_fpu32_eabi.lib : e_rem_pio2.c.obj (.text)
-                  00083d30    00000323     pil_c28_fpu32_eabi.lib : seriallink.obj (.text)
-                  00084053    000002a7                            : dualcorelink.obj (.text)
-                  000842fa    00000274     plx_driverlib_fpu32_eabi.lib : gpio.obj (.text)
-                  0008456e    00000262     pil_c28_fpu32_eabi.lib : basicservices.obj (.text)
-                  000847d0    000001f9                            : remoteagent.obj (.text)
-                  000849c9    000001f1     sfo_driverlib.a : SFO_v8_fpu_lib_build_c28_driverlib.obj (.text)
-                  00084bba    00000172     pil_c28_fpu32_eabi.lib : parallelbridge.obj (.text)
-                  00084d2c    0000016f     power.obj (.text)
-                  00084e9b    00000153     dispatcher.obj (.text)
-                  00084fee    00000152     ain_type5.obj (.text)
-                  00085140    00000125     rts2800_fpu32_eabi.lib : k_sin.c.obj (.text)
-                  00085265    00000113                            : k_cos.c.obj (.text)
-                  00085378    000000e8                            : s_floor.c.obj (.text)
-                  00085460    000000ce                            : s_cos.c.obj (.text)
-                  0008552e    000000cb                            : s_sin.c.obj (.text)
-                  000855f9    000000ac     Controller.obj (.text)
-                  000856a5    000000a9     f28p55x_adc.obj (.text)
-                  0008574e    000000a9     f28p55x_devinit.obj (.text)
-                  000857f7    000000a9     rts2800_fpu32_eabi.lib : s_scalbn.c.obj (.text)
-                  000858a0    0000009c                            : fd_add28.asm.obj (.text)
-                  0008593c    0000008b     dio_28p55x.obj (.text)
-                  000859c7    0000008b     rts2800_fpu32_eabi.lib : fd_div28.asm.obj (.text)
-                  00085a52    00000088                            : fs_div28.asm.obj (.text)
-                  00085ada    00000083                            : fd_mpy28.asm.obj (.text)
-                  00085b5d    00000064     pil_c28_fpu32_eabi.lib : ringbuf.obj (.text)
-                  00085bc1    00000061     sci_28p55x.obj (.text)
-                  00085c22    00000037     Controller_hal.obj (.text:retain)
-                  00085c59    00000030     rts2800_fpu32_eabi.lib : copy_decompress_lzss.c.obj (.text:decompress:lzss)
-                  00085c89    0000002b                            : autoinit.c.obj (.text:__TI_auto_init_nobinit_nopinit)
-                  00085cb4    0000002a                            : fd_cmp28.asm.obj (.text)
-                  00085cde    00000029                            : exit.c.obj (.text)
-                  00085d07    00000024                            : s_copysign.c.obj (.text)
-                  00085d2b    00000023                            : fd_tofsfpu32.asm.obj (.text)
-                  00085d4e    00000022                            : i_div28.asm.obj (.text)
-                  00085d70    00000021                            : fd_toi28.asm.obj (.text)
-                  00085d91    0000001f                            : fd_tol28.asm.obj (.text)
-                  00085db0    0000001d                            : i_tofd28.asm.obj (.text)
-                  00085dcd    0000001d                            : memcpy.c.obj (.text)
-                  00085dea    0000001c                            : l_tofd28.asm.obj (.text)
-                  00085e06    00000019     Controller_main.obj (.text)
-                  00085e1f    00000018     rts2800_fpu32_eabi.lib : ll_aox28.asm.obj (.text)
-                  00085e37    00000017                            : boot28.asm.obj (.text)
-                  00085e4e    0000000e                            : fd_sub28.asm.obj (.text)
-                  00085e5c    0000000c                            : args_main.c.obj (.text)
-                  00085e68    0000000a     f28p55x_devinit.obj (.text:retain)
-                  00085e72    00000009     rts2800_fpu32_eabi.lib : _lock.c.obj (.text)
-                  00085e7b    00000009                            : fd_neg28.asm.obj (.text)
-                  00085e84    00000008                            : copy_decompress_none.c.obj (.text:decompress:none)
-                  00085e8c    00000008     f28p55x_codestartbranch.obj (.text)
-                  00085e94    00000008     rts2800_fpu32_eabi.lib : strlen.c.obj (.text)
-                  00085e9c    00000007     dispatcher_asm.obj (.text)
-                  00085ea3    00000007     pil_c28_fpu32_eabi.lib : pil_f28x_dis_int.obj (.text)
-                  00085eaa    00000007     rts2800_fpu32_eabi.lib : memset.c.obj (.text)
-                  00085eb1    00000006                            : copy_zero_init.c.obj (.text:decompress:ZI)
-                  00085eb7    00000002                            : pre_init.c.obj (.text)
-                  00085eb9    00000001                            : startup.c.obj (.text)
+.text      0    000807f8    0000565f     
+                  000807f8    00000a0e     Controller_hal.obj (.text)
+                  00081206    0000070e     plx_driverlib_fpu32_eabi.lib : sysctl.obj (.text)
+                  00081914    0000067c     rts2800_fpu32_eabi.lib : k_rem_pio2.c.obj (.text)
+                  00081f90    0000061f     pil_c28_fpu32_eabi.lib : probes.obj (.text)
+                  000825af    000005c4                            : scope.obj (.text)
+                  00082b73    0000048a     epwm_type4.obj (.text)
+                  00082ffd    00000476     pil_c28_fpu32_eabi.lib : pil.obj (.text)
+                  00083473    00000431     rts2800_fpu32_eabi.lib : e_rem_pio2.c.obj (.text)
+                  000838a4    00000429     Controller_0.obj (.text)
+                  00083ccd    00000323     pil_c28_fpu32_eabi.lib : seriallink.obj (.text)
+                  00083ff0    000002a7                            : dualcorelink.obj (.text)
+                  00084297    00000274     plx_driverlib_fpu32_eabi.lib : gpio.obj (.text)
+                  0008450b    00000262     pil_c28_fpu32_eabi.lib : basicservices.obj (.text)
+                  0008476d    000001f9                            : remoteagent.obj (.text)
+                  00084966    000001f1     sfo_driverlib.a : SFO_v8_fpu_lib_build_c28_driverlib.obj (.text)
+                  00084b57    00000172     pil_c28_fpu32_eabi.lib : parallelbridge.obj (.text)
+                  00084cc9    0000016f     power.obj (.text)
+                  00084e38    00000153     dispatcher.obj (.text)
+                  00084f8b    00000152     ain_type5.obj (.text)
+                  000850dd    00000125     rts2800_fpu32_eabi.lib : k_sin.c.obj (.text)
+                  00085202    00000113                            : k_cos.c.obj (.text)
+                  00085315    000000e8                            : s_floor.c.obj (.text)
+                  000853fd    000000ce                            : s_cos.c.obj (.text)
+                  000854cb    000000cb                            : s_sin.c.obj (.text)
+                  00085596    000000ac     Controller.obj (.text)
+                  00085642    000000a9     f28p55x_adc.obj (.text)
+                  000856eb    000000a9     f28p55x_devinit.obj (.text)
+                  00085794    000000a9     rts2800_fpu32_eabi.lib : s_scalbn.c.obj (.text)
+                  0008583d    0000009c                            : fd_add28.asm.obj (.text)
+                  000858d9    0000008b     dio_28p55x.obj (.text)
+                  00085964    0000008b     rts2800_fpu32_eabi.lib : fd_div28.asm.obj (.text)
+                  000859ef    00000088                            : fs_div28.asm.obj (.text)
+                  00085a77    00000083                            : fd_mpy28.asm.obj (.text)
+                  00085afa    00000064     pil_c28_fpu32_eabi.lib : ringbuf.obj (.text)
+                  00085b5e    00000061     sci_28p55x.obj (.text)
+                  00085bbf    00000037     Controller_hal.obj (.text:retain)
+                  00085bf6    00000030     rts2800_fpu32_eabi.lib : copy_decompress_lzss.c.obj (.text:decompress:lzss)
+                  00085c26    0000002b                            : autoinit.c.obj (.text:__TI_auto_init_nobinit_nopinit)
+                  00085c51    0000002a                            : fd_cmp28.asm.obj (.text)
+                  00085c7b    00000029                            : exit.c.obj (.text)
+                  00085ca4    00000024                            : s_copysign.c.obj (.text)
+                  00085cc8    00000023                            : fd_tofsfpu32.asm.obj (.text)
+                  00085ceb    00000022                            : i_div28.asm.obj (.text)
+                  00085d0d    00000021                            : fd_toi28.asm.obj (.text)
+                  00085d2e    0000001f                            : fd_tol28.asm.obj (.text)
+                  00085d4d    0000001d                            : i_tofd28.asm.obj (.text)
+                  00085d6a    0000001d                            : memcpy.c.obj (.text)
+                  00085d87    0000001c                            : l_tofd28.asm.obj (.text)
+                  00085da3    00000019     Controller_main.obj (.text)
+                  00085dbc    00000018     rts2800_fpu32_eabi.lib : ll_aox28.asm.obj (.text)
+                  00085dd4    00000017                            : boot28.asm.obj (.text)
+                  00085deb    0000000e                            : fd_sub28.asm.obj (.text)
+                  00085df9    0000000c                            : args_main.c.obj (.text)
+                  00085e05    0000000a     f28p55x_devinit.obj (.text:retain)
+                  00085e0f    00000009     rts2800_fpu32_eabi.lib : _lock.c.obj (.text)
+                  00085e18    00000009                            : fd_neg28.asm.obj (.text)
+                  00085e21    00000008                            : copy_decompress_none.c.obj (.text:decompress:none)
+                  00085e29    00000008     f28p55x_codestartbranch.obj (.text)
+                  00085e31    00000008     rts2800_fpu32_eabi.lib : strlen.c.obj (.text)
+                  00085e39    00000007     dispatcher_asm.obj (.text)
+                  00085e40    00000007     pil_c28_fpu32_eabi.lib : pil_f28x_dis_int.obj (.text)
+                  00085e47    00000007     rts2800_fpu32_eabi.lib : memset.c.obj (.text)
+                  00085e4e    00000006                            : copy_zero_init.c.obj (.text:decompress:ZI)
+                  00085e54    00000002                            : pre_init.c.obj (.text)
+                  00085e56    00000001                            : startup.c.obj (.text)
 
-dispatch   0    00085ec0    000000fb     
-                  00085ec0    000000fb     dispatcher.obj (dispatch)
+dispatch   0    00085e58    000000fb     
+                  00085e58    000000fb     dispatcher.obj (dispatch)
 
-.switch    0    00086070    00000018     
-                  00086070    00000018     epwm_type4.obj (.switch:PLX_PWM_getRegisterBase)
+.switch    0    00086008    00000018     
+                  00086008    00000018     epwm_type4.obj (.switch:PLX_PWM_getRegisterBase)
 
 CpuTimer0RegsFile 
 *          1    00000c00    00000008     UNINITIALIZED
@@ -427,17 +427,16 @@ ScicRegsFile
 scope      0    00008000    00000410     UNINITIALIZED
                   00008000    00000410     Controller_hal.obj (scope)
 
-step       0    00085fc0    000000ae     
-                  00085fc0    000000ae     Controller.obj (step)
+step       0    00085f58    000000ae     
+                  00085f58    000000ae     Controller.obj (step)
 
-.cinit     0    00086088    00000052     
-                  00086088    0000002f     (.cinit..data.load) [load image, compression = lzss]
-                  000860b7    00000001     --HOLE-- [fill = 0]
-                  000860b8    00000006     (__TI_handler_table)
-                  000860be    00000004     (.cinit..bss.load) [load image, compression = zero_init]
-                  000860c2    00000004     (.cinit.PieVectTableFile.load) [load image, compression = zero_init]
-                  000860c6    00000004     (.cinit.scope.load) [load image, compression = zero_init]
-                  000860ca    00000010     (__TI_cinit_table)
+.cinit     0    00086020    00000050     
+                  00086020    0000002e     (.cinit..data.load) [load image, compression = lzss]
+                  0008604e    00000006     (__TI_handler_table)
+                  00086054    00000004     (.cinit..bss.load) [load image, compression = zero_init]
+                  00086058    00000004     (.cinit.PieVectTableFile.load) [load image, compression = zero_init]
+                  0008605c    00000004     (.cinit.scope.load) [load image, compression = zero_init]
+                  00086060    00000010     (__TI_cinit_table)
 
 .reset     0    003fffc0    00000000     DSECT
 
@@ -447,11 +446,11 @@ step       0    00085fc0    000000ae
 .init_array 
 *          0    00080008    00000000     UNINITIALIZED
 
-.const     0    00080008    00000460     
+.const     0    00080008    0000042c     
                   00080008    000000a5     dispatcher.obj (.const:.string)
                   000800ad    00000001     Controller.obj (.const:numInputSignals$1)
                   000800ae    00000084     rts2800_fpu32_eabi.lib : k_rem_pio2.c.obj (.const:ipio2)
-                  00080132    0000000c                            : s_floor.c.obj (.const)
+                  00080132    0000000c     Controller.obj (.const:.string:paramStringData$20)
                   0008013e    00000002     Controller_hal.obj (.const)
                   00080140    00000064     rts2800_fpu32_eabi.lib : e_rem_pio2.c.obj (.const)
                   000801a4    0000001c                            : s_scalbn.c.obj (.const)
@@ -465,49 +464,49 @@ step       0    00085fc0    000000ae
                   000802ac    00000029     Controller.obj (.const:.string)
                   000802d5    00000001     --HOLE-- [fill = 0]
                   000802d6    00000020     rts2800_fpu32_eabi.lib : k_rem_pio2.c.obj (.const:PIo2)
-                  000802f6    0000001e     Controller.obj (.const:paramData$18)
-                  00080314    0000001e     Controller.obj (.const:paramDataPtr$19)
-                  00080332    0000001e     Controller.obj (.const:paramDim$22)
-                  00080350    0000001e     Controller.obj (.const:paramDimPtr$23)
-                  0008036e    0000001e     Controller.obj (.const:paramStringDataPtr$21)
-                  0008038c    00000018     Controller.obj (.const:inputPtrs$2)
-                  000803a4    00000018     Controller.obj (.const:outputPtrs$5)
-                  000803bc    00000018     Controller.obj (.const:terminalSampleTimeOffsets$12)
-                  000803d4    00000018     Controller.obj (.const:terminalSampleTimePeriods$11)
-                  000803ec    00000014     Controller.obj (.const:Controller_ExtModeSignals)
-                  00080400    00000010     Controller.obj (.const:.string:paramStringData$20)
-                  00080410    00000010     pil_c28_fpu32_eabi.lib : seriallink.obj (.const:PIL_SLINK_crc16Lookup)
-                  00080420    00000010     Controller_hal.obj (.const:pilv:retain)
-                  00080430    0000000f     Controller.obj (.const:paramNumDims$25)
-                  0008043f    0000000f     Controller.obj (.const:paramNumElements$24)
-                  0008044e    00000004     rts2800_fpu32_eabi.lib : k_rem_pio2.c.obj (.const:init_jk)
-                  00080452    00000004                            : s_cos.c.obj (.const)
-                  00080456    00000004                            : s_sin.c.obj (.const)
-                  0008045a    00000002     Controller.obj (.const:inputs$3)
-                  0008045c    00000002     Controller.obj (.const:outputs$6)
-                  0008045e    00000002     Controller.obj (.const:sampleHits$8)
-                  00080460    00000002     Controller.obj (.const:sampleTimeOffsets$10)
-                  00080462    00000002     Controller.obj (.const:sampleTimePeriods$9)
-                  00080464    00000002     Controller.obj (.const:terminalSampleTimeOffsetPtrs$14)
-                  00080466    00000002     Controller.obj (.const:terminalSampleTimePeriodPtrs$13)
+                  000802f6    00000018     Controller.obj (.const:inputPtrs$2)
+                  0008030e    00000018     Controller.obj (.const:outputPtrs$5)
+                  00080326    00000018     Controller.obj (.const:terminalSampleTimeOffsets$12)
+                  0008033e    00000018     Controller.obj (.const:terminalSampleTimePeriods$11)
+                  00080356    00000016     Controller.obj (.const:paramData$18)
+                  0008036c    00000016     Controller.obj (.const:paramDataPtr$19)
+                  00080382    00000016     Controller.obj (.const:paramDim$22)
+                  00080398    00000016     Controller.obj (.const:paramDimPtr$23)
+                  000803ae    00000016     Controller.obj (.const:paramStringDataPtr$21)
+                  000803c4    00000014     Controller.obj (.const:Controller_ExtModeSignals)
+                  000803d8    00000010     pil_c28_fpu32_eabi.lib : seriallink.obj (.const:PIL_SLINK_crc16Lookup)
+                  000803e8    00000010     Controller_hal.obj (.const:pilv:retain)
+                  000803f8    00000004     rts2800_fpu32_eabi.lib : k_rem_pio2.c.obj (.const:init_jk)
+                  000803fc    00000004                            : s_cos.c.obj (.const)
+                  00080400    0000000c                            : s_floor.c.obj (.const)
+                  0008040c    0000000b     Controller.obj (.const:paramNumDims$25)
+                  00080417    0000000b     Controller.obj (.const:paramNumElements$24)
+                  00080422    00000004     rts2800_fpu32_eabi.lib : s_sin.c.obj (.const)
+                  00080426    00000002     Controller.obj (.const:inputs$3)
+                  00080428    00000002     Controller.obj (.const:outputs$6)
+                  0008042a    00000002     Controller.obj (.const:sampleHits$8)
+                  0008042c    00000002     Controller.obj (.const:sampleTimeOffsets$10)
+                  0008042e    00000002     Controller.obj (.const:sampleTimePeriods$9)
+                  00080430    00000002     Controller.obj (.const:terminalSampleTimeOffsetPtrs$14)
+                  00080432    00000002     Controller.obj (.const:terminalSampleTimePeriodPtrs$13)
 
-.data      0    0000961c    00000048     UNINITIALIZED
-                  0000961c    00000026     epwm_type4.obj (.data:ePWM)
-                  00009642    00000012     Controller.obj (.data)
-                  00009654    00000006     rts2800_fpu32_eabi.lib : exit.c.obj (.data)
-                  0000965a    00000004     Controller_hal.obj (.data)
-                  0000965e    00000002     rts2800_fpu32_eabi.lib : _lock.c.obj (.data:_lock)
-                  00009660    00000002                            : _lock.c.obj (.data:_unlock)
-                  00009662    00000001                            : errno.c.obj (.data)
-                  00009663    00000001     sfo_driverlib.a : SFO_v8_fpu_lib_build_c28_driverlib.obj (.data)
+.data      0    00009614    00000048     UNINITIALIZED
+                  00009614    00000026     epwm_type4.obj (.data:ePWM)
+                  0000963a    00000006     rts2800_fpu32_eabi.lib : exit.c.obj (.data)
+                  00009640    00000012     Controller.obj (.data)
+                  00009652    00000004     Controller_hal.obj (.data)
+                  00009656    00000002     rts2800_fpu32_eabi.lib : _lock.c.obj (.data:_lock)
+                  00009658    00000002                            : _lock.c.obj (.data:_unlock)
+                  0000965a    00000001                            : errno.c.obj (.data)
+                  0000965b    00000001     sfo_driverlib.a : SFO_v8_fpu_lib_build_c28_driverlib.obj (.data)
 
-ramfuncs   0    00080468    0000034b     RUN ADDR = 00009260
-                  00080468    0000034b     Controller_hal.obj (ramfuncs)
+ramfuncs   0    00080438    0000034b     RUN ADDR = 00009258
+                  00080438    0000034b     Controller_hal.obj (ramfuncs)
 
 .TI.ramfunc 
-*          0    000807b3    00000071     RUN ADDR = 000095ab
-                  000807b3    0000006d     plx_driverlib_fpu32_eabi.lib : flash.obj (.TI.ramfunc)
-                  00080820    00000004                                  : sysctl.obj (.TI.ramfunc)
+*          0    00080783    00000071     RUN ADDR = 000095a3
+                  00080783    0000006d     plx_driverlib_fpu32_eabi.lib : flash.obj (.TI.ramfunc)
+                  000807f0    00000004                                  : sysctl.obj (.TI.ramfunc)
 
 MODULE SUMMARY
 
@@ -515,10 +514,10 @@ MODULE SUMMARY
        ------                                   ----    -------   -------
     .\output_TI28P55x\
        f28p55x_globalvariabledefs.obj           0       0         6774   
-       Controller_hal.obj                       4295    85        2262   
-       Controller_0.obj                         1136    4         2150   
+       Controller_hal.obj                       4315    85        2262   
+       Controller_0.obj                         1065    4         2142   
        epwm_type4.obj                           1162    24        40     
-       Controller.obj                           346     373       144    
+       Controller.obj                           346     321       144    
        dispatcher.obj                           590     165       56     
        power.obj                                367     0         50     
        ain_type5.obj                            338     0         2      
@@ -530,7 +529,7 @@ MODULE SUMMARY
        f28p55x_codestartbranch.obj              10      0         0      
        dispatcher_asm.obj                       7       0         0      
     +--+----------------------------------------+-------+---------+---------+
-       Total:                                   8860    651       11520  
+       Total:                                   8809    599       11512  
                                                                          
     C:/Users/temuu/Desktop/tsp_ti_c2000/ccs/28p55x/tisrc/driverlib/sfo_driverlib.a
        SFO_v8_fpu_lib_build_c28_driverlib.obj   497     0         11     
@@ -600,23 +599,23 @@ MODULE SUMMARY
        Total:                                   2660    0         0      
                                                                          
        Stack:                                   0       0         768    
-       Linker Generated:                        0       81        0      
+       Linker Generated:                        0       80        0      
     +--+----------------------------------------+-------+---------+---------+
-       Grand Total:                             24501   1224      12310  
+       Grand Total:                             24450   1171      12302  
 
 
 LINKER GENERATED COPY TABLES
 
-__TI_cinit_table @ 000860ca records: 4, size/record: 4, table size: 16
-	.data: load addr=00086088, load size=0000002f bytes, run addr=0000961c, run size=00000048 bytes, compression=lzss
-	.bss: load addr=000860be, load size=00000004 bytes, run addr=00008410, run size=00000e4a bytes, compression=zero_init
-	PieVectTableFile: load addr=000860c2, load size=00000004 bytes, run addr=00000d00, run size=000001c0 bytes, compression=zero_init
-	scope: load addr=000860c6, load size=00000004 bytes, run addr=00008000, run size=00000410 bytes, compression=zero_init
+__TI_cinit_table @ 00086060 records: 4, size/record: 4, table size: 16
+	.data: load addr=00086020, load size=0000002e bytes, run addr=00009614, run size=00000048 bytes, compression=lzss
+	.bss: load addr=00086054, load size=00000004 bytes, run addr=00008410, run size=00000e42 bytes, compression=zero_init
+	PieVectTableFile: load addr=00086058, load size=00000004 bytes, run addr=00000d00, run size=000001c0 bytes, compression=zero_init
+	scope: load addr=0008605c, load size=00000004 bytes, run addr=00008000, run size=00000410 bytes, compression=zero_init
 
 
 LINKER GENERATED HANDLER TABLE
 
-__TI_handler_table @ 000860b8 records: 3, size/record: 2, table size: 6
+__TI_handler_table @ 0008604e records: 3, size/record: 2, table size: 6
 	index: 0, handler: __TI_zero_init
 	index: 1, handler: __TI_decompress_lzss
 	index: 2, handler: __TI_decompress_none
@@ -698,37 +697,37 @@ address     data page           name
 
 000090ba     242 (00009080)     MEP_SF
 
-0000916a     245 (00009140)     SerialObjs
-0000917e     245 (00009140)     SciHandles
+00009162     245 (00009140)     EpwmObj
+0000917a     245 (00009140)     SFO_CAL
 
 00009184     246 (00009180)     Controller_errorStatus
 0000918e     246 (00009180)     Controller_B
-000091ba     246 (00009180)     SFO_CAL
+000091ba     246 (00009180)     AdcHandles
+000091be     246 (00009180)     SciHandles
 
 000091c0     247 (000091c0)     DisprHandle
 000091c2     247 (000091c0)     DisprObj
-000091f8     247 (000091c0)     AdcHandles
-000091fc     247 (000091c0)     EpwmHandles
+000091f8     247 (000091c0)     EpwmHandles
+000091fc     247 (000091c0)     SerialHandles
+000091fe     247 (000091c0)     PLX_AIN_SysClkHz
 
 00009200     248 (00009200)     PLX_PWR_SHandle
 00009202     248 (00009200)     PLX_PWR_SObj
-00009232     248 (00009200)     EpwmObj
+00009232     248 (00009200)     SerialObjs
 
-0000924a     249 (00009240)     TaskObj
-00009254     249 (00009240)     SerialHandles
-00009256     249 (00009240)     PLX_AIN_SysClkHz
-00009259     249 (00009240)     MEP_ScaleFactor
+00009246     249 (00009240)     TaskObj
+00009251     249 (00009240)     MEP_ScaleFactor
 
-0000961c     258 (00009600)     ePWM
+00009614     258 (00009600)     ePWM
+0000963a     258 (00009600)     __TI_enable_exit_profile_output
+0000963c     258 (00009600)     __TI_cleanup_ptr
+0000963e     258 (00009600)     __TI_dtors_ptr
 
-00009644     259 (00009640)     Controller_P
-00009654     259 (00009640)     __TI_enable_exit_profile_output
-00009656     259 (00009640)     __TI_cleanup_ptr
-00009658     259 (00009640)     __TI_dtors_ptr
-0000965c     259 (00009640)     PilHandle
-0000965e     259 (00009640)     _lock
-00009660     259 (00009640)     _unlock
-00009662     259 (00009640)     errno
+00009642     259 (00009640)     Controller_P
+00009654     259 (00009640)     PilHandle
+00009656     259 (00009640)     _lock
+00009658     259 (00009640)     _unlock
+0000965a     259 (00009640)     errno
 
 0005d300    174c (0005d300)     CpuSysRegs
 
@@ -745,24 +744,23 @@ address     data page           name
 00080278    2009 (00080240)     Controller_sampleTime
 0008027a    2009 (00080240)     Controller_checksum
 
-000803ec    200f (000803c0)     Controller_ExtModeSignals
-
-00080410    2010 (00080400)     PIL_SLINK_crc16Lookup
-00080420    2010 (00080400)     PIL_C_ExtMode_targetFloat_Size
-00080422    2010 (00080400)     PIL_C_ExtMode_targetPointer_Size
-00080424    2010 (00080400)     PIL_C_ExtMode_sampleTime_Ptr
-00080426    2010 (00080400)     PIL_C_ExtMode_checksum_Ptr
-00080428    2010 (00080400)     PIL_C_ExtMode_P_Ptr
-0008042a    2010 (00080400)     PIL_C_ExtMode_P_Size
-0008042c    2010 (00080400)     PIL_C_ExtMode_ExtModeSignals_Ptr
-0008042e    2010 (00080400)     PIL_C_ExtMode_ExtModeSignals_Size
+000803c4    200f (000803c0)     Controller_ExtModeSignals
+000803d8    200f (000803c0)     PIL_SLINK_crc16Lookup
+000803e8    200f (000803c0)     PIL_C_ExtMode_targetFloat_Size
+000803ea    200f (000803c0)     PIL_C_ExtMode_targetPointer_Size
+000803ec    200f (000803c0)     PIL_C_ExtMode_sampleTime_Ptr
+000803ee    200f (000803c0)     PIL_C_ExtMode_checksum_Ptr
+000803f0    200f (000803c0)     PIL_C_ExtMode_P_Ptr
+000803f2    200f (000803c0)     PIL_C_ExtMode_P_Size
+000803f4    200f (000803c0)     PIL_C_ExtMode_ExtModeSignals_Ptr
+000803f6    200f (000803c0)     PIL_C_ExtMode_ExtModeSignals_Size
 
 
 GLOBAL SYMBOLS: SORTED ALPHABETICALLY BY Name 
 
 page  address   name                                            
 ----  -------   ----                                            
-0     000091f8  AdcHandles                                      
+0     000091ba  AdcHandles                                      
 0     00009022  AdcObj                                          
 1     00007400  AdcaRegs                                        
 1     00001800  AdcaResultRegs                                  
@@ -775,45 +773,45 @@ page  address   name
 1     00006e00  AdceRegs                                        
 1     00001a00  AdceResultRegs                                  
 1     0005d700  AnalogSubsysRegs                                
-0     00085cde  C$$EXIT                                         
-0     000838fe  Controller_0_cScriptDerivative                  
-0     00083835  Controller_0_cScriptOutput                      
-0     0008352f  Controller_0_cScriptStart                       
-0     00083496  Controller_0_cScriptTerminate                   
-0     0008348f  Controller_0_cScriptUpdate                      
+0     00085c7b  C$$EXIT                                         
+0     00083ccc  Controller_0_cScriptDerivative                  
+0     00083c03  Controller_0_cScriptOutput                      
+0     00083944  Controller_0_cScriptStart                       
+0     000838ab  Controller_0_cScriptTerminate                   
+0     000838a4  Controller_0_cScriptUpdate                      
 0     0000918e  Controller_B                                    
-0     000803ec  Controller_ExtModeSignals                       
-0     00009644  Controller_P                                    
-0     0008084a  Controller_background                           
-0     00085c22  Controller_baseTaskInterrupt                    
+0     000803c4  Controller_ExtModeSignals                       
+0     00009642  Controller_P                                    
+0     0008081a  Controller_background                           
+0     00085bbf  Controller_baseTaskInterrupt                    
 0     0008027a  Controller_checksum                             
-0     00080828  Controller_enableTasksInterrupt                 
+0     000807f8  Controller_enableTasksInterrupt                 
 0     00009184  Controller_errorStatus                          
-0     00080bf8  Controller_initHal                              
-0     00085607  Controller_initialize                           
+0     00080bc8  Controller_initHal                              
+0     000855a4  Controller_initialize                           
 0     00080278  Controller_sampleTime                           
-0     00085fc0  Controller_step                                 
-0     00080845  Controller_syncTimers                           
-0     000855f9  Controller_terminate                            
+0     00085f58  Controller_step                                 
+0     00080815  Controller_syncTimers                           
+0     00085596  Controller_terminate                            
 1     0005d300  CpuSysRegs                                      
 1     00000c00  CpuTimer0Regs                                   
 1     00000c08  CpuTimer1Regs                                   
 1     00000c10  CpuTimer2Regs                                   
-0     00084eae  DISPR_background                                
-0     00084fcc  DISPR_configure                                 
-0     00085e9c  DISPR_disableInt                                
-0     00085ec0  DISPR_dispatch                                  
-0     00084fc6  DISPR_registerHasBaseTaskOverrunOccurredCallback
-0     00084fc0  DISPR_registerIdleTask                          
-0     00084fba  DISPR_registerPanicCallback                     
-0     00084fb4  DISPR_registerSyncCallback                      
-0     00084f6e  DISPR_registerTask                              
-0     00084e9b  DISPR_reset                                     
-0     00085ea0  DISPR_restoreInt                                
-0     00084f68  DISPR_setPowerupDelay                           
-0     00084f58  DISPR_sinit                                     
-0     00084f22  DISPR_start                                     
-0     000857ab  DevInit                                         
+0     00084e4b  DISPR_background                                
+0     00084f69  DISPR_configure                                 
+0     00085e39  DISPR_disableInt                                
+0     00085e58  DISPR_dispatch                                  
+0     00084f63  DISPR_registerHasBaseTaskOverrunOccurredCallback
+0     00084f5d  DISPR_registerIdleTask                          
+0     00084f57  DISPR_registerPanicCallback                     
+0     00084f51  DISPR_registerSyncCallback                      
+0     00084f0b  DISPR_registerTask                              
+0     00084e38  DISPR_reset                                     
+0     00085e3d  DISPR_restoreInt                                
+0     00084f05  DISPR_setPowerupDelay                           
+0     00084ef5  DISPR_sinit                                     
+0     00084ebf  DISPR_start                                     
+0     00085748  DevInit                                         
 0     000091c0  DisprHandle                                     
 0     000091c2  DisprObj                                        
 1     00004900  EPwm10Regs                                      
@@ -828,44 +826,44 @@ page  address   name
 1     00004600  EPwm7Regs                                       
 1     00004700  EPwm8Regs                                       
 1     00004800  EPwm9Regs                                       
-0     000091fc  EpwmHandles                                     
-0     00009232  EpwmObj                                         
-0     000095fe  Flash_initModule                                
-0     0008432d  GPIO_getDirectionMode                           
-0     000843b9  GPIO_getPadConfig                               
-0     00084419  GPIO_getQualificationMode                       
-0     00084488  GPIO_setAnalogMode                              
-0     0008445c  GPIO_setControllerCore                          
-0     00084306  GPIO_setDirectionMode                           
-0     00084343  GPIO_setInterruptPin                            
-0     00084371  GPIO_setPadConfig                               
-0     00084537  GPIO_setPinConfig                               
-0     000843ed  GPIO_setQualificationMode                       
-0     0008443a  GPIO_setQualificationPeriod                     
+0     000091f8  EpwmHandles                                     
+0     00009162  EpwmObj                                         
+0     000095f6  Flash_initModule                                
+0     000842ca  GPIO_getDirectionMode                           
+0     00084356  GPIO_getPadConfig                               
+0     000843b6  GPIO_getQualificationMode                       
+0     00084425  GPIO_setAnalogMode                              
+0     000843f9  GPIO_setControllerCore                          
+0     000842a3  GPIO_setDirectionMode                           
+0     000842e0  GPIO_setInterruptPin                            
+0     0008430e  GPIO_setPadConfig                               
+0     000844d4  GPIO_setPinConfig                               
+0     0008438a  GPIO_setQualificationMode                       
+0     000843d7  GPIO_setQualificationPeriod                     
 1     00007c00  GpioCtrlRegs                                    
 1     00007f00  GpioDataRegs                                    
-0     00085e68  ISR_ILLEGAL                                     
-0     00085777  InitFlashHz                                     
+0     00085e05  ISR_ILLEGAL                                     
+0     00085714  InitFlashHz                                     
 0     000090ba  MEP_SF                                          
-0     00009259  MEP_ScaleFactor                                 
-0     0008576d  MemCopy                                         
-0     0008456e  PIL_BSRVS_init                                  
-0     0008462f  PIL_BSRVS_messageHandler                        
-0     00084594  PIL_BSRVS_setErrorMessage_p                     
-0     0008458b  PIL_BSRVS_setWriteInterlockHandler              
-0     0008042c  PIL_C_ExtMode_ExtModeSignals_Ptr                
-0     0008042e  PIL_C_ExtMode_ExtModeSignals_Size               
-0     00080428  PIL_C_ExtMode_P_Ptr                             
-0     0008042a  PIL_C_ExtMode_P_Size                            
-0     00080426  PIL_C_ExtMode_checksum_Ptr                      
-0     00080424  PIL_C_ExtMode_sampleTime_Ptr                    
-0     00080420  PIL_C_ExtMode_targetFloat_Size                  
-0     00080422  PIL_C_ExtMode_targetPointer_Size                
-0     00084088  PIL_DCLINK_configure                            
-0     00084091  PIL_DCLINK_getCommunicationHandle               
-0     00084053  PIL_DCLINK_init                                 
-0     000842e7  PIL_DCLINK_poll                                 
-0     0008409c  PIL_DCLINK_setBuffer                            
+0     00009251  MEP_ScaleFactor                                 
+0     0008570a  MemCopy                                         
+0     0008450b  PIL_BSRVS_init                                  
+0     000845cc  PIL_BSRVS_messageHandler                        
+0     00084531  PIL_BSRVS_setErrorMessage_p                     
+0     00084528  PIL_BSRVS_setWriteInterlockHandler              
+0     000803f4  PIL_C_ExtMode_ExtModeSignals_Ptr                
+0     000803f6  PIL_C_ExtMode_ExtModeSignals_Size               
+0     000803f0  PIL_C_ExtMode_P_Ptr                             
+0     000803f2  PIL_C_ExtMode_P_Size                            
+0     000803ee  PIL_C_ExtMode_checksum_Ptr                      
+0     000803ec  PIL_C_ExtMode_sampleTime_Ptr                    
+0     000803e8  PIL_C_ExtMode_targetFloat_Size                  
+0     000803ea  PIL_C_ExtMode_targetPointer_Size                
+0     00084025  PIL_DCLINK_configure                            
+0     0008402e  PIL_DCLINK_getCommunicationHandle               
+0     00083ff0  PIL_DCLINK_init                                 
+0     00084284  PIL_DCLINK_poll                                 
+0     00084039  PIL_DCLINK_setBuffer                            
 0     000801c2  PIL_D_BaudRate                                  
 0     000801cc  PIL_D_CompiledBy                                
 0     000801d8  PIL_D_CompiledDate                              
@@ -873,244 +871,244 @@ page  address   name
 0     000801c0  PIL_D_FrameworkVersion                          
 0     000801c4  PIL_D_Guid                                      
 0     000801c1  PIL_D_StationAddress                            
-0     00085ea3  PIL_DisableInt                                  
-0     00084bc6  PIL_PBRIDGE_configure                           
-0     00084bba  PIL_PBRIDGE_init                                
-0     00084d17  PIL_PBRIDGE_poll                                
-0     00084bcf  PIL_PBRIDGE_setProtocol                         
-0     00081ffb  PIL_PROBES_getActualPilMode                     
-0     00082010  PIL_PROBES_getActualPilStep                     
-0     00082002  PIL_PROBES_getDesiredPilMode                    
-0     0008201a  PIL_PROBES_getDesiredPilStep                    
-0     00082009  PIL_PROBES_getPreviousPilMode                   
-0     00081fac  PIL_PROBES_init                                 
-0     0008214e  PIL_PROBES_messageHandler                       
-0     00081fd9  PIL_PROBES_setActualPilMode                     
-0     00081fef  PIL_PROBES_setActualPilStep                     
-0     00081fe6  PIL_PROBES_setDesiredPilMode                    
-0     0008484f  PIL_RA_init                                     
-0     0008497e  PIL_RA_pollLinkReq                              
-0     0008492c  PIL_RA_pollLinkRsp                              
-0     000848e7  PIL_RA_registerService                          
-0     00083019  PIL_RA_serialIn                                 
-0     0008490f  PIL_RA_serialIn_p                               
-0     00083028  PIL_RA_serialOut                                
-0     0008491e  PIL_RA_serialOut_p                              
-0     000848c3  PIL_RA_setChecksum                              
-0     000848ab  PIL_RA_setGuid                                  
-0     000848db  PIL_RA_setNodeAddress                           
-0     00085b68  PIL_RBUF_isEmpty                                
-0     00085ba0  PIL_RBUF_pop                                    
-0     00085b76  PIL_RBUF_push                                   
-0     00085b5d  PIL_RBUF_reset                                  
-0     00085ea7  PIL_RestoreInt                                  
-0     000825ff  PIL_SCOPE_init                                  
-0     00082943  PIL_SCOPE_messageHandler                        
-0     00083036  PIL_SCOPE_sample                                
-0     0008278d  PIL_SCOPE_sample_p                              
-0     0008261f  PIL_SCOPE_setBuffer                             
-0     0008263c  PIL_SCOPE_setIndicator                          
-0     00083043  PIL_SCOPE_trigger                               
-0     0008285d  PIL_SCOPE_trigger_p                             
-0     00080410  PIL_SLINK_crc16Lookup                           
-0     00083d56  PIL_SLINK_in                                    
-0     00083d30  PIL_SLINK_init                                  
-0     00083d63  PIL_SLINK_out                                   
-0     00083d9b  PIL_SLINK_outBufIsEmpty                         
-0     00083f34  PIL_SLINK_receive                               
-0     00083f14  PIL_SLINK_send                                  
-0     000831cc  PIL_allowPilSimulation                          
-0     0008330b  PIL_backgroundCall                              
-0     00083260  PIL_beginInterruptCall                          
-0     00083109  PIL_configureDualCoreLink                       
-0     000830e3  PIL_configureParallelCom                        
-0     000831f4  PIL_inhibitPilSimulation                        
-0     000833be  PIL_init                                        
-0     0008321c  PIL_requestNormalMode                           
-0     00083233  PIL_requestReadyMode                            
-0     000831a8  PIL_setAndConfigScopeBuffer                     
-0     000831be  PIL_setAndConfigureScopeIndicator               
-0     0008319a  PIL_setBackgroundCommCallback                   
-0     00083082  PIL_setChecksum                                 
-0     0008318c  PIL_setCtrlCallback                             
-0     00083050  PIL_setErrorMessage                             
-0     0008305e  PIL_setGuid                                     
-0     0008317d  PIL_setNodeAddress                              
-0     000830cb  PIL_setSerialComCallback                        
-0     000833a3  PIL_setWriteInterlockHandler                    
-0     0008324a  PIL_simulationActive                            
-0     00080bda  PLXHAL_ADC_getIn                                
-0     0008121b  PLXHAL_DISPR_getTask0LoadInPercent              
-0     00081215  PLXHAL_DISPR_getTimeStamp0                      
-0     0008120f  PLXHAL_DISPR_getTimeStamp1                      
-0     00081209  PLXHAL_DISPR_getTimeStamp2                      
-0     00081203  PLXHAL_DISPR_getTimeStamp3                      
-0     000811fd  PLXHAL_DISPR_getTimeStampB                      
-0     000811f7  PLXHAL_DISPR_getTimeStampD                      
-0     000811f1  PLXHAL_DISPR_getTimeStampP                      
-0     00080bc2  PLXHAL_PWM_enableOutputSwap                     
-0     00080b74  PLXHAL_PWM_prepareSetOutToXTransition           
-0     000094d1  PLXHAL_PWM_setDuty                              
-0     00009329  PLXHAL_PWM_setDutyAB                            
-0     000092ca  PLXHAL_PWM_setFallingDelay                      
-0     00080b1e  PLXHAL_PWM_setOverflowSocDelay                  
-0     00009265  PLXHAL_PWM_setRisingDelay                       
-0     00080a5c  PLXHAL_PWM_setSequence                          
-0     00080a33  PLXHAL_PWM_setSequenceAq                        
-0     00080a1b  PLXHAL_PWM_setToOperational                     
-0     000809d8  PLXHAL_PWM_setToPassive                         
-0     00080961  PLXHAL_PWM_setUnderflowSocDelay                 
-0     00082b8f  PLXHAL_PWM_updateMEP                            
-0     00084e40  PLXHAL_PWR_isEnabled                            
-0     0008095c  PLXHAL_PWR_setEnableRequest                     
-0     00080935  PLXHAL_PWR_syncdPwmEnable                       
-0     000808e1  PLXHAL_Serial_getChar                           
-0     0008087f  PLXHAL_Serial_handleBreak                       
-0     000808cc  PLXHAL_Serial_putChar                           
-0     0008091a  PLXHAL_Serial_putStr                            
-0     000808a8  PLXHAL_Serial_rxIsReady                         
-0     000808b9  PLXHAL_Serial_txIsBusy                          
-0     00009256  PLX_AIN_SysClkHz                                
-0     00085088  PLX_AIN_configure                               
-0     00085081  PLX_AIN_init                                    
-0     0008506f  PLX_AIN_resetChannelSetup                       
-0     0008505f  PLX_AIN_setDefaultChannelParams                 
-0     00084ff2  PLX_AIN_setupChannel                            
-0     00084fee  PLX_AIN_sinit                                   
-0     000859a0  PLX_DIO_configureIn                             
-0     00085973  PLX_DIO_configureOut                            
-0     0008596c  PLX_DIO_init                                    
-0     00085964  PLX_DIO_obtainDummyRead                         
-0     00085961  PLX_DIO_obtainDummyWrite                        
-0     0008593c  PLX_DIO_sinit                                   
-0     00082c7f  PLX_PWM_configure                               
-0     00082c1a  PLX_PWM_getRegisterBase                         
-0     00082c13  PLX_PWM_init                                    
-0     00082bf8  PLX_PWM_initializeMEP                           
-0     00082b95  PLX_PWM_setDefaultParams                        
-0     00082f7b  PLX_PWM_sinit                                   
-0     00082b8f  PLX_PWM_updateMEP                               
+0     00085e40  PIL_DisableInt                                  
+0     00084b63  PIL_PBRIDGE_configure                           
+0     00084b57  PIL_PBRIDGE_init                                
+0     00084cb4  PIL_PBRIDGE_poll                                
+0     00084b6c  PIL_PBRIDGE_setProtocol                         
+0     00081fdf  PIL_PROBES_getActualPilMode                     
+0     00081ff4  PIL_PROBES_getActualPilStep                     
+0     00081fe6  PIL_PROBES_getDesiredPilMode                    
+0     00081ffe  PIL_PROBES_getDesiredPilStep                    
+0     00081fed  PIL_PROBES_getPreviousPilMode                   
+0     00081f90  PIL_PROBES_init                                 
+0     00082132  PIL_PROBES_messageHandler                       
+0     00081fbd  PIL_PROBES_setActualPilMode                     
+0     00081fd3  PIL_PROBES_setActualPilStep                     
+0     00081fca  PIL_PROBES_setDesiredPilMode                    
+0     000847ec  PIL_RA_init                                     
+0     0008491b  PIL_RA_pollLinkReq                              
+0     000848c9  PIL_RA_pollLinkRsp                              
+0     00084884  PIL_RA_registerService                          
+0     00082ffd  PIL_RA_serialIn                                 
+0     000848ac  PIL_RA_serialIn_p                               
+0     0008300c  PIL_RA_serialOut                                
+0     000848bb  PIL_RA_serialOut_p                              
+0     00084860  PIL_RA_setChecksum                              
+0     00084848  PIL_RA_setGuid                                  
+0     00084878  PIL_RA_setNodeAddress                           
+0     00085b05  PIL_RBUF_isEmpty                                
+0     00085b3d  PIL_RBUF_pop                                    
+0     00085b13  PIL_RBUF_push                                   
+0     00085afa  PIL_RBUF_reset                                  
+0     00085e44  PIL_RestoreInt                                  
+0     000825e3  PIL_SCOPE_init                                  
+0     00082927  PIL_SCOPE_messageHandler                        
+0     0008301a  PIL_SCOPE_sample                                
+0     00082771  PIL_SCOPE_sample_p                              
+0     00082603  PIL_SCOPE_setBuffer                             
+0     00082620  PIL_SCOPE_setIndicator                          
+0     00083027  PIL_SCOPE_trigger                               
+0     00082841  PIL_SCOPE_trigger_p                             
+0     000803d8  PIL_SLINK_crc16Lookup                           
+0     00083cf3  PIL_SLINK_in                                    
+0     00083ccd  PIL_SLINK_init                                  
+0     00083d00  PIL_SLINK_out                                   
+0     00083d38  PIL_SLINK_outBufIsEmpty                         
+0     00083ed1  PIL_SLINK_receive                               
+0     00083eb1  PIL_SLINK_send                                  
+0     000831b0  PIL_allowPilSimulation                          
+0     000832ef  PIL_backgroundCall                              
+0     00083244  PIL_beginInterruptCall                          
+0     000830ed  PIL_configureDualCoreLink                       
+0     000830c7  PIL_configureParallelCom                        
+0     000831d8  PIL_inhibitPilSimulation                        
+0     000833a2  PIL_init                                        
+0     00083200  PIL_requestNormalMode                           
+0     00083217  PIL_requestReadyMode                            
+0     0008318c  PIL_setAndConfigScopeBuffer                     
+0     000831a2  PIL_setAndConfigureScopeIndicator               
+0     0008317e  PIL_setBackgroundCommCallback                   
+0     00083066  PIL_setChecksum                                 
+0     00083170  PIL_setCtrlCallback                             
+0     00083034  PIL_setErrorMessage                             
+0     00083042  PIL_setGuid                                     
+0     00083161  PIL_setNodeAddress                              
+0     000830af  PIL_setSerialComCallback                        
+0     00083387  PIL_setWriteInterlockHandler                    
+0     0008322e  PIL_simulationActive                            
+0     00080baa  PLXHAL_ADC_getIn                                
+0     000811ff  PLXHAL_DISPR_getTask0LoadInPercent              
+0     000811f9  PLXHAL_DISPR_getTimeStamp0                      
+0     000811f3  PLXHAL_DISPR_getTimeStamp1                      
+0     000811ed  PLXHAL_DISPR_getTimeStamp2                      
+0     000811e7  PLXHAL_DISPR_getTimeStamp3                      
+0     000811e1  PLXHAL_DISPR_getTimeStampB                      
+0     000811db  PLXHAL_DISPR_getTimeStampD                      
+0     000811d5  PLXHAL_DISPR_getTimeStampP                      
+0     00080b92  PLXHAL_PWM_enableOutputSwap                     
+0     00080b44  PLXHAL_PWM_prepareSetOutToXTransition           
+0     000094c9  PLXHAL_PWM_setDuty                              
+0     00009321  PLXHAL_PWM_setDutyAB                            
+0     000092c2  PLXHAL_PWM_setFallingDelay                      
+0     00080aee  PLXHAL_PWM_setOverflowSocDelay                  
+0     0000925d  PLXHAL_PWM_setRisingDelay                       
+0     00080a2c  PLXHAL_PWM_setSequence                          
+0     00080a03  PLXHAL_PWM_setSequenceAq                        
+0     000809eb  PLXHAL_PWM_setToOperational                     
+0     000809a8  PLXHAL_PWM_setToPassive                         
+0     00080931  PLXHAL_PWM_setUnderflowSocDelay                 
+0     00082b73  PLXHAL_PWM_updateMEP                            
+0     00084ddd  PLXHAL_PWR_isEnabled                            
+0     0008092c  PLXHAL_PWR_setEnableRequest                     
+0     00080905  PLXHAL_PWR_syncdPwmEnable                       
+0     000808b1  PLXHAL_Serial_getChar                           
+0     0008084f  PLXHAL_Serial_handleBreak                       
+0     0008089c  PLXHAL_Serial_putChar                           
+0     000808ea  PLXHAL_Serial_putStr                            
+0     00080878  PLXHAL_Serial_rxIsReady                         
+0     00080889  PLXHAL_Serial_txIsBusy                          
+0     000091fe  PLX_AIN_SysClkHz                                
+0     00085025  PLX_AIN_configure                               
+0     0008501e  PLX_AIN_init                                    
+0     0008500c  PLX_AIN_resetChannelSetup                       
+0     00084ffc  PLX_AIN_setDefaultChannelParams                 
+0     00084f8f  PLX_AIN_setupChannel                            
+0     00084f8b  PLX_AIN_sinit                                   
+0     0008593d  PLX_DIO_configureIn                             
+0     00085910  PLX_DIO_configureOut                            
+0     00085909  PLX_DIO_init                                    
+0     00085901  PLX_DIO_obtainDummyRead                         
+0     000858fe  PLX_DIO_obtainDummyWrite                        
+0     000858d9  PLX_DIO_sinit                                   
+0     00082c63  PLX_PWM_configure                               
+0     00082bfe  PLX_PWM_getRegisterBase                         
+0     00082bf7  PLX_PWM_init                                    
+0     00082bdc  PLX_PWM_initializeMEP                           
+0     00082b79  PLX_PWM_setDefaultParams                        
+0     00082f5f  PLX_PWM_sinit                                   
+0     00082b73  PLX_PWM_updateMEP                               
 0     00009200  PLX_PWR_SHandle                                 
 0     00009202  PLX_PWR_SObj                                    
-0     00084e88  PLX_PWR_configure                               
-0     00084e51  PLX_PWR_emergencyOff                            
-0     00084e40  PLX_PWR_isEnabled                               
-0     00084e2f  PLX_PWR_isReadyForEnable                        
-0     00084e1e  PLX_PWR_registerPwmChannel                      
-0     00084d94  PLX_PWR_runFsm                                  
-0     00084d42  PLX_PWR_setEnableRequest                        
-0     00084d33  PLX_PWR_setPilMode                              
-0     00084d2c  PLX_PWR_sinit                                   
-0     00085c1f  PLX_SCI_configure                               
-0     00085c18  PLX_SCI_init                                    
-0     00085bc1  PLX_SCI_setupPort                               
-0     0008574e  PieCntlInit                                     
+0     00084e25  PLX_PWR_configure                               
+0     00084dee  PLX_PWR_emergencyOff                            
+0     00084ddd  PLX_PWR_isEnabled                               
+0     00084dcc  PLX_PWR_isReadyForEnable                        
+0     00084dbb  PLX_PWR_registerPwmChannel                      
+0     00084d31  PLX_PWR_runFsm                                  
+0     00084cdf  PLX_PWR_setEnableRequest                        
+0     00084cd0  PLX_PWR_setPilMode                              
+0     00084cc9  PLX_PWR_sinit                                   
+0     00085bbc  PLX_SCI_configure                               
+0     00085bb5  PLX_SCI_init                                    
+0     00085b5e  PLX_SCI_setupPort                               
+0     000856eb  PieCntlInit                                     
 1     00000ce0  PieCtrlRegs                                     
 1     00000d00  PieVectTable                                    
-0     0000965c  PilHandle                                       
+0     00009654  PilHandle                                       
 0     00008c80  PilObj                                          
-abs   00080824  RamfuncsLoadEnd                                 
+abs   000807f4  RamfuncsLoadEnd                                 
 abs   000003bc  RamfuncsLoadSize                                
-abs   00080468  RamfuncsLoadStart                               
-abs   0000961c  RamfuncsRunEnd                                  
+abs   00080438  RamfuncsLoadStart                               
+abs   00009614  RamfuncsRunEnd                                  
 abs   000003bc  RamfuncsRunSize                                 
-abs   00009260  RamfuncsRunStart                                
-0     000849c9  SFO                                             
-0     000091ba  SFO_CAL                                         
-0     0000917e  SciHandles                                      
+abs   00009258  RamfuncsRunStart                                
+0     00084966  SFO                                             
+0     0000917a  SFO_CAL                                         
+0     000091be  SciHandles                                      
 0     00008c3a  SciObjs                                         
 1     00007200  SciaRegs                                        
 1     00007210  ScibRegs                                        
 1     00007220  ScicRegs                                        
 0     00008000  ScopeBuffer                                     
-0     00009254  SerialHandles                                   
-0     0000916a  SerialObjs                                      
-0     000856a5  SetVREF                                         
-0     000816c0  SysCtl_configureType                            
-0     00009618  SysCtl_delay                                    
-0     00081726  SysCtl_emulateDevice                            
-0     0008135d  SysCtl_getClock                                 
-0     00081573  SysCtl_getDeviceParametric                      
-0     00081559  SysCtl_getLowSpeedClock                         
-0     000816db  SysCtl_isConfigTypeLocked                       
-0     000815ce  SysCtl_isPLLValid                               
-0     000816fe  SysCtl_lockClkConfig                            
-0     0008170f  SysCtl_lockSysConfig                            
-0     00081529  SysCtl_selectOscSource                          
-0     000814be  SysCtl_selectXTAL                               
-0     00081504  SysCtl_selectXTALSingleEnded                    
-0     000813c2  SysCtl_setClock                                 
-0     0000924a  TaskObj                                         
-0     000860ca  __TI_CINIT_Base                                 
-0     000860da  __TI_CINIT_Limit                                
-0     000860da  __TI_CINIT_Warm                                 
-0     000860b8  __TI_Handler_Table_Base                         
-0     000860be  __TI_Handler_Table_Limit                        
+0     000091fc  SerialHandles                                   
+0     00009232  SerialObjs                                      
+0     00085642  SetVREF                                         
+0     000816a4  SysCtl_configureType                            
+0     00009610  SysCtl_delay                                    
+0     0008170a  SysCtl_emulateDevice                            
+0     00081341  SysCtl_getClock                                 
+0     00081557  SysCtl_getDeviceParametric                      
+0     0008153d  SysCtl_getLowSpeedClock                         
+0     000816bf  SysCtl_isConfigTypeLocked                       
+0     000815b2  SysCtl_isPLLValid                               
+0     000816e2  SysCtl_lockClkConfig                            
+0     000816f3  SysCtl_lockSysConfig                            
+0     0008150d  SysCtl_selectOscSource                          
+0     000814a2  SysCtl_selectXTAL                               
+0     000814e8  SysCtl_selectXTALSingleEnded                    
+0     000813a6  SysCtl_setClock                                 
+0     00009246  TaskObj                                         
+0     00086060  __TI_CINIT_Base                                 
+0     00086070  __TI_CINIT_Limit                                
+0     00086070  __TI_CINIT_Warm                                 
+0     0008604e  __TI_Handler_Table_Base                         
+0     00086054  __TI_Handler_Table_Limit                        
 0     00000700  __TI_STACK_END                                  
 abs   00000300  __TI_STACK_SIZE                                 
-0     00085c89  __TI_auto_init_nobinit_nopinit                  
-0     00009656  __TI_cleanup_ptr                                
-0     00085c59  __TI_decompress_lzss                            
-0     00085e84  __TI_decompress_none                            
-0     00009658  __TI_dtors_ptr                                  
-0     00009654  __TI_enable_exit_profile_output                 
+0     00085c26  __TI_auto_init_nobinit_nopinit                  
+0     0000963c  __TI_cleanup_ptr                                
+0     00085bf6  __TI_decompress_lzss                            
+0     00085e21  __TI_decompress_none                            
+0     0000963e  __TI_dtors_ptr                                  
+0     0000963a  __TI_enable_exit_profile_output                 
 abs   ffffffff  __TI_pprof_out_hndl                             
 abs   ffffffff  __TI_prof_data_size                             
 abs   ffffffff  __TI_prof_data_start                            
-0     00085eb1  __TI_zero_init                                  
-0     000858a0  __c28xabi_addd                                  
-0     00085e1f  __c28xabi_andll                                 
-0     00085cb4  __c28xabi_cmpd                                  
-0     000859c7  __c28xabi_divd                                  
-0     00085a52  __c28xabi_divf                                  
-0     00085d4e  __c28xabi_divi                                  
-0     00085d2b  __c28xabi_dtof                                  
-0     00085d70  __c28xabi_dtoi                                  
-0     00085d91  __c28xabi_dtol                                  
-0     00085db0  __c28xabi_itod                                  
-0     00085dea  __c28xabi_ltod                                  
-0     00085d5f  __c28xabi_modi                                  
-0     00085ada  __c28xabi_mpyd                                  
-0     00085e7b  __c28xabi_negd                                  
-0     00085e27  __c28xabi_orll                                  
-0     00085e4e  __c28xabi_subd                                  
-0     00085e2f  __c28xabi_xorll                                 
+0     00085e4e  __TI_zero_init                                  
+0     0008583d  __c28xabi_addd                                  
+0     00085dbc  __c28xabi_andll                                 
+0     00085c51  __c28xabi_cmpd                                  
+0     00085964  __c28xabi_divd                                  
+0     000859ef  __c28xabi_divf                                  
+0     00085ceb  __c28xabi_divi                                  
+0     00085cc8  __c28xabi_dtof                                  
+0     00085d0d  __c28xabi_dtoi                                  
+0     00085d2e  __c28xabi_dtol                                  
+0     00085d4d  __c28xabi_itod                                  
+0     00085d87  __c28xabi_ltod                                  
+0     00085cfc  __c28xabi_modi                                  
+0     00085a77  __c28xabi_mpyd                                  
+0     00085e18  __c28xabi_negd                                  
+0     00085dc4  __c28xabi_orll                                  
+0     00085deb  __c28xabi_subd                                  
+0     00085dcc  __c28xabi_xorll                                 
 n/a   UNDEFED   __c_args__                                      
-0     00085265  __kernel_cos                                    
-0     00081930  __kernel_rem_pio2                               
-0     00085140  __kernel_sin                                    
-0     000838ff  __rem_pio2                                      
+0     00085202  __kernel_cos                                    
+0     00081914  __kernel_rem_pio2                               
+0     000850dd  __kernel_sin                                    
+0     00083473  __rem_pio2                                      
 0     00000400  __stack                                         
-0     00085e5c  _args_main                                      
-0     00085e37  _c_int00                                        
-0     0000965e  _lock                                           
-0     00085e7a  _nop                                            
-0     00085e76  _register_lock                                  
-0     00085e72  _register_unlock                                
-0     00085eb9  _system_post_cinit                              
-0     00085eb7  _system_pre_init                                
-0     00009660  _unlock                                         
-0     00085cde  abort                                           
+0     00085df9  _args_main                                      
+0     00085dd4  _c_int00                                        
+0     00009656  _lock                                           
+0     00085e17  _nop                                            
+0     00085e13  _register_lock                                  
+0     00085e0f  _register_unlock                                
+0     00085e56  _system_post_cinit                              
+0     00085e54  _system_pre_init                                
+0     00009658  _unlock                                         
+0     00085c7b  abort                                           
 0     00080000  code_start                                      
-0     00085d07  copysign                                        
-0     00085d07  copysignl                                       
-0     00085460  cos                                             
-0     00085460  cosl                                            
-0     0000961c  ePWM                                            
-0     00009662  errno                                           
-0     00085ce0  exit                                            
-0     00085378  floor                                           
-0     00085378  floorl                                          
-0     000857f7  ldexp                                           
-0     000857f7  ldexpl                                          
-0     00085e06  main                                            
-0     00085dcd  memcpy                                          
-0     00085eaa  memset                                          
-0     000857f7  scalbn                                          
-0     000857f7  scalbnl                                         
-0     0008552e  sin                                             
-0     0008552e  sinl                                            
-0     00085e94  strlen                                          
+0     00085ca4  copysign                                        
+0     00085ca4  copysignl                                       
+0     000853fd  cos                                             
+0     000853fd  cosl                                            
+0     00009614  ePWM                                            
+0     0000965a  errno                                           
+0     00085c7d  exit                                            
+0     00085315  floor                                           
+0     00085315  floorl                                          
+0     00085794  ldexp                                           
+0     00085794  ldexpl                                          
+0     00085da3  main                                            
+0     00085d6a  memcpy                                          
+0     00085e47  memset                                          
+0     00085794  scalbn                                          
+0     00085794  scalbnl                                         
+0     000854cb  sin                                             
+0     000854cb  sinl                                            
+0     00085e31  strlen                                          
 
 
 GLOBAL SYMBOLS: SORTED BY Symbol Address 
@@ -1124,37 +1122,37 @@ page  address   name
 0     00008c80  PilObj                                          
 0     00009022  AdcObj                                          
 0     000090ba  MEP_SF                                          
-0     0000916a  SerialObjs                                      
-0     0000917e  SciHandles                                      
+0     00009162  EpwmObj                                         
+0     0000917a  SFO_CAL                                         
 0     00009184  Controller_errorStatus                          
 0     0000918e  Controller_B                                    
-0     000091ba  SFO_CAL                                         
+0     000091ba  AdcHandles                                      
+0     000091be  SciHandles                                      
 0     000091c0  DisprHandle                                     
 0     000091c2  DisprObj                                        
-0     000091f8  AdcHandles                                      
-0     000091fc  EpwmHandles                                     
+0     000091f8  EpwmHandles                                     
+0     000091fc  SerialHandles                                   
+0     000091fe  PLX_AIN_SysClkHz                                
 0     00009200  PLX_PWR_SHandle                                 
 0     00009202  PLX_PWR_SObj                                    
-0     00009232  EpwmObj                                         
-0     0000924a  TaskObj                                         
-0     00009254  SerialHandles                                   
-0     00009256  PLX_AIN_SysClkHz                                
-0     00009259  MEP_ScaleFactor                                 
-0     00009265  PLXHAL_PWM_setRisingDelay                       
-0     000092ca  PLXHAL_PWM_setFallingDelay                      
-0     00009329  PLXHAL_PWM_setDutyAB                            
-0     000094d1  PLXHAL_PWM_setDuty                              
-0     000095fe  Flash_initModule                                
-0     00009618  SysCtl_delay                                    
-0     0000961c  ePWM                                            
-0     00009644  Controller_P                                    
-0     00009654  __TI_enable_exit_profile_output                 
-0     00009656  __TI_cleanup_ptr                                
-0     00009658  __TI_dtors_ptr                                  
-0     0000965c  PilHandle                                       
-0     0000965e  _lock                                           
-0     00009660  _unlock                                         
-0     00009662  errno                                           
+0     00009232  SerialObjs                                      
+0     00009246  TaskObj                                         
+0     00009251  MEP_ScaleFactor                                 
+0     0000925d  PLXHAL_PWM_setRisingDelay                       
+0     000092c2  PLXHAL_PWM_setFallingDelay                      
+0     00009321  PLXHAL_PWM_setDutyAB                            
+0     000094c9  PLXHAL_PWM_setDuty                              
+0     000095f6  Flash_initModule                                
+0     00009610  SysCtl_delay                                    
+0     00009614  ePWM                                            
+0     0000963a  __TI_enable_exit_profile_output                 
+0     0000963c  __TI_cleanup_ptr                                
+0     0000963e  __TI_dtors_ptr                                  
+0     00009642  Controller_P                                    
+0     00009654  PilHandle                                       
+0     00009656  _lock                                           
+0     00009658  _unlock                                         
+0     0000965a  errno                                           
 0     00080000  code_start                                      
 0     000801c0  PIL_D_FrameworkVersion                          
 0     000801c1  PIL_D_StationAddress                            
@@ -1165,262 +1163,262 @@ page  address   name
 0     000801ec  PIL_D_FirmwareDescription                       
 0     00080278  Controller_sampleTime                           
 0     0008027a  Controller_checksum                             
-0     000803ec  Controller_ExtModeSignals                       
-0     00080410  PIL_SLINK_crc16Lookup                           
-0     00080420  PIL_C_ExtMode_targetFloat_Size                  
-0     00080422  PIL_C_ExtMode_targetPointer_Size                
-0     00080424  PIL_C_ExtMode_sampleTime_Ptr                    
-0     00080426  PIL_C_ExtMode_checksum_Ptr                      
-0     00080428  PIL_C_ExtMode_P_Ptr                             
-0     0008042a  PIL_C_ExtMode_P_Size                            
-0     0008042c  PIL_C_ExtMode_ExtModeSignals_Ptr                
-0     0008042e  PIL_C_ExtMode_ExtModeSignals_Size               
-0     00080828  Controller_enableTasksInterrupt                 
-0     00080845  Controller_syncTimers                           
-0     0008084a  Controller_background                           
-0     0008087f  PLXHAL_Serial_handleBreak                       
-0     000808a8  PLXHAL_Serial_rxIsReady                         
-0     000808b9  PLXHAL_Serial_txIsBusy                          
-0     000808cc  PLXHAL_Serial_putChar                           
-0     000808e1  PLXHAL_Serial_getChar                           
-0     0008091a  PLXHAL_Serial_putStr                            
-0     00080935  PLXHAL_PWR_syncdPwmEnable                       
-0     0008095c  PLXHAL_PWR_setEnableRequest                     
-0     00080961  PLXHAL_PWM_setUnderflowSocDelay                 
-0     000809d8  PLXHAL_PWM_setToPassive                         
-0     00080a1b  PLXHAL_PWM_setToOperational                     
-0     00080a33  PLXHAL_PWM_setSequenceAq                        
-0     00080a5c  PLXHAL_PWM_setSequence                          
-0     00080b1e  PLXHAL_PWM_setOverflowSocDelay                  
-0     00080b74  PLXHAL_PWM_prepareSetOutToXTransition           
-0     00080bc2  PLXHAL_PWM_enableOutputSwap                     
-0     00080bda  PLXHAL_ADC_getIn                                
-0     00080bf8  Controller_initHal                              
-0     000811f1  PLXHAL_DISPR_getTimeStampP                      
-0     000811f7  PLXHAL_DISPR_getTimeStampD                      
-0     000811fd  PLXHAL_DISPR_getTimeStampB                      
-0     00081203  PLXHAL_DISPR_getTimeStamp3                      
-0     00081209  PLXHAL_DISPR_getTimeStamp2                      
-0     0008120f  PLXHAL_DISPR_getTimeStamp1                      
-0     00081215  PLXHAL_DISPR_getTimeStamp0                      
-0     0008121b  PLXHAL_DISPR_getTask0LoadInPercent              
-0     0008135d  SysCtl_getClock                                 
-0     000813c2  SysCtl_setClock                                 
-0     000814be  SysCtl_selectXTAL                               
-0     00081504  SysCtl_selectXTALSingleEnded                    
-0     00081529  SysCtl_selectOscSource                          
-0     00081559  SysCtl_getLowSpeedClock                         
-0     00081573  SysCtl_getDeviceParametric                      
-0     000815ce  SysCtl_isPLLValid                               
-0     000816c0  SysCtl_configureType                            
-0     000816db  SysCtl_isConfigTypeLocked                       
-0     000816fe  SysCtl_lockClkConfig                            
-0     0008170f  SysCtl_lockSysConfig                            
-0     00081726  SysCtl_emulateDevice                            
-0     00081930  __kernel_rem_pio2                               
-0     00081fac  PIL_PROBES_init                                 
-0     00081fd9  PIL_PROBES_setActualPilMode                     
-0     00081fe6  PIL_PROBES_setDesiredPilMode                    
-0     00081fef  PIL_PROBES_setActualPilStep                     
-0     00081ffb  PIL_PROBES_getActualPilMode                     
-0     00082002  PIL_PROBES_getDesiredPilMode                    
-0     00082009  PIL_PROBES_getPreviousPilMode                   
-0     00082010  PIL_PROBES_getActualPilStep                     
-0     0008201a  PIL_PROBES_getDesiredPilStep                    
-0     0008214e  PIL_PROBES_messageHandler                       
-0     000825ff  PIL_SCOPE_init                                  
-0     0008261f  PIL_SCOPE_setBuffer                             
-0     0008263c  PIL_SCOPE_setIndicator                          
-0     0008278d  PIL_SCOPE_sample_p                              
-0     0008285d  PIL_SCOPE_trigger_p                             
-0     00082943  PIL_SCOPE_messageHandler                        
-0     00082b8f  PLXHAL_PWM_updateMEP                            
-0     00082b8f  PLX_PWM_updateMEP                               
-0     00082b95  PLX_PWM_setDefaultParams                        
-0     00082bf8  PLX_PWM_initializeMEP                           
-0     00082c13  PLX_PWM_init                                    
-0     00082c1a  PLX_PWM_getRegisterBase                         
-0     00082c7f  PLX_PWM_configure                               
-0     00082f7b  PLX_PWM_sinit                                   
-0     00083019  PIL_RA_serialIn                                 
-0     00083028  PIL_RA_serialOut                                
-0     00083036  PIL_SCOPE_sample                                
-0     00083043  PIL_SCOPE_trigger                               
-0     00083050  PIL_setErrorMessage                             
-0     0008305e  PIL_setGuid                                     
-0     00083082  PIL_setChecksum                                 
-0     000830cb  PIL_setSerialComCallback                        
-0     000830e3  PIL_configureParallelCom                        
-0     00083109  PIL_configureDualCoreLink                       
-0     0008317d  PIL_setNodeAddress                              
-0     0008318c  PIL_setCtrlCallback                             
-0     0008319a  PIL_setBackgroundCommCallback                   
-0     000831a8  PIL_setAndConfigScopeBuffer                     
-0     000831be  PIL_setAndConfigureScopeIndicator               
-0     000831cc  PIL_allowPilSimulation                          
-0     000831f4  PIL_inhibitPilSimulation                        
-0     0008321c  PIL_requestNormalMode                           
-0     00083233  PIL_requestReadyMode                            
-0     0008324a  PIL_simulationActive                            
-0     00083260  PIL_beginInterruptCall                          
-0     0008330b  PIL_backgroundCall                              
-0     000833a3  PIL_setWriteInterlockHandler                    
-0     000833be  PIL_init                                        
-0     0008348f  Controller_0_cScriptUpdate                      
-0     00083496  Controller_0_cScriptTerminate                   
-0     0008352f  Controller_0_cScriptStart                       
-0     00083835  Controller_0_cScriptOutput                      
-0     000838fe  Controller_0_cScriptDerivative                  
-0     000838ff  __rem_pio2                                      
-0     00083d30  PIL_SLINK_init                                  
-0     00083d56  PIL_SLINK_in                                    
-0     00083d63  PIL_SLINK_out                                   
-0     00083d9b  PIL_SLINK_outBufIsEmpty                         
-0     00083f14  PIL_SLINK_send                                  
-0     00083f34  PIL_SLINK_receive                               
-0     00084053  PIL_DCLINK_init                                 
-0     00084088  PIL_DCLINK_configure                            
-0     00084091  PIL_DCLINK_getCommunicationHandle               
-0     0008409c  PIL_DCLINK_setBuffer                            
-0     000842e7  PIL_DCLINK_poll                                 
-0     00084306  GPIO_setDirectionMode                           
-0     0008432d  GPIO_getDirectionMode                           
-0     00084343  GPIO_setInterruptPin                            
-0     00084371  GPIO_setPadConfig                               
-0     000843b9  GPIO_getPadConfig                               
-0     000843ed  GPIO_setQualificationMode                       
-0     00084419  GPIO_getQualificationMode                       
-0     0008443a  GPIO_setQualificationPeriod                     
-0     0008445c  GPIO_setControllerCore                          
-0     00084488  GPIO_setAnalogMode                              
-0     00084537  GPIO_setPinConfig                               
-0     0008456e  PIL_BSRVS_init                                  
-0     0008458b  PIL_BSRVS_setWriteInterlockHandler              
-0     00084594  PIL_BSRVS_setErrorMessage_p                     
-0     0008462f  PIL_BSRVS_messageHandler                        
-0     0008484f  PIL_RA_init                                     
-0     000848ab  PIL_RA_setGuid                                  
-0     000848c3  PIL_RA_setChecksum                              
-0     000848db  PIL_RA_setNodeAddress                           
-0     000848e7  PIL_RA_registerService                          
-0     0008490f  PIL_RA_serialIn_p                               
-0     0008491e  PIL_RA_serialOut_p                              
-0     0008492c  PIL_RA_pollLinkRsp                              
-0     0008497e  PIL_RA_pollLinkReq                              
-0     000849c9  SFO                                             
-0     00084bba  PIL_PBRIDGE_init                                
-0     00084bc6  PIL_PBRIDGE_configure                           
-0     00084bcf  PIL_PBRIDGE_setProtocol                         
-0     00084d17  PIL_PBRIDGE_poll                                
-0     00084d2c  PLX_PWR_sinit                                   
-0     00084d33  PLX_PWR_setPilMode                              
-0     00084d42  PLX_PWR_setEnableRequest                        
-0     00084d94  PLX_PWR_runFsm                                  
-0     00084e1e  PLX_PWR_registerPwmChannel                      
-0     00084e2f  PLX_PWR_isReadyForEnable                        
-0     00084e40  PLXHAL_PWR_isEnabled                            
-0     00084e40  PLX_PWR_isEnabled                               
-0     00084e51  PLX_PWR_emergencyOff                            
-0     00084e88  PLX_PWR_configure                               
-0     00084e9b  DISPR_reset                                     
-0     00084eae  DISPR_background                                
-0     00084f22  DISPR_start                                     
-0     00084f58  DISPR_sinit                                     
-0     00084f68  DISPR_setPowerupDelay                           
-0     00084f6e  DISPR_registerTask                              
-0     00084fb4  DISPR_registerSyncCallback                      
-0     00084fba  DISPR_registerPanicCallback                     
-0     00084fc0  DISPR_registerIdleTask                          
-0     00084fc6  DISPR_registerHasBaseTaskOverrunOccurredCallback
-0     00084fcc  DISPR_configure                                 
-0     00084fee  PLX_AIN_sinit                                   
-0     00084ff2  PLX_AIN_setupChannel                            
-0     0008505f  PLX_AIN_setDefaultChannelParams                 
-0     0008506f  PLX_AIN_resetChannelSetup                       
-0     00085081  PLX_AIN_init                                    
-0     00085088  PLX_AIN_configure                               
-0     00085140  __kernel_sin                                    
-0     00085265  __kernel_cos                                    
-0     00085378  floor                                           
-0     00085378  floorl                                          
-0     00085460  cos                                             
-0     00085460  cosl                                            
-0     0008552e  sin                                             
-0     0008552e  sinl                                            
-0     000855f9  Controller_terminate                            
-0     00085607  Controller_initialize                           
-0     000856a5  SetVREF                                         
-0     0008574e  PieCntlInit                                     
-0     0008576d  MemCopy                                         
-0     00085777  InitFlashHz                                     
-0     000857ab  DevInit                                         
-0     000857f7  ldexp                                           
-0     000857f7  ldexpl                                          
-0     000857f7  scalbn                                          
-0     000857f7  scalbnl                                         
-0     000858a0  __c28xabi_addd                                  
-0     0008593c  PLX_DIO_sinit                                   
-0     00085961  PLX_DIO_obtainDummyWrite                        
-0     00085964  PLX_DIO_obtainDummyRead                         
-0     0008596c  PLX_DIO_init                                    
-0     00085973  PLX_DIO_configureOut                            
-0     000859a0  PLX_DIO_configureIn                             
-0     000859c7  __c28xabi_divd                                  
-0     00085a52  __c28xabi_divf                                  
-0     00085ada  __c28xabi_mpyd                                  
-0     00085b5d  PIL_RBUF_reset                                  
-0     00085b68  PIL_RBUF_isEmpty                                
-0     00085b76  PIL_RBUF_push                                   
-0     00085ba0  PIL_RBUF_pop                                    
-0     00085bc1  PLX_SCI_setupPort                               
-0     00085c18  PLX_SCI_init                                    
-0     00085c1f  PLX_SCI_configure                               
-0     00085c22  Controller_baseTaskInterrupt                    
-0     00085c59  __TI_decompress_lzss                            
-0     00085c89  __TI_auto_init_nobinit_nopinit                  
-0     00085cb4  __c28xabi_cmpd                                  
-0     00085cde  C$$EXIT                                         
-0     00085cde  abort                                           
-0     00085ce0  exit                                            
-0     00085d07  copysign                                        
-0     00085d07  copysignl                                       
-0     00085d2b  __c28xabi_dtof                                  
-0     00085d4e  __c28xabi_divi                                  
-0     00085d5f  __c28xabi_modi                                  
-0     00085d70  __c28xabi_dtoi                                  
-0     00085d91  __c28xabi_dtol                                  
-0     00085db0  __c28xabi_itod                                  
-0     00085dcd  memcpy                                          
-0     00085dea  __c28xabi_ltod                                  
-0     00085e06  main                                            
-0     00085e1f  __c28xabi_andll                                 
-0     00085e27  __c28xabi_orll                                  
-0     00085e2f  __c28xabi_xorll                                 
-0     00085e37  _c_int00                                        
-0     00085e4e  __c28xabi_subd                                  
-0     00085e5c  _args_main                                      
-0     00085e68  ISR_ILLEGAL                                     
-0     00085e72  _register_unlock                                
-0     00085e76  _register_lock                                  
-0     00085e7a  _nop                                            
-0     00085e7b  __c28xabi_negd                                  
-0     00085e84  __TI_decompress_none                            
-0     00085e94  strlen                                          
-0     00085e9c  DISPR_disableInt                                
-0     00085ea0  DISPR_restoreInt                                
-0     00085ea3  PIL_DisableInt                                  
-0     00085ea7  PIL_RestoreInt                                  
-0     00085eaa  memset                                          
-0     00085eb1  __TI_zero_init                                  
-0     00085eb7  _system_pre_init                                
-0     00085eb9  _system_post_cinit                              
-0     00085ec0  DISPR_dispatch                                  
-0     00085fc0  Controller_step                                 
-0     000860b8  __TI_Handler_Table_Base                         
-0     000860be  __TI_Handler_Table_Limit                        
-0     000860ca  __TI_CINIT_Base                                 
-0     000860da  __TI_CINIT_Limit                                
-0     000860da  __TI_CINIT_Warm                                 
+0     000803c4  Controller_ExtModeSignals                       
+0     000803d8  PIL_SLINK_crc16Lookup                           
+0     000803e8  PIL_C_ExtMode_targetFloat_Size                  
+0     000803ea  PIL_C_ExtMode_targetPointer_Size                
+0     000803ec  PIL_C_ExtMode_sampleTime_Ptr                    
+0     000803ee  PIL_C_ExtMode_checksum_Ptr                      
+0     000803f0  PIL_C_ExtMode_P_Ptr                             
+0     000803f2  PIL_C_ExtMode_P_Size                            
+0     000803f4  PIL_C_ExtMode_ExtModeSignals_Ptr                
+0     000803f6  PIL_C_ExtMode_ExtModeSignals_Size               
+0     000807f8  Controller_enableTasksInterrupt                 
+0     00080815  Controller_syncTimers                           
+0     0008081a  Controller_background                           
+0     0008084f  PLXHAL_Serial_handleBreak                       
+0     00080878  PLXHAL_Serial_rxIsReady                         
+0     00080889  PLXHAL_Serial_txIsBusy                          
+0     0008089c  PLXHAL_Serial_putChar                           
+0     000808b1  PLXHAL_Serial_getChar                           
+0     000808ea  PLXHAL_Serial_putStr                            
+0     00080905  PLXHAL_PWR_syncdPwmEnable                       
+0     0008092c  PLXHAL_PWR_setEnableRequest                     
+0     00080931  PLXHAL_PWM_setUnderflowSocDelay                 
+0     000809a8  PLXHAL_PWM_setToPassive                         
+0     000809eb  PLXHAL_PWM_setToOperational                     
+0     00080a03  PLXHAL_PWM_setSequenceAq                        
+0     00080a2c  PLXHAL_PWM_setSequence                          
+0     00080aee  PLXHAL_PWM_setOverflowSocDelay                  
+0     00080b44  PLXHAL_PWM_prepareSetOutToXTransition           
+0     00080b92  PLXHAL_PWM_enableOutputSwap                     
+0     00080baa  PLXHAL_ADC_getIn                                
+0     00080bc8  Controller_initHal                              
+0     000811d5  PLXHAL_DISPR_getTimeStampP                      
+0     000811db  PLXHAL_DISPR_getTimeStampD                      
+0     000811e1  PLXHAL_DISPR_getTimeStampB                      
+0     000811e7  PLXHAL_DISPR_getTimeStamp3                      
+0     000811ed  PLXHAL_DISPR_getTimeStamp2                      
+0     000811f3  PLXHAL_DISPR_getTimeStamp1                      
+0     000811f9  PLXHAL_DISPR_getTimeStamp0                      
+0     000811ff  PLXHAL_DISPR_getTask0LoadInPercent              
+0     00081341  SysCtl_getClock                                 
+0     000813a6  SysCtl_setClock                                 
+0     000814a2  SysCtl_selectXTAL                               
+0     000814e8  SysCtl_selectXTALSingleEnded                    
+0     0008150d  SysCtl_selectOscSource                          
+0     0008153d  SysCtl_getLowSpeedClock                         
+0     00081557  SysCtl_getDeviceParametric                      
+0     000815b2  SysCtl_isPLLValid                               
+0     000816a4  SysCtl_configureType                            
+0     000816bf  SysCtl_isConfigTypeLocked                       
+0     000816e2  SysCtl_lockClkConfig                            
+0     000816f3  SysCtl_lockSysConfig                            
+0     0008170a  SysCtl_emulateDevice                            
+0     00081914  __kernel_rem_pio2                               
+0     00081f90  PIL_PROBES_init                                 
+0     00081fbd  PIL_PROBES_setActualPilMode                     
+0     00081fca  PIL_PROBES_setDesiredPilMode                    
+0     00081fd3  PIL_PROBES_setActualPilStep                     
+0     00081fdf  PIL_PROBES_getActualPilMode                     
+0     00081fe6  PIL_PROBES_getDesiredPilMode                    
+0     00081fed  PIL_PROBES_getPreviousPilMode                   
+0     00081ff4  PIL_PROBES_getActualPilStep                     
+0     00081ffe  PIL_PROBES_getDesiredPilStep                    
+0     00082132  PIL_PROBES_messageHandler                       
+0     000825e3  PIL_SCOPE_init                                  
+0     00082603  PIL_SCOPE_setBuffer                             
+0     00082620  PIL_SCOPE_setIndicator                          
+0     00082771  PIL_SCOPE_sample_p                              
+0     00082841  PIL_SCOPE_trigger_p                             
+0     00082927  PIL_SCOPE_messageHandler                        
+0     00082b73  PLXHAL_PWM_updateMEP                            
+0     00082b73  PLX_PWM_updateMEP                               
+0     00082b79  PLX_PWM_setDefaultParams                        
+0     00082bdc  PLX_PWM_initializeMEP                           
+0     00082bf7  PLX_PWM_init                                    
+0     00082bfe  PLX_PWM_getRegisterBase                         
+0     00082c63  PLX_PWM_configure                               
+0     00082f5f  PLX_PWM_sinit                                   
+0     00082ffd  PIL_RA_serialIn                                 
+0     0008300c  PIL_RA_serialOut                                
+0     0008301a  PIL_SCOPE_sample                                
+0     00083027  PIL_SCOPE_trigger                               
+0     00083034  PIL_setErrorMessage                             
+0     00083042  PIL_setGuid                                     
+0     00083066  PIL_setChecksum                                 
+0     000830af  PIL_setSerialComCallback                        
+0     000830c7  PIL_configureParallelCom                        
+0     000830ed  PIL_configureDualCoreLink                       
+0     00083161  PIL_setNodeAddress                              
+0     00083170  PIL_setCtrlCallback                             
+0     0008317e  PIL_setBackgroundCommCallback                   
+0     0008318c  PIL_setAndConfigScopeBuffer                     
+0     000831a2  PIL_setAndConfigureScopeIndicator               
+0     000831b0  PIL_allowPilSimulation                          
+0     000831d8  PIL_inhibitPilSimulation                        
+0     00083200  PIL_requestNormalMode                           
+0     00083217  PIL_requestReadyMode                            
+0     0008322e  PIL_simulationActive                            
+0     00083244  PIL_beginInterruptCall                          
+0     000832ef  PIL_backgroundCall                              
+0     00083387  PIL_setWriteInterlockHandler                    
+0     000833a2  PIL_init                                        
+0     00083473  __rem_pio2                                      
+0     000838a4  Controller_0_cScriptUpdate                      
+0     000838ab  Controller_0_cScriptTerminate                   
+0     00083944  Controller_0_cScriptStart                       
+0     00083c03  Controller_0_cScriptOutput                      
+0     00083ccc  Controller_0_cScriptDerivative                  
+0     00083ccd  PIL_SLINK_init                                  
+0     00083cf3  PIL_SLINK_in                                    
+0     00083d00  PIL_SLINK_out                                   
+0     00083d38  PIL_SLINK_outBufIsEmpty                         
+0     00083eb1  PIL_SLINK_send                                  
+0     00083ed1  PIL_SLINK_receive                               
+0     00083ff0  PIL_DCLINK_init                                 
+0     00084025  PIL_DCLINK_configure                            
+0     0008402e  PIL_DCLINK_getCommunicationHandle               
+0     00084039  PIL_DCLINK_setBuffer                            
+0     00084284  PIL_DCLINK_poll                                 
+0     000842a3  GPIO_setDirectionMode                           
+0     000842ca  GPIO_getDirectionMode                           
+0     000842e0  GPIO_setInterruptPin                            
+0     0008430e  GPIO_setPadConfig                               
+0     00084356  GPIO_getPadConfig                               
+0     0008438a  GPIO_setQualificationMode                       
+0     000843b6  GPIO_getQualificationMode                       
+0     000843d7  GPIO_setQualificationPeriod                     
+0     000843f9  GPIO_setControllerCore                          
+0     00084425  GPIO_setAnalogMode                              
+0     000844d4  GPIO_setPinConfig                               
+0     0008450b  PIL_BSRVS_init                                  
+0     00084528  PIL_BSRVS_setWriteInterlockHandler              
+0     00084531  PIL_BSRVS_setErrorMessage_p                     
+0     000845cc  PIL_BSRVS_messageHandler                        
+0     000847ec  PIL_RA_init                                     
+0     00084848  PIL_RA_setGuid                                  
+0     00084860  PIL_RA_setChecksum                              
+0     00084878  PIL_RA_setNodeAddress                           
+0     00084884  PIL_RA_registerService                          
+0     000848ac  PIL_RA_serialIn_p                               
+0     000848bb  PIL_RA_serialOut_p                              
+0     000848c9  PIL_RA_pollLinkRsp                              
+0     0008491b  PIL_RA_pollLinkReq                              
+0     00084966  SFO                                             
+0     00084b57  PIL_PBRIDGE_init                                
+0     00084b63  PIL_PBRIDGE_configure                           
+0     00084b6c  PIL_PBRIDGE_setProtocol                         
+0     00084cb4  PIL_PBRIDGE_poll                                
+0     00084cc9  PLX_PWR_sinit                                   
+0     00084cd0  PLX_PWR_setPilMode                              
+0     00084cdf  PLX_PWR_setEnableRequest                        
+0     00084d31  PLX_PWR_runFsm                                  
+0     00084dbb  PLX_PWR_registerPwmChannel                      
+0     00084dcc  PLX_PWR_isReadyForEnable                        
+0     00084ddd  PLXHAL_PWR_isEnabled                            
+0     00084ddd  PLX_PWR_isEnabled                               
+0     00084dee  PLX_PWR_emergencyOff                            
+0     00084e25  PLX_PWR_configure                               
+0     00084e38  DISPR_reset                                     
+0     00084e4b  DISPR_background                                
+0     00084ebf  DISPR_start                                     
+0     00084ef5  DISPR_sinit                                     
+0     00084f05  DISPR_setPowerupDelay                           
+0     00084f0b  DISPR_registerTask                              
+0     00084f51  DISPR_registerSyncCallback                      
+0     00084f57  DISPR_registerPanicCallback                     
+0     00084f5d  DISPR_registerIdleTask                          
+0     00084f63  DISPR_registerHasBaseTaskOverrunOccurredCallback
+0     00084f69  DISPR_configure                                 
+0     00084f8b  PLX_AIN_sinit                                   
+0     00084f8f  PLX_AIN_setupChannel                            
+0     00084ffc  PLX_AIN_setDefaultChannelParams                 
+0     0008500c  PLX_AIN_resetChannelSetup                       
+0     0008501e  PLX_AIN_init                                    
+0     00085025  PLX_AIN_configure                               
+0     000850dd  __kernel_sin                                    
+0     00085202  __kernel_cos                                    
+0     00085315  floor                                           
+0     00085315  floorl                                          
+0     000853fd  cos                                             
+0     000853fd  cosl                                            
+0     000854cb  sin                                             
+0     000854cb  sinl                                            
+0     00085596  Controller_terminate                            
+0     000855a4  Controller_initialize                           
+0     00085642  SetVREF                                         
+0     000856eb  PieCntlInit                                     
+0     0008570a  MemCopy                                         
+0     00085714  InitFlashHz                                     
+0     00085748  DevInit                                         
+0     00085794  ldexp                                           
+0     00085794  ldexpl                                          
+0     00085794  scalbn                                          
+0     00085794  scalbnl                                         
+0     0008583d  __c28xabi_addd                                  
+0     000858d9  PLX_DIO_sinit                                   
+0     000858fe  PLX_DIO_obtainDummyWrite                        
+0     00085901  PLX_DIO_obtainDummyRead                         
+0     00085909  PLX_DIO_init                                    
+0     00085910  PLX_DIO_configureOut                            
+0     0008593d  PLX_DIO_configureIn                             
+0     00085964  __c28xabi_divd                                  
+0     000859ef  __c28xabi_divf                                  
+0     00085a77  __c28xabi_mpyd                                  
+0     00085afa  PIL_RBUF_reset                                  
+0     00085b05  PIL_RBUF_isEmpty                                
+0     00085b13  PIL_RBUF_push                                   
+0     00085b3d  PIL_RBUF_pop                                    
+0     00085b5e  PLX_SCI_setupPort                               
+0     00085bb5  PLX_SCI_init                                    
+0     00085bbc  PLX_SCI_configure                               
+0     00085bbf  Controller_baseTaskInterrupt                    
+0     00085bf6  __TI_decompress_lzss                            
+0     00085c26  __TI_auto_init_nobinit_nopinit                  
+0     00085c51  __c28xabi_cmpd                                  
+0     00085c7b  C$$EXIT                                         
+0     00085c7b  abort                                           
+0     00085c7d  exit                                            
+0     00085ca4  copysign                                        
+0     00085ca4  copysignl                                       
+0     00085cc8  __c28xabi_dtof                                  
+0     00085ceb  __c28xabi_divi                                  
+0     00085cfc  __c28xabi_modi                                  
+0     00085d0d  __c28xabi_dtoi                                  
+0     00085d2e  __c28xabi_dtol                                  
+0     00085d4d  __c28xabi_itod                                  
+0     00085d6a  memcpy                                          
+0     00085d87  __c28xabi_ltod                                  
+0     00085da3  main                                            
+0     00085dbc  __c28xabi_andll                                 
+0     00085dc4  __c28xabi_orll                                  
+0     00085dcc  __c28xabi_xorll                                 
+0     00085dd4  _c_int00                                        
+0     00085deb  __c28xabi_subd                                  
+0     00085df9  _args_main                                      
+0     00085e05  ISR_ILLEGAL                                     
+0     00085e0f  _register_unlock                                
+0     00085e13  _register_lock                                  
+0     00085e17  _nop                                            
+0     00085e18  __c28xabi_negd                                  
+0     00085e21  __TI_decompress_none                            
+0     00085e31  strlen                                          
+0     00085e39  DISPR_disableInt                                
+0     00085e3d  DISPR_restoreInt                                
+0     00085e40  PIL_DisableInt                                  
+0     00085e44  PIL_RestoreInt                                  
+0     00085e47  memset                                          
+0     00085e4e  __TI_zero_init                                  
+0     00085e54  _system_pre_init                                
+0     00085e56  _system_post_cinit                              
+0     00085e58  DISPR_dispatch                                  
+0     00085f58  Controller_step                                 
+0     0008604e  __TI_Handler_Table_Base                         
+0     00086054  __TI_Handler_Table_Limit                        
+0     00086060  __TI_CINIT_Base                                 
+0     00086070  __TI_CINIT_Limit                                
+0     00086070  __TI_CINIT_Warm                                 
 1     00000c00  CpuTimer0Regs                                   
 1     00000c08  CpuTimer1Regs                                   
 1     00000c10  CpuTimer2Regs                                   
@@ -1458,10 +1456,10 @@ page  address   name
 abs   00000300  __TI_STACK_SIZE                                 
 abs   000003bc  RamfuncsLoadSize                                
 abs   000003bc  RamfuncsRunSize                                 
-abs   00009260  RamfuncsRunStart                                
-abs   0000961c  RamfuncsRunEnd                                  
-abs   00080468  RamfuncsLoadStart                               
-abs   00080824  RamfuncsLoadEnd                                 
+abs   00009258  RamfuncsRunStart                                
+abs   00009614  RamfuncsRunEnd                                  
+abs   00080438  RamfuncsLoadStart                               
+abs   000807f4  RamfuncsLoadEnd                                 
 abs   ffffffff  __TI_pprof_out_hndl                             
 abs   ffffffff  __TI_prof_data_size                             
 abs   ffffffff  __TI_prof_data_start                            
