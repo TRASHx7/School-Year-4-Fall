@@ -1,9 +1,70 @@
 ENEL 585 - News Items
-Exported Dec 1, 2026
-Total items: 40
+Exported Dec 7, 2026
+Total items: 42
 
 ======================================================================
-1. Optional Update: Interface Board AC Filter Compensation (PLECS Template + Updated Typhoon HIL Models)
+1. ENEL 585 - Final Presentation Format & Preparation Guide
+Posted: Dec 7, 2026, 2:46 PM
+----------------------------------------------------------------------
+Hi everyone,
+
+Here is a quick guide for the final presentation on Dec. 8th in ENA13. Remember that no hardware is operated during the exam slot.
+
+Format & Timing (15 Minutes Total per Group)
+
+- Presentation of project - approx. 6 minutes. Every group member must contribute.
+- Individual Q&A - ~8 minutes (~2 minutes per team member if a group of 4).
+- Visuals (slides are optional): You do not need a formal slide deck. A doc containing your key tables and figures or brief slides is completely fine.
+
+What to Walk Through in 6 Minutes
+
+You already defended your proposal and design review. Please skip long background and derivations and focus on the rubric (Appendix D):
+
+1. Reviewed operating points and targets
+2. Controller design in detail: your control structure, small-signal plant model, compensator design, target vs. predicted crossover and phase margin, sampling/PWM rates, and (for Projects C-E) how you used the PLL synchronization block.
+3. Bench evidence for every operating point and every station-sheet test, presented in a clear way.
+4. Predictions & HIL vs. Bench comparison: quantify any shortfalls, explain discrepancies with evidence, and note unresolved causes or useful further tests.
+
+Individual Questions (8% of Course Grade)
+
+- Each student will be addressed by name and asked unaided questions (no AI) about a design decision and a measured result, with follow-ups.
+- Expect a mix of depth in the area you focused on and system-level understanding of the whole project.
+
+See you tomorrow,
+
+Phil
+
+======================================================================
+2. Reminder of Final Presentation Timeslots
+Posted: Dec 3, 2026, 10:25 AM (Edited)
+----------------------------------------------------------------------
+Hi all,
+
+Just a reminder that here are the final presentation timeslots for Tuesday, Dec. 8th:
+
+# | Start | End | Group members
+1 | 10:00 AM | 10:15 AM | Evan Bosdet, Matthew Faul
+2 | 10:15 AM | 10:30 AM | Temuulen Ankhbayar, Jemmson Coror... (cut off in screenshot)
+3 | 10:30 AM | 10:45 AM | Brandon Birkbeck, Tavish Gunnoo, Gr... (cut off)
+4 | 10:45 AM | 11:00 AM | Arshiya Shaheen, Asithanjana Prasan... (cut off)
+5 | 11:00 AM | 11:15 AM | Edwin Calabio, Caleb Chan, Josiah G... (cut off)
+6 | 11:15 AM | 11:30 AM | Nicholas Plowman, Taylor Williams, M... (cut off)
+7 | 11:30 AM | 11:45 AM | Aitor, Carl, Jai, Denzel
+8 | 11:45 AM | 12:00 PM | Braden Bankonin, Reed Korver, Kenn... (cut off)
+9 | 2:00 PM | 2:15 PM | (open)
+10 | 2:15 PM | 2:30 PM | Nathan Blackmore, Matteo Gagliardi, ... (cut off)
+11 | 2:30 PM | 2:45 PM | Knight
+12 | 2:45 PM | 3:00 PM | Vivian Breton, Davi Orton, Haniya Kha... (cut off)
+13 | 3:00 PM | 3:15 PM | Rishi Priyadarshi
+
+The presentations will take place in ENA 13.
+
+Regards,
+
+Phil
+
+======================================================================
+3. Optional Update: Interface Board AC Filter Compensation (PLECS Template + Updated Typhoon HIL Models)
 Posted: Nov 30, 2026, 8:17 PM
 ----------------------------------------------------------------------
 Hi everyone,
@@ -27,7 +88,7 @@ Regards,
 Phil
 
 ======================================================================
-2. ENEL 585: Bench session schedule this week
+4. ENEL 585: Bench session schedule this week
 Posted: Nov 30, 2026, 12:54 PM
 ----------------------------------------------------------------------
 Hi everyone,
@@ -56,7 +117,7 @@ Thanks,
 Phil
 
 ======================================================================
-3. Quiz 3 marks, pickup, and solutions
+5. Quiz 3 marks, pickup, and solutions
 Posted: Nov 25, 2026, 9:52 PM
 ----------------------------------------------------------------------
 Hi everyone,
@@ -74,7 +135,7 @@ Thanks,
 Phil
 
 ======================================================================
-4. Thursday Nov 26 - final-project bench session, remote HIL sign-off, and the plan to the end of term
+6. Thursday Nov 26 - final-project bench session, remote HIL sign-off, and the plan to the end of term
 Posted: Nov 22, 2026, 11:02 PM (Edited)
 ----------------------------------------------------------------------
 Hi everyone,
@@ -115,7 +176,7 @@ Regards,
 Phil
 
 ======================================================================
-5. Quiz 4 (Thursday, December 3): scope, aids and how to prepare
+7. Quiz 4 (Thursday, December 3): scope, aids and how to prepare
 Posted: Nov 22, 2026, 10:35 PM (Edited)
 ----------------------------------------------------------------------
 Hi everyone,
@@ -149,7 +210,7 @@ How to prepare
 Phil
 
 ======================================================================
-6. Tutorial #6 Problems
+8. Tutorial #6 Problems
 Posted: Nov 21, 2026, 5:30 PM
 ----------------------------------------------------------------------
 Hi everyone,
@@ -166,7 +227,7 @@ See you all there,
 JT
 
 ======================================================================
-7. Funded MSc positions in power electronics: May, July or September 2027
+9. Funded MSc positions in power electronics: May, July or September 2027
 Posted: Nov 18, 2026, 8:55 AM
 ----------------------------------------------------------------------
 I have a couple of funded MSc positions in my research group, on power electronics for solid-state transformers and energy storage systems, with a focus on converter modelling and control.
@@ -176,7 +237,7 @@ I'm looking for strong theory skills. Hands-on experience, for example from stud
 If you're interested, email me your CV and an unofficial transcript. I review applications as they arrive and the positions may fill early. If you know someone who might fit, please pass this along. ENEL 585 provides good background for this work, but the positions are open to anyone.
 
 ======================================================================
-8. Quiz 3 (Tuesday, November 17): scope, aids and how to prepare
+10. Quiz 3 (Tuesday, November 17): scope, aids and how to prepare
 Posted: Nov 6, 2026, 12:49 PM
 ----------------------------------------------------------------------
 Hi everyone,
@@ -218,7 +279,7 @@ How to prepare
 Phil
 
 ======================================================================
-9. Final presentations on December 8: please report any conflicts
+11. Final presentations on December 8: please report any conflicts
 Posted: Nov 5, 2026, 3:27 PM
 ----------------------------------------------------------------------
 Hi everyone,
@@ -229,7 +290,7 @@ Thanks,
 Phil
 
 ======================================================================
-10. Final Presentation Sign-Up: Tuesday, December 8
+12. Final Presentation Sign-Up: Tuesday, December 8
 Posted: Nov 3, 2026, 9:52 PM (Edited)
 ----------------------------------------------------------------------
 Hi everyone,
@@ -255,7 +316,7 @@ Thanks,
 Phil
 
 ======================================================================
-11. Tutorial #5 location: SB 146
+13. Tutorial #5 location: SB 146
 Posted: Nov 3, 2026, 9:43 AM
 ----------------------------------------------------------------------
 Hi everyone,
@@ -265,7 +326,7 @@ Just wanted to confirm that the tutorial is in the normal classroom: SB 146, not
 JT
 
 ======================================================================
-12. Tutorial #5: Remote HIL Workshop
+14. Tutorial #5: Remote HIL Workshop
 Posted: Nov 2, 2026, 9:43 AM
 ----------------------------------------------------------------------
 Hi everyone,
@@ -279,7 +340,7 @@ Hopefully this workshop will help you feel comfortable designing your project co
 JT
 
 ======================================================================
-13. HIL Plant Models Posted (Projects B, D, E) and Remote HIL Quick Start
+15. HIL Plant Models Posted (Projects B, D, E) and Remote HIL Quick Start
 Posted: Oct 29, 2026, 11:58 PM
 ----------------------------------------------------------------------
 Hi everyone,
@@ -318,7 +379,7 @@ Thanks,
 Phil
 
 ======================================================================
-14. Clarification: Bench 1 Has Not Moved, Only the Design Review
+16. Clarification: Bench 1 Has Not Moved, Only the Design Review
 Posted: Oct 29, 2026, 9:14 PM
 ----------------------------------------------------------------------
 Hi all,
@@ -344,7 +405,7 @@ Thanks,
 Phil
 
 ======================================================================
-15. Bench Session 1 Tomorrow (B01) / Nov 6 (B02): Your Station Assignments
+17. Bench Session 1 Tomorrow (B01) / Nov 6 (B02): Your Station Assignments
 Posted: Oct 29, 2026, 7:05 PM
 ----------------------------------------------------------------------
 Hi everyone,
@@ -394,7 +455,7 @@ See you tomorrow,
 Phil
 
 ======================================================================
-16. Quiz 2 returned in lecture tomorrow; regrade requests due Thursday, November 5
+18. Quiz 2 returned in lecture tomorrow; regrade requests due Thursday, November 5
 Posted: Oct 28, 2026, 10:23 PM
 ----------------------------------------------------------------------
 Hi everyone,
@@ -420,7 +481,7 @@ Thanks,
 Phil
 
 ======================================================================
-17. Tutorial #4 Problems
+19. Tutorial #4 Problems
 Posted: Oct 25, 2026, 5:19 PM
 ----------------------------------------------------------------------
 Hi everyone,
@@ -438,7 +499,7 @@ see you then,
 JT
 
 ======================================================================
-18. Typhoon HIL Farm Follow-up
+20. Typhoon HIL Farm Follow-up
 Posted: Oct 21, 2026, 8:42 PM
 ----------------------------------------------------------------------
 Hi all,
@@ -450,7 +511,7 @@ Thanks,
 Phil
 
 ======================================================================
-19. Final project: design review moved to Bench 2, and a streamlined handout
+21. Final project: design review moved to Bench 2, and a streamlined handout
 Posted: Oct 21, 2026, 9:05 AM
 ----------------------------------------------------------------------
 Hi everyone,
@@ -474,7 +535,7 @@ Thanks,
 Phil
 
 ======================================================================
-20. Typhoon HIL Remote Farm Now Available
+22. Typhoon HIL Remote Farm Now Available
 Posted: Oct 20, 2026, 9:23 PM
 ----------------------------------------------------------------------
 Hi everyone,
@@ -509,7 +570,7 @@ Thanks,
 Phil
 
 ======================================================================
-21. Tutorial #3 Problems
+23. Tutorial #3 Problems
 Posted: Oct 19, 2026, 4:29 PM
 ----------------------------------------------------------------------
 Hi everyone,
@@ -527,7 +588,7 @@ See you all then,
 JT
 
 ======================================================================
-22. Quiz 1 - Regrade Requests (Deadline: Friday, October 23)
+24. Quiz 1 - Regrade Requests (Deadline: Friday, October 23)
 Posted: Oct 16, 2026, 12:25 PM
 ----------------------------------------------------------------------
 Hi everyone,
@@ -551,7 +612,7 @@ Thanks,
 Phil
 
 ======================================================================
-23. Industry Talk: Thursday Oct 22, ENG 207
+25. Industry Talk: Thursday Oct 22, ENG 207
 Posted: Oct 15, 2026, 3:49 PM
 ----------------------------------------------------------------------
 Hi everyone,
@@ -563,7 +624,7 @@ It seems like a good chance to hear from a practicing engineer in the power sect
 Phil
 
 ======================================================================
-24. Lab 3 (Diode Rectifiers): handout posted
+26. Lab 3 (Diode Rectifiers): handout posted
 Posted: Oct 14, 2026, 11:00 AM
 ----------------------------------------------------------------------
 Hi all,
@@ -580,7 +641,7 @@ B01 has a short turnaround, so we've kept the pre-lab small: four short question
 Before you come, read the whole handout, especially the Safety Notes and the Experiment questions, so you know what to measure.
 
 ======================================================================
-25. Quiz 1 Marks
+27. Quiz 1 Marks
 Posted: Oct 9, 2026, 12:29 PM
 ----------------------------------------------------------------------
 Hi everyone,
@@ -596,7 +657,7 @@ I will have the quizzes with me at the next lecture, so you can pick yours up th
 Phil
 
 ======================================================================
-26. Tutorial #2 Problems
+28. Tutorial #2 Problems
 Posted: Oct 4, 2026, 2:27 PM
 ----------------------------------------------------------------------
 Hi everyone,
@@ -615,7 +676,7 @@ See you all then,
 JT
 
 ======================================================================
-27. Quiz 2 (Tuesday, October 13): scope, aids and how to prepare
+29. Quiz 2 (Tuesday, October 13): scope, aids and how to prepare
 Posted: Oct 3, 2026, 12:29 PM
 ----------------------------------------------------------------------
 Hi everyone,
@@ -659,7 +720,7 @@ There will be no prelab quiz for Lab 2 in Section B02. The prelab quiz had to be
 Phil
 
 ======================================================================
-28. ENEL 585 Lab 2 reminder: B01 tomorrow, B02 next Friday Body:
+30. ENEL 585 Lab 2 reminder: B01 tomorrow, B02 next Friday Body:
 Posted: Oct 1, 2026, 9:45 PM
 ----------------------------------------------------------------------
 Hello everyone,
@@ -675,7 +736,7 @@ Thanks,
 Phil
 
 ======================================================================
-29. Final project documents updated: proposal expectations, group registration and dropbox
+31. Final project documents updated: proposal expectations, group registration and dropbox
 Posted: Oct 1, 2026, 10:11 AM
 ----------------------------------------------------------------------
 Hi everyone,
@@ -701,7 +762,7 @@ Thanks,
 Phil
 
 ======================================================================
-30. Quiz 1 (Tuesday, September 29): scope, aids and how to prepare
+32. Quiz 1 (Tuesday, September 29): scope, aids and how to prepare
 Posted: Sep 25, 2026, 11:59 AM
 ----------------------------------------------------------------------
 Hi everyone,
@@ -751,7 +812,7 @@ Good luck, and see you on Tuesday.
 Phil
 
 ======================================================================
-31. Solutions to Tutorial #1 are posted
+33. Solutions to Tutorial #1 are posted
 Posted: Sep 24, 2026, 3:43 PM
 ----------------------------------------------------------------------
 Hi everyone,
@@ -763,7 +824,7 @@ If you have any questions, you can send me an email or message on Teams.
 JT
 
 ======================================================================
-32. Problems for Quiz #1
+34. Problems for Quiz #1
 Posted: Sep 23, 2026, 9:18 PM
 ----------------------------------------------------------------------
 Hi all,
@@ -776,7 +837,7 @@ Thanks,
 Phil
 
 ======================================================================
-33. Quiz #1: Content
+35. Quiz #1: Content
 Posted: Sep 22, 2026, 9:45 AM
 ----------------------------------------------------------------------
 Hi all,
@@ -788,7 +849,7 @@ Thanks,
 Phil
 
 ======================================================================
-34. Tutorial #1 Problems
+36. Tutorial #1 Problems
 Posted: Sep 17, 2026, 9:00 PM
 ----------------------------------------------------------------------
 Hi everyone,
@@ -810,7 +871,7 @@ See you all then,
 JT
 
 ======================================================================
-35. Annoucements
+37. Annoucements
 Posted: Sep 15, 2026, 9:54 PM
 ----------------------------------------------------------------------
 Hi all,
@@ -822,7 +883,7 @@ Just a few announcements:
 - Bench instruments guide has also been uploaded to D2L: Bench Instruments Guide (https://d2l.ucalgary.ca/d2l/le/content/770066/viewContent/7810293/View). This should be helpful for future labs.
 
 ======================================================================
-36. Lab 1
+38. Lab 1
 Posted: Sep 10, 2026, 11:28 PM
 ----------------------------------------------------------------------
 Hi all,
@@ -845,7 +906,7 @@ Thanks,
 Phil
 
 ======================================================================
-37. Announcements
+39. Announcements
 Posted: Sep 10, 2026, 2:11 PM
 ----------------------------------------------------------------------
 Hi all,
@@ -861,7 +922,7 @@ Thanks all,
 Phil
 
 ======================================================================
-38. Reminder about Tutorial Today/Next Week
+40. Reminder about Tutorial Today/Next Week
 Posted: Sep 8, 2026, 9:07 AM
 ----------------------------------------------------------------------
 Hi all,
@@ -875,7 +936,7 @@ Thanks,
 Phil
 
 ======================================================================
-39. Project Orientation Overview
+41. Project Orientation Overview
 Posted: Sep 4, 2026, 3:05 PM
 ----------------------------------------------------------------------
 Hi everyone,
@@ -895,7 +956,7 @@ Have a good long weekend,
 JT Luterbach
 
 ======================================================================
-40. Welcome to ENEL 585!
+42. Welcome to ENEL 585!
 Posted: Aug 31, 2026, 10:09 PM
 ----------------------------------------------------------------------
 Hi all,

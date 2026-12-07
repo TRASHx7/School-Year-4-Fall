@@ -1,9 +1,51 @@
 ENME 561 - News Items
-Exported Nov 20, 2026
-Total items: 13
+Exported Dec 7, 2026
+Total items: 15
 
 ======================================================================
-1. Lab 5 exit survey
+1. Final Exam - Important Information
+Posted: Dec 7, 2026, 2:04 PM
+----------------------------------------------------------------------
+Please consult the course outline and the first lecture slides for general exam information. Below, I have gathered answers to some of the questions you have raised regarding the final exam.
+
+Exam Details:
+
+- Duration: 2 hours.
+- Notes: You may bring one single-sided sheet of notes.
+- Electronics: No electronic devices are allowed except non-programming calculators.
+- Reference materials: The document Final exam table-2026.pdf will be provided during the exam.
+- Preparation: Please review all lecture materials, resources posted on D2L, and lab exercises.
+
+Exam Format and Content:
+
+- The exam will cover lecture materials, resources posted on D2L, and lab content.
+- Questions may include multiple-choice, descriptive, and theoretical questions.
+- Some questions may involve pseudocode.
+
+Although we spent the first two weeks working with MATLAB, I understand that some of you may not feel entirely comfortable with it. However, questions will not depend on any specific programming language. You should understand the underlying concepts and be able to interpret or develop pseudocode where needed.
+
+Practice Questions:
+
+The questions posted on D2L are examples from previous exams and are intended to help you become familiar with the exam format. They are not an exhaustive representation of the exam content.
+
+======================================================================
+2. The Lab 6 exit survey
+Posted: Dec 3, 2026, 2:50 PM
+----------------------------------------------------------------------
+The Lab 6 exit survey is now open:
+
+https://forms.cloud.microsoft/r/zqbCj2539G?origin=lprLink
+
+Deadline: Dec 7, Monday 11:30pm.
+
+It is individual (not one per team). Submitting it earns the participation mark; not submitting gives 0.
+
+Your answers are not graded, and names are removed after completion is checked.
+
+Thank you for your feedback!
+
+======================================================================
+3. Lab 5 exit survey
 Posted: Nov 19, 2026, 9:42 AM
 ----------------------------------------------------------------------
 The Lab 5 exit survey is now open:
@@ -19,7 +61,7 @@ Your answers are not graded, and names are removed after completion is checked.
 Thank you for your feedback!
 
 ======================================================================
-2. Lab 4 exit survey
+4. Lab 4 exit survey
 Posted: Oct 29, 2026, 10:37 AM
 ----------------------------------------------------------------------
 The Lab 4 exit survey is now open:
@@ -35,7 +77,7 @@ Your answers are not graded, and names are removed after completion is checked.
 Thank you for your feedback!
 
 ======================================================================
-3. Important Reminder: AI Use and Academic Integrity
+5. Important Reminder: AI Use and Academic Integrity
 Posted: Oct 23, 2026, 3:15 PM
 ----------------------------------------------------------------------
 Please ensure that all graphs included in your reports are generated using code that you have written and understand, based on the data you collected during your experiments or simulations.
@@ -49,7 +91,7 @@ As stated in the course outline, under "Transparent Use": AI tools may be used t
 The goal is to help you develop your own skills and understanding. If you have questions or need support, please don't hesitate to reach out!
 
 ======================================================================
-4. Regrade Requests
+6. Regrade Requests
 Posted: Oct 15, 2026, 10:13 AM
 ----------------------------------------------------------------------
 Please note that all regrade requests must be submitted by email within 10 days of the grade release date. Each request must include a written, detailed justification explaining the reason for the regrade. All team members and the TA responsible for your section must be CC'd on the email.
@@ -57,13 +99,13 @@ Please note that all regrade requests must be submitted by email within 10 days 
 Regrade requests submitted after the 10-day deadline will not be accepted.
 
 ======================================================================
-5. Lab 3 Submission Reminder
+7. Lab 3 Submission Reminder
 Posted: Oct 13, 2026, 9:03 AM
 ----------------------------------------------------------------------
 Reminder: for Lab 3, use the ENME561_661_Report_Template_F2026 and include a team contribution statement in your report. Some teams forgot this for Lab 2.
 
 ======================================================================
-6. Lab 3 exit survey is open
+8. Lab 3 exit survey is open
 Posted: Oct 13, 2026, 8:49 AM
 ----------------------------------------------------------------------
 The Lab 3 exit survey is now open:
@@ -79,13 +121,13 @@ Your answers are not graded, and names are removed after completion is checked.
 Thank you for your feedback!
 
 ======================================================================
-7. The Lab 2 Exit Survey deadline has been extended until next Tuesday
+9. The Lab 2 Exit Survey deadline has been extended until next Tuesday
 Posted: Oct 2, 2026, 11:06 AM
 ----------------------------------------------------------------------
 For future labs, the Lab Exit Survey deadline will not be extended.
 
 ======================================================================
-8. Bring your printed Lab 2 design to the first Lab 3 session
+10. Bring your printed Lab 2 design to the first Lab 3 session
 Posted: Oct 2, 2026, 8:05 AM
 ----------------------------------------------------------------------
 Lab 3 starts Friday 2 October (M/F sections) and Tuesday 6 October (T/R sections).
@@ -95,7 +137,7 @@ Bring one printed copy of your Section 7 experiment design from Lab 2, with your
 You will review another group's design during that session. Without your printout, your group cannot take part.
 
 ======================================================================
-9. Lab 2 Exit Survey Now Open
+11. Lab 2 Exit Survey Now Open
 Posted: Sep 28, 2026, 5:04 PM
 ----------------------------------------------------------------------
 The Lab 2 exit survey is now open:
@@ -111,13 +153,13 @@ Your answers are not graded, and names are removed after completion is checked.
 Thank you for your feedback!
 
 ======================================================================
-10. Office hours
+12. Office hours
 Posted: Sep 8, 2026, 8:42 AM
 ----------------------------------------------------------------------
 Office hours are scheduled for Thursdays from 11:00 a.m. to 12:00 p.m. in my office, MEB 512.
 
 ======================================================================
-11. Take Advantage of the Makerspace Trainings While You Can
+13. Take Advantage of the Makerspace Trainings While You Can
 Posted: Sep 4, 2026, 2:23 PM
 ----------------------------------------------------------------------
 Hi everyone,
@@ -152,7 +194,7 @@ Thanks,
 Bisheban
 
 ======================================================================
-12. Access MATLAB
+14. Access MATLAB
 Posted: Sep 2, 2026, 6:16 PM
 ----------------------------------------------------------------------
 - Go to https://www.mathworks.com and click on "Get MATLAB" on the right side of the page.
@@ -162,7 +204,7 @@ Posted: Sep 2, 2026, 6:16 PM
   - Open MATLAB Online to use MATLAB in your web browser.
 
 ======================================================================
-13. Welcome to ENME 561/661
+15. Welcome to ENME 561/661
 Posted: Aug 27, 2026, 3:39 PM
 ----------------------------------------------------------------------
 Hello everyone,

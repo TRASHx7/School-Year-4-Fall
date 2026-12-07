@@ -1,9 +1,35 @@
 PHYS 365 - News Items
-Exported Dec 1, 2026
-Total items: 13
+Exported Dec 7, 2026
+Total items: 16
 
 ======================================================================
-1. Final Week of Labs
+1. Final Exam Room Assignments
+Posted: Dec 5, 2026, 1:57 PM
+----------------------------------------------------------------------
+If you look in your student portal then you will see both ENG 60 and ENA 201. I have added a new item to the gradebook that tells you which room you will write the final exam in. Both rooms will be nearly full, so please arrive at the correct room.
+
+======================================================================
+2. Updated final exam formula sheet
+Posted: Dec 2, 2026, 10:38 AM
+----------------------------------------------------------------------
+At the beginning of the semester I accidentally posted the final exam formula sheet from 2024, which had a couple of inconsistencies on it, including the Heisenberg uncertainty principle. I have updated the final exam formula sheet to be the one that you will get on this year's exam.
+
+======================================================================
+3. Lab Grade Adjustment for Even-Numbered Sections
+Posted: Dec 1, 2026, 6:16 PM
+----------------------------------------------------------------------
+Hi Everyone,
+
+Since this week's lab session has been made optional, students in the odd-numbered lab sections effectively have one optional lab.
+
+To ensure consistency across sections, I have decided to drop the lowest lab grade for students in the even-numbered lab sections. Accordingly, only their four highest lab grades will count toward their final grade.
+
+Thanks,
+
+Tim
+
+======================================================================
+4. Final Week of Labs
 Posted: Nov 30, 2026, 12:42 PM (Edited)
 ----------------------------------------------------------------------
 Hello Everyone,
@@ -25,7 +51,7 @@ Thank you,
 Tim
 
 ======================================================================
-2. Updated Course Schedule
+5. Updated Course Schedule
 Posted: Nov 3, 2026, 8:16 AM
 ----------------------------------------------------------------------
 The PHYS 365/369 instructor team has decided to cut out a few topics this year in order to stay on track with the course schedule. There were also a couple of errors that I fixed regarding which topics align with which textbook sections. The updated course schedule can be found in the Course Information folder.
@@ -33,13 +59,13 @@ The PHYS 365/369 instructor team has decided to cut out a few topics this year i
 Sean Stotyn
 
 ======================================================================
-3. Exam booklets - SAS
+6. Exam booklets - SAS
 Posted: Oct 27, 2026, 2:40 PM
 ----------------------------------------------------------------------
 If you wrote your exam in the Exam Centre with SAS then you will be able to retrieve your exam booklet from your instructor during lecture on Thursday October 29 or Tuesday November 3. After next Tuesday the remaining booklets that have not been picked up will be recycled.
 
 ======================================================================
-4. Assignments 5 and 6
+7. Assignments 5 and 6
 Posted: Oct 21, 2026, 4:21 PM
 ----------------------------------------------------------------------
 On Assignment 5 there was a question about the ratio of impedances and it has been causing a lot of problems for many of you. It is a rare example where if you use extra sig digs than Achieve is expecting (in this case 2) then your unrounded value will fall outside the 2% tolerance window. This cost many of you a lot of attempts so to fix this, I will take Assignment 5 as being out of one less question and cap the grades at 100%.
@@ -47,7 +73,7 @@ On Assignment 5 there was a question about the ratio of impedances and it has be
 On Assignment 6 there is a question about a clarinet and its 3rd normal mode. Please note the subtle language use here: normal modes refer to sequential harmonic frequencies, so the first, second, and third normal modes for a clarinet correspond to the 1st, 3rd, and 5th harmonics. On an exam we will not use the phrase "normal modes" but instead refer to harmonics to avoid this type of confusion.
 
 ======================================================================
-5. Midterm Room Information
+8. Midterm Room Information
 Posted: Oct 16, 2026, 1:30 PM
 ----------------------------------------------------------------------
 PHYS 365 L01 students will write the midterm in ICT 102
@@ -57,7 +83,7 @@ PHYS 365 L02 students will write the midterm in ENC 70
 The midterm will take place on Wednesday October 21 from 7:00-8:30 PM
 
 ======================================================================
-6. Midterm Details
+9. Midterm Details
 Posted: Oct 13, 2026, 8:58 AM
 ----------------------------------------------------------------------
 The midterm exam will cover material from Weeks 1-6 in the course schedule, which can be found under Content/Course Information. This includes all material up to and including resonant modes of air columns. The midterm in the previous years was a little later in the semester, so they include Doppler shift and beating frequencies, but these topics will not be covered on this year's midterm.
@@ -67,7 +93,7 @@ The exam will be 20 multiple choice questions with a range of difficulty levels 
 I have posted the exam cover page for you to review before arriving. I will be posting information about which room each student will be writing in later this week as an item in the D2L gradebook.
 
 ======================================================================
-7. Re: Change in Office Hours
+10. Re: Change in Office Hours
 Posted: Sep 28, 2026, 10:04 AM
 ----------------------------------------------------------------------
 Hi Everyone,
@@ -79,7 +105,7 @@ Thanks,
 Tim
 
 ======================================================================
-8. No Office Hours Friday, September 18th
+11. No Office Hours Friday, September 18th
 Posted: Sep 18, 2026, 12:09 PM
 ----------------------------------------------------------------------
 Hello PHYS 365,
@@ -91,7 +117,7 @@ Have a great weekend,
 Nolan
 
 ======================================================================
-9. Re: Lab group Assignments
+12. Re: Lab group Assignments
 Posted: Sep 17, 2026, 10:05 AM
 ----------------------------------------------------------------------
 Hi Everyone,
@@ -103,7 +129,7 @@ Thank you,
 Tim
 
 ======================================================================
-10. Reminder on Use of AI in this course
+13. Reminder on Use of AI in this course
 Posted: Sep 14, 2026, 7:00 AM
 ----------------------------------------------------------------------
 Hi Everyone,
@@ -126,7 +152,7 @@ Thanks,
 Tim
 
 ======================================================================
-11. Prelab Quiz – Extended Deadline
+14. Prelab Quiz – Extended Deadline
 Posted: Sep 13, 2026, 10:39 AM
 ----------------------------------------------------------------------
 Hi Everyone,
@@ -140,13 +166,13 @@ Thanks,
 Tim
 
 ======================================================================
-12. Pre-Lab Quiz 1 (Odd sections) now visible
+15. Pre-Lab Quiz 1 (Odd sections) now visible
 Posted: Sep 11, 2026, 10:21 AM
 ----------------------------------------------------------------------
 The pre-lab quiz for odd sections due this coming Monday at 8AM was mistakenly set to hidden, but I have now made it visible. Access it under Assessments>Quizzes. If you are in an even lab section, your PLQ1 will become visible on Monday at 5PM and be due the following Monday at 8AM.
 
 ======================================================================
-13. IMPORTANT: L02 lecture room change
+16. IMPORTANT: L02 lecture room change
 Posted: Sep 3, 2026, 2:22 PM
 ----------------------------------------------------------------------
 I have received confirmation from central scheduling that the PHYS 365 L02 lecture room has officially been changed and will now take place in ENE 239, effective today. If you know anyone who is on the waitlist and cannot yet see this notification as a result, please let them know of this change.
