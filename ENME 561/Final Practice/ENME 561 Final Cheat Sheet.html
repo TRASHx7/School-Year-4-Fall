@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>ENME 561 Final Cheat Sheet</title>
+<!-- Equations are written in LaTeX between $...$ (inline) or $$...$$ (display).
+     The script at the bottom turns them into MathML, then shrinks the font until
+     everything fits on one letter page. Print from Chrome at "Actual size". -->
+<style>
+  @page { size: letter portrait; margin: 0.18in; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body { font-family: "Arial Narrow", "Segoe UI", Arial, sans-serif; color: #000; }
+  .page { width: 8.14in; height: 10.62in; font-size: 6.2pt; line-height: 1.22;
+          column-count: 4; column-gap: 0.09in; column-rule: 0.4pt solid #aaa; column-fill: auto; }
+  .hdr { column-span: all; display: flex; justify-content: space-between; align-items: baseline;
+         border-bottom: 0.8pt solid #000; margin-bottom: 0.3em; padding-bottom: 0.15em; font-size: 1.08em; }
+  .hdr b { font-size: 1.2em; }
+  h2 { font-size: 1.06em; margin: 0.75em 0 0.35em; padding: 0.12em 0.35em; background: #222; color: #fff; break-after: avoid; letter-spacing: 0.02em; }
+  h2:first-of-type { margin-top: 0; }
+  h3 { font-size: 1em; margin: 0.5em 0 0.2em; border-bottom: 0.4pt solid #777; break-after: avoid; }
+  p, li { orphans: 1; widows: 1; }
+  p { margin: 0 0 0.4em; }
+  ul { margin: 0 0 0.4em; padding-left: 0.85em; list-style: none; }
+  li { margin: 0 0 0.16em; }
+  li::before { content: "•"; display: inline-block; width: 0.7em; margin-left: -0.7em; }
+  .box { border: 0.5pt solid #000; padding: 0.25em 0.4em; margin: 0.35em 0 0.45em; break-inside: avoid; }
+  table { border-collapse: collapse; width: 100%; margin: 0.3em 0 0.45em; break-inside: avoid; }
+  td, th { border: 0.4pt solid #888; padding: 0.05em 0.25em; text-align: left; vertical-align: middle; }
+  th { background: #e6e6e6; }
+  .mono { font-family: Consolas, "Courier New", monospace; font-size: 0.9em; line-height: 1.2; white-space: pre;
+          margin: 0.3em 0 0.45em; padding: 0.2em 0.35em; background: #f2f2f2; border: 0.4pt solid #aaa; break-inside: avoid; }
+  .note { color: #333; font-style: italic; }
+  /* typeset math */
+  math { font-family: "Cambria Math", "STIX Two Math", serif; font-size: 1.07em; }
+  math[display="block"] { margin: 0.1em 0 0.18em; }
+  msub > :nth-child(2), msup > :nth-child(2), msubsup > :nth-child(n+2),
+  munder > :nth-child(2), munderover > :nth-child(n+2), mover:not([accent]) > :nth-child(2) { font-size: 74%; }
+  mfrac > * { font-size: 80%; }
+  math[display="block"] mfrac > * { font-size: 96%; }
+  .rb { border-top: 0.07em solid #000; padding-top: 0.06em; padding-left: 0.04em; margin-left: -0.05em; }
+  mtext { font-family: "Arial Narrow", Arial, sans-serif; }
+</style>
+</head>
+<body>
+<div class="page">
+
+<div class="hdr"><span><b>ENME 561 Final — Reference Sheet</b></span><span>Op-amp circuits + Laplace table/theorems are on the provided exam sheet (not repeated here)</span></div>
+
+<!-- ================= SENSORS ================= -->
+<h2>1 · SENSORS &amp; ENCODERS</h2>
+<p><b>Sensor</b>: output responds to a change in a physical quantity. <b>Transducer</b>: converts the quantity into an equivalent <i>electrical</i> signal (V or I). Spring scale = sensor, <u>not</u> a transducer (output is a displacement).</p>
+<ul>
+<li><b>Range</b>: min → max measurable. <b>Resolution</b>: smallest detectable change.</li>
+<li><b>Sensitivity</b> $= \Delta\text{out}/\Delta\text{in}$ (e.g. 50 mV/°C). <b>Hysteresis</b> $= \max|y_{\uparrow}-y_{\downarrow}|$ at same input.</li>
+<li><b>Accuracy</b> (closeness to true): $\%\text{FS}=\frac{|\bar{x}-x_{\text{true}}|}{\text{FS}}\times 100$</li>
+<li><b>Precision</b> (repeatability): $s=\sqrt{\sum (x_i-\bar{x})^2/(n-1)}$. Bias → calibrate offset; scatter → average/filter. More display digits ≠ more accuracy.</li>
+</ul>
+<p><b>Position</b>: IR; ultrasonic $d=vt/2$ ($v\approx 343$ m/s); pot $V_{\text{out}}=V_s\theta/\theta_{\max}$ (friction, limited turns); optical encoder (unlimited turns, position, direction, speed).</p>
+<h3>Encoders</h3>
+<ul>
+<li><b>Incremental</b>: counts from start, resets on restart. <b>Absolute</b>: unique code per position, known at power-up.</li>
+<li><b>Quadrature</b>: A, B offset ¼ slot pitch (90° elec.); count every edge of A &amp; B. CW: A leads B; CCW: B leads A. Index = 1 pulse/rev.
+$$N=4n\ \text{counts/rev},\qquad \Delta\theta=\frac{360°}{4n}$$</li>
+<li>$T$ tracks: $N=2^{T}n$. One channel, rising edges only: $N=n$. <b>Absolute $k$-bit</b>: $\Delta\theta=\frac{360°}{2^{k}}$ (4-bit 22.5°, 8-bit 1.41°).</li>
+<li>Linear quadrature: $\Delta x=\frac{L}{4\cdot\text{bands}}$ (256 bands, 30 cm → 0.293 mm).</li>
+<li>Angle: $\theta=c\,\frac{360°}{N}=c\,\frac{2\pi}{N}$ rad (gain after HIL Read). QUBE: 512 lines → 2048 counts, 0.176°.</li>
+<li><b>Lead screw</b> (lead $p$): $\Delta x=\frac{p}{N_{\text{counts}}}$. Encoder on motor before $N_g\!:\!1$ gearbox: $\Delta x=\frac{p}{N_{\text{counts}}N_g}$ (finer). On output: gearbox doesn't help.</li>
+<li><b>Required lines</b> for res $r$°: $n\ge\frac{360}{4r}$ (±1° → $n\ge 90$).</li>
+<li><b>Sample period</b>: move ≤ 1 step per sample: $T_s\le\frac{r}{\omega_{\max}}$ (°/s), then ÷ safety factor (e.g. 5). 100 rpm = 600 °/s.</li>
+<li>Speed: $\omega_k=\frac{\theta_k-\theta_{k-1}}{h}$; 1-count error $=\frac{2\pi/N}{h}$ (2048, 1 ms → 3.07 rad/s) → spikes → LPF.</li>
+</ul>
+<p><b>Gray code</b>: one bit changes per step → no false reads when bits switch at slightly different times. Con: can't do arithmetic, must convert.<br>
+Bin→Gray: $g_{\text{MSB}}=b_{\text{MSB}},\ g_i=b_{i+1}\oplus b_i$. Gray→Bin: $b_{\text{MSB}}=g_{\text{MSB}},\ b_i=b_{i+1}\oplus g_i$.</p>
+<table><tr><th>#</th><td>0</td><td>1</td><td>2</td><td>3</td><td>4</td><td>5</td><td>6</td><td>7</td></tr>
+<tr><th>Gray</th><td>000</td><td>001</td><td>011</td><td>010</td><td>110</td><td>111</td><td>101</td><td>100</td></tr></table>
+
+<!-- ================= MODELLING ================= -->
+<h2>2 · MODELLING, TF, BLOCK DIAGRAMS</h2>
+<ul>
+<li>Model from physical laws (Newton, KVL/KCL), system ID (data), or both. <b>Linear</b>: superposition + homogeneity. <b>LTI</b>: constant coefficients.</li>
+<li><b>TF</b> $G(s)=\frac{Y(s)}{U(s)}$, zero ICs. Order = highest power of $s$ in denominator. Poles = denominator roots (stable if all $\text{Re}\lt 0$); zeros = numerator roots; DC gain $=G(0)$.</li>
+<li>Series $G_1G_2$; parallel $G_1\pm G_2$; <b>neg. FB</b> $\frac{G}{1+GH}$; pos. FB $\frac{G}{1-GH}$. Open loop $=GH$.</li>
+<li><b>Disturbance $W$ at plant input + feed-forward $G_f$</b> (subtracted at 1st sum):
+$$Y=\frac{G_cG_p}{1+G_cG_pH}U+\frac{G_p(1-G_cG_f)}{1+G_cG_pH}W$$
+→ <b>$G_f=\frac{1}{G_c}$</b> cancels $W$. FF needs measurable $W$ + accurate model; FB handles unmeasured $W$.</li>
+<li>Unity FB: $E=\frac{R}{1+G}$. Step $e_{ss}=\frac{1}{1+K_p}$, $K_p=G(0)$. Ramp $e_{ss}=\frac{1}{K_v}$, $K_v=\lim_{s\to 0}sG$. Type 1 (pole at 0) → step $e_{ss}=0$.</li>
+<li><b>1st order</b> $\frac{K}{\tau s+1}$, step $A$: $y=KA\left(1-e^{-t/\tau}\right)$. 63.2% at $\tau$, 86.5% $2\tau$, 95.0% $3\tau$, 98.2% $4\tau$; $t_{s,2\%}\approx 4\tau$; pole $-\frac{1}{\tau}$; BW $=\frac{1}{\tau}$ rad/s; $e^{-1}=0.368$.</li>
+<li>Partial fractions: $r_i=\left[(s-p_i)F(s)\right]_{s=p_i}$</li>
+<li><b>Cruise control</b>: $m\dot{v}+bv=u$ → $\frac{V}{U}=\frac{1}{ms+b}$, $\tau=\frac{m}{b}$, $v_{ss}=\frac{u}{b}$. P-control $u=K_p(r-v)$: $T=\frac{K_p}{ms+b+K_p}$, $v_{ss}=\frac{K_p r}{b+K_p}$, $\tau_{cl}=\frac{m}{b+K_p}$. ↑$K_p$: less error, faster; limited by saturation/noise.</li>
+</ul>
+
+<!-- ================= DC MOTOR ================= -->
+<h2>3 · DC MOTOR (QUBE-Servo 2)</h2>
+$$v=R_mi+L_m\frac{di}{dt}+k_m\omega,\qquad \tau_m=k_ti,\qquad J_{eq}\dot{\omega}=k_ti$$
+<div class="box">$L_m\approx 0$:
+$$\frac{\Omega}{V}=\frac{K}{\tau s+1},\quad K=\frac{1}{k_m},\quad \tau=\frac{R_mJ_{eq}}{k_tk_m},\quad \frac{\Theta}{V}=\frac{K}{s(\tau s+1)}$$
+With $L_m$ (2nd order):
+$$\frac{\Omega}{V}=\frac{k_t}{L_mJ_{eq}s^2+R_mJ_{eq}s+k_tk_m}$$
+$\tau_e=\frac{L_m}{R_m}=0.14$ ms $\ll\tau\approx 0.1$ s → neglect $L_m$.</div>
+<p>Block diagram: $V$ → Σ → $\frac{1}{L_ms+R_m}$ → $k_t$ → $\frac{1}{J_{eq}s}$ → $\omega$ → $\frac{1}{s}$ → $\theta$; back-EMF $k_m$ fed back (−) from $\omega$.</p>
+<p><b>$J_{eq}=J_m+J_h+\frac{1}{2}m_dr_d^2$</b>. Disc $\frac{1}{2}mr^2$; ring $mr^2$; rod centre $\frac{mL^2}{12}$, end $\frac{mL^2}{3}$; sphere $\frac{2}{5}mr^2$; parallel axis $J=J_c+md^2$.</p>
+<table>
+<tr><th>$R_m$</th><td>8.4 Ω</td><th>$k_t=k_m$</th><td>0.042 N·m/A = V·s/rad</td></tr>
+<tr><th>$J_m$</th><td>4.0e-6</td><th>$J_h$</th><td>0.6e-6 kg·m²</td></tr>
+<tr><th>$m_d,\ r_d$</th><td>0.053 kg, 0.0248 m</td><th>$L_m$</th><td>1.16 mH</td></tr>
+<tr><th>$J_{eq}$</th><td>2.09e-5 kg·m²</td><th>model</th><td>$K\approx 23.8$ rad/(V·s), $\tau\approx 0.10$ s</td></tr>
+<tr><th>Amp</th><td>±10 V</td><th>Encoder</th><td>2048 counts/rev</td></tr>
+</table>
+<p><b>Identification</b>: stall test ($\omega=0$): $R_m=\frac{V}{I_{\text{stall}}}$ (short, ≤ 5 V, both signs, stall-detect block). Free-running steady state: $k_m=\frac{V-R_mI}{\omega}$. Step test: $K=\frac{\omega_{ss}}{V}$, $\tau$ = time to 63.2% of $\omega_{ss}$.</p>
+
+<!-- ================= MECH / FRICTION / NONLIN ================= -->
+<h2>4 · MECH. ELEMENTS, FRICTION, NONLINEARITY</h2>
+<table>
+<tr><th></th><th>Inertia</th><th>Spring</th><th>Damper</th></tr>
+<tr><th>Trans.</th><td>$F=m\ddot{x}$</td><td>$F=k(x_1-x_2)$</td><td>$F=b(\dot{x}_1-\dot{x}_2)$</td></tr>
+<tr><th>Rot.</th><td>$T=J\ddot{\theta}$</td><td>$T=k(\theta_1-\theta_2)$</td><td>$T=b(\dot{\theta}_1-\dot{\theta}_2)$</td></tr>
+</table>
+<ul>
+<li>Inertia stores KE, spring stores PE (compliance $C=\frac{1}{k}$), damper dissipates.</li>
+<li>$m\ddot{x}+b\dot{x}+kx=F$ ⇒
+$$\frac{X}{F}=\frac{1}{ms^2+bs+k},\quad \omega_n=\sqrt{k/m},\quad \zeta=\frac{b}{2\sqrt{km}}$$
+static gain $\frac{1}{k}$; same with $J$ for rotation. Measure $x$ from static equilibrium ($k\delta=mg$) to drop gravity.</li>
+<li>Free rotor $J\dot{\omega}+b\omega=0$ → $\omega=\omega_0e^{-bt/J}$, $\tau=\frac{J}{b}$.</li>
+<li><b>Gears</b> $N=\frac{N_{\text{out}}}{N_{\text{in}}}$: $\theta_{\text{out}}=\frac{\theta_{\text{in}}}{N}$, $T_{\text{out}}=N\,T_{\text{in}}$; load $J,b,k$ reflected to motor ÷ $N^2$.</li>
+</ul>
+<p><b>Friction</b>: viscous $T=B\omega$ (linear); <b>Coulomb</b> $T=F_c\operatorname{sgn}(\omega)$ (jump at 0); stiction = breakaway torque to start; fluid ∝ $v^2$. Model: $T_f=B\omega+F_c\operatorname{sgn}(\omega)$.</p>
+<div class="box"><b>Lab 3 (voltage form)</b>, steady state:
+$$V_m=(k_m+B_v)\,\omega+V_c\operatorname{sgn}(\omega)$$
+Fit $V$ vs $\omega$: <b>slope $=k_m+B_v$</b> (V·s/rad), <b>intercept $=V_c$</b> (V). Back-EMF acts like viscous damping → fit gives only the sum: $B_v=\text{slope}-k_m$.<br>
+To torque: $B=\frac{B_vk_t}{R_m}$, $F_c=\frac{V_ck_t}{R_m}$. Symmetric Simulink block → $V_c=\max(V_{c+},|V_{c-}|)$ = largest $V$ that keeps the disc at rest (~0.19 V).</div>
+<p><b>Nonlinearities</b>: <b>saturation</b> (clipped, amp ±10 V), <b>dead zone</b> (no output for small input; Coulomb friction looks like this), <b>backlash</b> (gear play, hysteresis loop), quantization (encoder steps). With P/PV control the motor stops when $|k_pe|\lt V_c$ → <b>$e_{ss}$ band $=\pm\frac{V_c}{k_p}$</b>. Integral removes it but saturation → wind-up. Large steps saturate → 2nd-order formulas invalid.</p>
+<p><b>Linearize</b>: $f(x)\approx f(x_0)+f'(x_0)(x-x_0)$. $\sin\theta$ about 0 ≈ $\theta$; about $\frac{\pi}{6}$: $0.5+0.866\left(\theta-\frac{\pi}{6}\right)$; pendulum $mgL\sin\theta$ → stiffness $mgL\cos\theta_0$. Equilibrium first, then small $\delta x$.</p>
+
+<!-- ================= CONTROL ================= -->
+<h2>5 · FEEDBACK CONTROL</h2>
+<ul>
+<li>On-off: $u=U_1$ if $e\gt 0$, else $U_2$. P: $K_p$. I: $\frac{K_i}{s}$. PD: $K_p(1+T_ds)$.</li>
+<li><b>Ideal PID</b> $K_p\left(1+\frac{1}{T_is}+T_ds\right)$ ⇔ parallel $K_p+\frac{K_i}{s}+K_ds$ with <b>$K_i=\frac{K_p}{T_i}$, $K_d=K_pT_d$</b>.</li>
+<li>Filtered D: $K_pT_ds\cdot\frac{\omega_f}{s+\omega_f}$; HF gain $=K_d\omega_f$ (finite → limits noise).</li>
+<li><b>Derivative kick</b>: step in $r$ → D spike; fix: D on measurement (PV). D amplifies noise → filter. <b>Wind-up</b>: integrator grows while saturated → overshoot; fix: clamp / conditional integration / back-calculation.</li>
+</ul>
+<table>
+<tr><th>↑ gain</th><th>$t_r$</th><th>OS</th><th>$t_s$</th><th>$e_{ss}$</th></tr>
+<tr><td>$K_p$</td><td>↓</td><td>↑</td><td>small Δ</td><td>↓</td></tr>
+<tr><td>$K_i$</td><td>↓</td><td>↑</td><td>↑</td><td>eliminated</td></tr>
+<tr><td>$K_d$</td><td>small Δ</td><td>↓</td><td>↓</td><td>no effect</td></tr>
+</table>
+<div class="box"><b>2nd order</b>, poles $-\zeta\omega_n\pm j\omega_d$:
+$$G=\frac{\omega_n^2}{s^2+2\zeta\omega_ns+\omega_n^2},\qquad \omega_d=\omega_n\sqrt{1-\zeta^2}$$
+$$\text{PO}=100\,e^{-\zeta\pi/\sqrt{1-\zeta^2}},\qquad \zeta=\frac{-\ln(\text{PO}/100)}{\sqrt{\pi^2+\ln^2(\text{PO}/100)}}$$
+$$t_p=\frac{\pi}{\omega_d},\qquad t_{s,2\%}\approx\frac{4}{\zeta\omega_n},\qquad t_r\approx\frac{1.8}{\omega_n}$$
+$\zeta\lt 1$ under, $=1$ critical, $\gt 1$ over, $0$ undamped.<br>
+$\zeta$: 0.3→37%, 0.5→16.3%, 0.6→9.5%, 0.7→4.6%, 0.76→2.5%, 0.8→1.5%, 1→0%</div>
+<p><b>QUBE plant</b> $G=\frac{K}{s(\tau s+1)}$. P control ($C=k_p$, i.e. $k_d=0$ below): $\omega_n=\sqrt{Kk_p/\tau}$, $\zeta=\frac{1}{2\tau\omega_n}$.<br>
+<b>PV</b> $u=k_p(r-\theta)-k_d\dot{\theta}$:
+$$T=\frac{Kk_p/\tau}{s^2+\frac{1+Kk_d}{\tau}s+\frac{Kk_p}{\tau}}$$
+$$k_p=\frac{\omega_n^2\tau}{K},\qquad k_d=\frac{2\zeta\omega_n\tau-1}{K}$$
+No zero (unlike PD) → no kick; at a step edge $u=k_p\Delta r$ (check vs ±10 V).</p>
+<p><b>Stability</b>: 2nd-order char. poly stable iff all coefficients $\gt 0$. Cubic $s^3+a_2s^2+a_1s+a_0$: all $a\gt 0$ <b>and $a_2a_1\gt a_0$</b>. E.g. $\frac{1}{(s+1)^3}$ with $K_p$: $3\cdot 3\gt 1+K_p$ → $K_p\lt 8$. Measured ≠ predicted: friction, saturation, unmodelled $L_m$/delay, quantization, parameter error.</p>
+
+<!-- ================= OP AMPS ================= -->
+<h2>6 · OP-AMPS (beyond provided sheet)</h2>
+<ul>
+<li><b>Ideal + neg. FB</b>: $A\to\infty$ ⇒ <b>$V_+=V_-$</b> (virtual short); $R_{\text{in}}\to\infty$ ⇒ <b>$i_+=i_-=0$</b>; $R_{\text{out}}=0$ ⇒ $V_o$ independent of load.</li>
+<li>Open loop: $V_o=A(V_+-V_-)$ clipped at $\pm V_{\text{sat}}$ → comparator; saturates for $|V_d|\gt\frac{V_{\text{sat}}}{A}$ (10/2e5 = 50 µV).</li>
+<li>741: 2 = −in, 3 = +in, 4 = V−, 7 = V+, 6 = out, 1/5 offset null, 8 NC.</li>
+<li><b>Method</b>: KCL at $V_-$; $Z_C=\frac{1}{Cs}$, $i_C=C\frac{dv}{dt}$.</li>
+<li><b>Inverting summer</b>:
+$$V_o=-R_f\left(\frac{V_1}{R_1}+\frac{V_2}{R_2}+\frac{V_3}{R_3}\right)$$
+(0.25, 1, 0.1 MΩ, $R_f$ = 1 MΩ → $-(4V_1+V_2+10V_3)$)</li>
+<li><b>General difference amp</b> ($V_2$–$R_1$→(−), $R_f$ FB; $V_1$–$R_3$→(+), $R_4$ to gnd):
+$$V_o=V_1\frac{R_4}{R_3+R_4}\left(1+\frac{R_f}{R_1}\right)-V_2\frac{R_f}{R_1}$$
+$y=\frac{2V_1-V_2}{3}$: $\frac{R_f}{R_1}=\frac{1}{3}$, $R_3=R_4$ (30k, 10k, 10k, 10k).</li>
+<li><b>3-op-amp instrumentation amp</b> ($R_1$ FB of buffers, $R_2$ gain resistor between, $R_3/R_4$ diff stage):
+$$|V_{\text{out}}|=\frac{R_4}{R_3}\left(1+\frac{2R_1}{R_2}\right)(V_2-V_1)$$
+Sign: (+)-side input minus (−)-side. $V_1=V_2$ → 0: rejects common mode. High $Z_{\text{in}}$, one $R$ sets gain, high CMRR → bridges, small signals.</li>
+<li><b>Sensor scaling</b> $V_o=mV_{\text{in}}+b$, $m=\frac{\Delta V_o}{\Delta V_{\text{in}}}$. 0–0.5 V → 0.5–4.5 V: $m=8$, $b=0.5$. Inverting summer ($V_{\text{in}}$, $V_{\text{ref}}$) then unity inverter: $\frac{R_f}{R_{\text{in}}}=8$, $\frac{R_fV_{\text{ref}}}{R_r}=0.5$ (80k, 10k, 800k with +5 V ref).</li>
+<li><b>Active inverting LPF</b> ($R_i$ in; $R_f\parallel C$ FB):
+$$\frac{V_o}{V_i}=-\frac{R_f/R_i}{R_fCs+1},\qquad \omega_c=\frac{1}{R_fC}$$
+DC gain $\frac{R_f}{R_i}$. ODE $C\dot{v}_o+\frac{v_o}{R_f}=-\frac{v_i}{R_i}$ → inverse: $v_i=-R_i\left(C\dot{v}_o+\frac{v_o}{R_f}\right)$.</li>
+<li><b>Active HPF</b> ($R$+$C$ in series at input, $R_f$ FB): $\frac{V_o}{V_i}=-\frac{R_fCs}{RCs+1}$, HF gain $-\frac{R_f}{R}$, $\omega_c=\frac{1}{RC}$.</li>
+<li>Real vs ideal: resistor tolerance, offset/bias currents, finite $A$ &amp; GBW, slew rate, saturation below rails, loading.</li>
+</ul>
+
+<!-- ================= FILTERS ================= -->
+<h2>7 · FILTERS &amp; FREQUENCY RESPONSE</h2>
+<ul>
+<li><b>Passive</b>: R, C, L, no power, gain ≤ 1, loads. <b>Active</b>: op-amp + R, C; needs power; gain, buffered (high $Z_{\text{in}}$, low $Z_{\text{out}}$) → stages cascade cleanly, no inductors.</li>
+<li><b>Cutoff = half power</b>: $|H|=\frac{1}{\sqrt{2}}=0.707$ → −3 dB (amplitude ↓ 29.3%); power ∝ amplitude².</li>
+<li>$\text{dB}=20\log_{10}|H|$: 0.707→−3, 0.5→−6, 0.1→−20, 0.01→−40, 2→+6, 10→+20.</li>
+</ul>
+<div class="box"><b>RC LPF</b> (R series, C to gnd), −20 dB/dec, −45° at $\omega_c$:
+$$H=\frac{1}{\tau s+1},\quad \tau=RC,\quad \omega_c=\frac{1}{RC},\quad f_c=\frac{1}{2\pi RC}$$
+$$|H|=\frac{1}{\sqrt{1+(\omega/\omega_c)^2}},\qquad \phi=-\tan^{-1}\frac{\omega}{\omega_c}$$
+<b>RC HPF</b> (C series, R to gnd):
+$$H=\frac{\tau s}{\tau s+1},\quad |H|=\frac{\omega/\omega_c}{\sqrt{1+(\omega/\omega_c)^2}},\quad \phi=90°-\tan^{-1}\frac{\omega}{\omega_c}$$
+Band-pass $\frac{K\tau_1s}{(\tau_1s+1)(\tau_2s+1)}$. Notch $\frac{s^2+\omega_0^2}{s^2+(\omega_0/Q)s+\omega_0^2}$. Time lag $\Delta t=\frac{|\phi|}{\omega}$.<br>
+Ex: $f_c$ = 100 Hz at 500 Hz → $|H|=\frac{1}{\sqrt{26}}=0.196$ (−14.1 dB), $\phi=-78.7°$, $\Delta t$ = 0.44 ms.</div>
+<ul>
+<li><b>Sinusoidal steady state</b>: $u=A\sin(\omega t+\theta)$ →
+$$y=A\,|G(j\omega)|\sin\left(\omega t+\theta+\angle G(j\omega)\right)$$
+$|G|=\frac{|\text{num}|}{|\text{den}|}$, $\angle G=\angle\text{num}-\angle\text{den}$; inverting amp adds ±180°.</li>
+<li>Cascading passive stages: 2nd loads 1st → TF ≠ product. Fix: buffer between, or $Z_2\gg Z_1$.</li>
+<li><b>$n$-th order Butterworth</b>, −20$n$ dB/dec; min $n$ for attenuation $a$:
+$$|H|=\frac{1}{\sqrt{1+(\omega/\omega_c)^{2n}}},\qquad n\ge\frac{\log(1/a^2-1)}{2\log(\omega/\omega_c)}$$</li>
+<li>Butterworth: maximally flat passband. Chebyshev: ripple, fastest roll-off. Bessel: linear phase / constant delay, little overshoot, slow roll-off.</li>
+<li><b>Bandwidth</b>: frequencies reproduced with ≤ 3 dB attenuation.</li>
+</ul>
+
+<!-- ================= SIGNALS ================= -->
+<h2>8 · SIGNALS, SINE WAVES, FOURIER</h2>
+<ul>
+<li>$A\sin(\omega t+\phi)$: $\omega=2\pi f$ rad/s, $f=\frac{1}{T}$ Hz, $\phi$ phase (+ leads). Peak-peak $2A$.</li>
+<li>$a\sin\omega t+b\cos\omega t=C\sin(\omega t+\phi)$, $C=\sqrt{a^2+b^2}$, $\phi=\operatorname{atan2}(b,a)$.</li>
+<li>Phase → time: $\Delta t=\frac{\Delta\phi}{\omega}$ (rad). <b>Beats</b>: $f_b=|f_1-f_2|$, $T_b=\frac{1}{f_b}$.</li>
+<li>Sum of sines: fundamental = GCD of frequencies; period = LCM of periods ($\sin 10t+0.5\sin 100t$ → $T=\frac{2\pi}{10}=0.628$ s).</li>
+<li><b>RMS</b>: sine $\frac{A}{\sqrt{2}}$; $y_{\text{rms}}=\sqrt{\text{DC}^2+\sum A_k^2/2}$.</li>
+</ul>
+<div class="box"><b>Fourier series</b>, $\omega_0=\frac{2\pi}{T}$:
+$$f(t)=\frac{A_0}{2}+\sum_{n=1}^{\infty}\left[A_n\cos n\omega_0t+B_n\sin n\omega_0t\right]$$
+$$A_n=\frac{2}{T}\int_T f\cos(n\omega_0t)\,dt,\qquad B_n=\frac{2}{T}\int_T f\sin(n\omega_0t)\,dt$$
+$\frac{A_0}{2}$ = mean; amplitude $C_n=\sqrt{A_n^2+B_n^2}$. Even → $B_n=0$; odd → $A_n=0$; half-wave symmetric → odd $n$ only.<br>
+<b>Square ±A (odd)</b>: $B_n=\frac{4A}{n\pi}$, $n$ odd:
+$$\frac{4A}{\pi}\left[\sin\omega_0t+\frac{1}{3}\sin 3\omega_0t+\frac{1}{5}\sin 5\omega_0t+\cdots\right]$$
+Triangle ±A (even): $\frac{8A}{\pi^2}\sum_{n\ \text{odd}}\frac{\cos n\omega_0t}{n^2}$. Sawtooth: $B_n=\frac{2A(-1)^{n+1}}{n\pi}$.</div>
+<ul>
+<li><b>Gibbs</b>: ≈ 9% overshoot at jumps with finite terms, never vanishes. Square references contain high harmonics → excite fast dynamics, saturate actuator.</li>
+<li>Single-sided amplitude spectrum: line at each $f$ (Hz), height = amplitude; DC at 0.</li>
+<li><b>FFT</b>: resolution $\Delta f=\frac{1}{T_{\text{rec}}}=\frac{f_s}{N}$; highest frequency $\frac{f_s}{2}$.</li>
+</ul>
+
+<!-- ================= SAMPLING / ADC ================= -->
+<h2>9 · MEASUREMENT CHAIN, SAMPLING, ADC</h2>
+<p>Measurand → sensor/transducer → <b>signal conditioning</b> (amplify, filter, linearize) → ADC/DAQ (sample + quantize) → computer. Mechatronic loop: µP → DAC → power amp → actuator → mechanism → sensor → conditioning → ADC → µP.</p>
+<ul>
+<li><b>Nyquist</b>: $f_s\gt 2f_{\max}$. Max reproducible $f=\frac{f_s}{2}$ ($T_s$ = 0.02 s → 25 Hz).</li>
+<li><b>Alias</b>: $f_a=|f-k\,f_s|$, $k$ = nearest integer (result in $0\ldots\frac{f_s}{2}$). 40 Hz @ 50 Hz → 10 Hz; @ 100 Hz: 70→30, 130→30, 240→40. 10 cycles in 12 samples: $f_s=1.2f$, $f_a=0.2f$. Aliasing <i>creates</i> a frequency that doesn't exist.</li>
+<li><b>Anti-alias</b>: analog LPF <i>before</i> ADC, $\omega_c\lt\frac{\omega_s}{2}$ (can't fix after sampling). 1st-order gain at $f$: $\frac{1}{\sqrt{1+(f/f_c)^2}}$; for gain $a$: $f_c=\frac{f}{\sqrt{1/a^2-1}}$.</li>
+<li><b>$N$ bits</b> → $2^N$ levels; error ±½ LSB (round) or 1 LSB (truncate). Code $=\left\lfloor\frac{V}{\text{LSB}}\right\rfloor$.
+$$\text{LSB}=\frac{V_{\max}-V_{\min}}{2^N},\qquad N\ge\log_2\frac{\text{range}}{\text{res}}\ \text{(round up)}$$
+0–5 V, 100 µV → $2^N\ge 50\,000$ → 16 bits. 10-bit 5 V: 4.88 mV; 12-bit 3.3 V: 0.806 mV. ADCs 8–24 bits, DACs 8–16.</li>
+<li>Use full range: amplifier gain = ADC range / sensor span.</li>
+</ul>
+<div class="box"><b>SAR ADC</b> (binary search): S/H holds input; set MSB = 1 (midpoint guess); internal DAC $V_D=V_{\text{ref}}\frac{\text{code}}{2^N}$; comparator: $V_{\text{in}}\ge V_D$ keep 1, else 0; next bit → <b>$N$ comparisons</b>, $t_{\text{conv}}=N\,T_{\text{clk}}$. S/H needed: input must not change during the $N$ steps. Cheap, ≤ ~18 bits, ≤ ~10 MS/s, in most µCs. Flash: fastest, low res. Σ-Δ: oversample + average, ≤ 24 bits, slow.<br>
+1.37 V, 4-bit, 5 V: 1000 (2.5)✗ 0100 (1.25)✓ 0110 (1.875)✗ 0101 (1.5625)✗ → 0100 = 1.25 V.<br>
+3.30 V: 1000 (2.5)✓ 1100 (3.75)✗ 1010 (3.125)✓ 1011 (3.4375)✗ → 1010 = 3.125 V (err 0.175 V).</div>
+
+<!-- ================= DAC ================= -->
+<h2>10 · D/A CONVERTERS</h2>
+<p><b>Binary-weighted</b> (inverting summer): $R_{\text{MSB}}=R_f$, then $2R_f$, $4R_f$, …, <b>$R_{\text{LSB}}=2^{N-1}R_f$</b>.
+$$V_{\text{out}}=-V_{\text{ref}}\frac{\sum b_i2^i}{2^{N-1}}=-V_{\text{ref}}\frac{\text{code}}{2^{N-1}}$$
+4-bit, 5 V: LSB 0.625 V, 1111 → −9.375 V (may exceed $V_{\text{sat}}$ → wrong codes). 8-bit, 5 V: LSB 39.1 mV, FS 9.96 V.<br>
+Cons: resistor spread $2^{N-1}\!:\!1$ (128:1 at 8 bits); MSB tolerance $\lt\frac{1}{2^N}$ (0.39% at 8 bits); hard to make precise.</p>
+<p><b>R-2R ladder</b>: only R and 2R; each 2R leg switched to ground (0) or virtual ground (1) → leg currents fixed regardless of code; $R_{eq}$ seen by $V_{\text{ref}}$ = R. $I=\frac{V_{\text{ref}}}{R}$; legs MSB→LSB: $\frac{I}{2},\frac{I}{4},\frac{I}{8},\frac{I}{16}$.
+$$V_{\text{out}}=-\frac{R_f}{R}\,V_{\text{ref}}\,\frac{\text{code}}{2^N}$$
+$R_f=R$, 5 V, 4-bit: LSB 0.3125 V; 1101 → −4.0625 V; 0110 → −1.875 V. Pros: two values, easy matching/trim, many bits, constant load on $V_{\text{ref}}$.</p>
+<ul>
+<li>DAC output is a staircase (zero-order hold); smooth with LPF or the plant's own low-pass dynamics (motor $\tau$).</li>
+<li>Bipolar 12-bit −10…+10 V: $\text{LSB}=\frac{20}{4096}=4.88$ mV; $\text{code}=\text{round}\left(\frac{V+10}{\text{LSB}}\right)$.</li>
+</ul>
+
+<!-- ================= NUMERICAL ================= -->
+<h2>11 · NUMERICAL METHODS &amp; PSEUDOCODE</h2>
+<ul>
+<li><b>Forward Euler</b>:
+$$x_{k+1}=x_k+h\,f(t_k,x_k)$$
+$\tau\dot{x}+x=Ku$: $x_{k+1}=x_k+\frac{h}{\tau}(Ku_k-x_k)$. Stable iff <b>$h\lt 2\tau$</b> (no oscillation if $h\lt\tau$). Error $O(h)$: smaller $h$, or Heun / RK4 / backward Euler.</li>
+<li>2nd order, $x_1=x$, $x_2=\dot{x}$: $x_1\leftarrow x_1+h\,x_2$; $x_2\leftarrow x_2+h\frac{F-bx_2-kx_1}{m}$.</li>
+<li>Derivative: backward $\frac{x_k-x_{k-1}}{h}$; central $\frac{x_{k+1}-x_{k-1}}{2h}$.</li>
+<li>Discrete LPF $\frac{\omega_f}{s+\omega_f}$ (Euler): $y_k=y_{k-1}+h\omega_f(u_{k-1}-y_{k-1})$, $f_c=\frac{\omega_f}{2\pi}$. Smoother but adds lag.</li>
+</ul>
+<div class="mono">h=0.01; N=round(10/h); t(1)=0; w(1)=0
+for k=1..N
+  if t(k)>=1 then v(k)=5 else v(k)=0
+  w(k+1)=w(k)+h*(K*v(k)-w(k))/tau
+  t(k+1)=t(k)+h
+end; plot(t,w), plot(t,v)
+
+% freq response w/o bode, G=50/(s+50)
+for k=1..length(w)
+  G=50/(1j*w(k)+50)
+  mag(k)=20*log10(abs(G))
+  ph(k)=angle(G)*180/pi
+end</div>
+
+<!-- ================= LABS / DESIGN ================= -->
+<h2>12 · LABS &amp; DESIGN QUESTIONS</h2>
+<ul>
+<li><b>Lab 6 detent knob</b> ($N$ detents, window $w$): $d=\frac{360°}{N}$, $\theta_s=\text{round}\left(\frac{\theta}{d}\right)d$, $e=\theta_s-\theta$ (rad); if $|e|\le\frac{w}{2}$: $u=k_pe-k_d\hat{\omega}$ ($\hat{\omega}$ = filtered speed), else $u=0$; saturate ±10 V; write to AO. Counts → ° ×360/2048. D on measured angle: no kick when the setpoint jumps. Ergonomics: torque feel, detent spacing, no chatter, knob size/grip; safety: voltage limit, stall detection, e-stop.</li>
+<li><b>Lab 5</b>: $y=\sin 10t+0.5\sin 100t$ (100 rad/s = noise) → LPF $\omega_c\approx 20$ rad/s; HPF removes 10 rad/s. SNR improves by ratio of $|H|$ at 10 vs 100.</li>
+<li><b>Lab 4</b>: $k_p$ = 2.5 V/rad, $k_d$ = 0.05 V·s/rad; ↑$k_p$ faster, more OS; ↑$k_d$ less OS, more noise. Square reference ±0.5 rad.</li>
+<li><b>Lab 2</b>: encoder speed spikes = quantization differentiated → add LPF.</li>
+<li><b>Appliance design</b> (robot vacuum): sensors — bump, IR cliff, wheel encoders, LiDAR/ultrasonic, battery; actuators — wheel, brush &amp; suction motors; µP — fusion, path planning, PWM, docking. Fridge: thermistor, door switch → compressor, fan, defrost; on-off with hysteresis.</li>
+<li><b>Ergonomics</b>: screen at eye level, neutral wrist/reach, adjustable height, no glare, grouped labelled controls, reachable e-stop; negatives: awkward reach, repetition, glare.</li>
+<li><b>Answer format</b>: formula → givens → rearrange → substitute → answer with units; state assumptions (ideal op-amp, $L_m\approx 0$, zero ICs).</li>
+</ul>
+
+</div>
+
+<script>
+/* Minimal LaTeX -> MathML converter (covers the commands used on this sheet). */
+(function () {
+  const GL = {alpha:'α',beta:'β',gamma:'γ',delta:'δ',epsilon:'ε',zeta:'ζ',eta:'η',theta:'θ',lambda:'λ',mu:'μ',
+              pi:'π',rho:'ρ',sigma:'σ',tau:'τ',phi:'φ',varphi:'φ',omega:'ω',ell:'ℓ',partial:'∂'};
+  const GU = {Gamma:'Γ',Delta:'Δ',Theta:'Θ',Lambda:'Λ',Sigma:'Σ',Phi:'Φ',Omega:'Ω',infty:'∞'};
+  const OP = {cdot:'·',times:'×',pm:'±',mp:'∓',le:'≤',leq:'≤',ge:'≥',geq:'≥',ne:'≠',neq:'≠',approx:'≈',
+              to:'→',rightarrow:'→',leftarrow:'←',Rightarrow:'⇒',iff:'⇔',ll:'≪',gg:'≫',oplus:'⊕',parallel:'∥',propto:'∝',
+              equiv:'≡',lt:'<',gt:'>',angle:'∠',uparrow:'↑',downarrow:'↓',cdots:'⋯',ldots:'…',sum:'∑',int:'∫',
+              lfloor:'⌊',rfloor:'⌋',lceil:'⌈',rceil:'⌉',vert:'|'};
+  const FN = new Set(['sin','cos','tan','ln','log','exp','max','min','lim','sgn','atan2']);
+  const ACC = {dot:'˙',ddot:'¨',bar:'¯',hat:'ˆ',tilde:'˜',vec:'→'};
+  const esc = t => t.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+  const mo = (c, a) => '<mo' + (a || '') + '>' + esc(c) + '</mo>';
+  const tight = ' lspace="0" rspace="0"';
+
+  function conv(s, display) {
+    let i = 0, isFn = false;
+    const ws = () => { while (i < s.length && s[i] === ' ') i++; };
+    const raw = () => { ws(); if (s[i] !== '{') return s[i++];
+      let d = 0, st = ++i; while (i < s.length) { if (s[i] === '{') d++; else if (s[i] === '}') { if (!d) break; d--; } i++; }
+      const r = s.slice(st, i); i++; return r; };
+    const arg = () => { ws(); if (s[i] === '{') { i++; const r = seq(); i++; return '<mrow>' + r + '</mrow>'; }
+      return atom() || '<mrow></mrow>'; };
+    const delim = () => { ws(); let d;
+      if (s[i] === '\\') { i++; const m = /^[a-zA-Z]+/.exec(s.slice(i));
+        if (m) { i += m[0].length; d = OP[m[0]] || ''; } else { d = s[i++]; if (d === '|') d = '‖'; } }
+      else d = s[i++];
+      return d === '.' || !d ? '' : mo(d, ' stretchy="true" symmetric="true"' + tight); };
+
+    function cmd(m) {
+      if (m === 'frac' || m === 'dfrac' || m === 'tfrac') { const a = arg(), b = arg(); return '<mfrac>' + a + b + '</mfrac>'; }
+      if (m === 'sqrt') return '<mrow><mo class="rs" stretchy="false" lspace="0.05em" rspace="0">√</mo><mrow class="rb">' + arg() + '</mrow></mrow>';
+      if (m === 'text' || m === 'textrm') return '<mtext>' + esc(raw()) + '</mtext>';
+      if (m === 'mathrm' || m === 'operatorname') { const t = raw();
+        if (m === 'operatorname') isFnNext = true;
+        return '<mi' + (t.length === 1 ? ' mathvariant="normal"' : '') + '>' + esc(t) + '</mi>'; }
+      if (m === 'left') { const l = delim(); const body = seq(); if (s.startsWith('\\right', i)) i += 6; const r = delim();
+        return '<mrow>' + l + body + r + '</mrow>'; }
+      if (m === 'mathrel') return arg();
+      if (ACC[m]) return '<mover accent="true">' + arg() + mo(ACC[m], ' stretchy="false"') + '</mover>';
+      if (FN.has(m)) { isFnNext = true; return '<mi>' + m + '</mi>'; }
+      if (GL[m]) return '<mi>' + GL[m] + '</mi>';
+      if (GU[m]) return '<mi mathvariant="normal">' + GU[m] + '</mi>';
+      if (m === 'sum' || m === 'int') return mo(OP[m], ' largeop="' + (display && m === 'sum') + '" movablelimits="false"');
+      if (m === 'lfloor' || m === 'rfloor') return mo(OP[m], ' stretchy="false"' + tight);
+      if (OP[m]) return mo(OP[m]);
+      if (m === 'quad') return '<mspace width="1em"/>';
+      if (m === 'qquad') return '<mspace width="2em"/>';
+      console.warn('unknown \\' + m);
+      return '<mtext style="color:red">\\' + esc(m) + '</mtext>';
+    }
+    let isFnNext = false;
+
+    function atom() {
+      ws(); if (i >= s.length) return null;
+      const c = s[i];
+      isFnNext = false;
+      if (c === '}') return null;
+      if (c === '\\') {
+        if (s.startsWith('\\right', i)) return null;
+        i++; const m = /^[a-zA-Z]+/.exec(s.slice(i));
+        if (m) { i += m[0].length; return cmd(m[0]); }
+        const ch = s[i++];
+        if (ch === ',') return '<mspace width="0.17em"/>';
+        if (ch === ';') return '<mspace width="0.28em"/>';
+        if (ch === ' ') return '<mspace width="0.25em"/>';
+        if (ch === '!') return '<mspace width="0em"/>';
+        if (ch === '|') return mo('‖');
+        if (ch === '%') return mo('%', tight);
+        return mo(ch);
+      }
+      if (c === '{') { i++; const r = seq(); i++; return '<mrow>' + r + '</mrow>'; }
+      const n = /^(\d+(\.\d+)?|\.\d+)/.exec(s.slice(i));
+      if (n) { i += n[0].length; return '<mn>' + n[0] + '</mn>'; }
+      i++;
+      if (/\p{L}/u.test(c)) return '<mi>' + esc(c) + '</mi>';
+      if (c === '-') return mo('−');
+      if (c === '~') return '<mspace width="0.25em"/>';
+      if (c === '°' || c === '%') return mo(c, tight);
+      if ('()[]|'.includes(c)) return mo(c, ' stretchy="false"' + tight);
+      if (c === ',') return mo(',', ' lspace="0" rspace="0.2em"');
+      if (c === '/') return mo('/', ' lspace="0.04em" rspace="0.04em"');
+      return mo(c);
+    }
+
+    function seq() {
+      let out = '';
+      while (i < s.length) {
+        ws(); if (s[i] === '}' || s.startsWith('\\right', i)) break;
+        let b = atom(); if (b === null) break;
+        const fn = isFnNext;
+        let sub = null, sup = null;
+        for (;;) { ws();
+          if (s[i] === '_') { i++; sub = arg(); }
+          else if (s[i] === '^') { i++; sup = arg(); }
+          else if (s[i] === "'") { i++; b += mo('′', tight); }
+          else break; }
+        // unary sign: at the start or right after another operator (e.g. "= -V") -> no binary spacing
+        if ((b === mo('−') || b === mo('+') || b === mo('±')) &&
+            (out === '' || (/<\/mo>$/.test(out) && !/>[)\]|]<\/mo>$/.test(out))))
+          b = b.replace('<mo>', '<mo lspace="0" rspace="0.05em">');
+        const under = display && b.includes('∑');
+        if (sub && sup) b = under ? `<munderover>${b}${sub}${sup}</munderover>` : `<msubsup>${b}${sub}${sup}</msubsup>`;
+        else if (sub) b = under ? `<munder>${b}${sub}</munder>` : `<msub>${b}${sub}</msub>`;
+        else if (sup) b = under ? `<mover>${b}${sup}</mover>` : `<msup>${b}${sup}</msup>`;
+        out += b;
+        if (fn) { ws(); if (s[i] !== '(' && !s.startsWith('\\left', i)) out += '<mspace width="0.16em"/>'; }
+      }
+      return out;
+    }
+    const body = seq();
+    return '<math' + (display ? ' display="block"' : '') + '>' + body + '</math>';
+  }
+
+  // Replace $...$ and $$...$$ in text nodes of the page.
+  const root = document.querySelector('.page');
+  const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+  const nodes = [];
+  while (walker.nextNode()) if (walker.currentNode.nodeValue.includes('$')) nodes.push(walker.currentNode);
+  for (const node of nodes) {
+    const t = node.nodeValue, re = /\$\$([\s\S]+?)\$\$|\$([^$]+?)\$/g;
+    let html = '', last = 0, m;
+    while ((m = re.exec(t))) {
+      html += esc(t.slice(last, m.index));
+      html += m[1] !== undefined ? conv(m[1].trim(), true) : conv(m[2].trim(), false);
+      last = re.lastIndex;
+    }
+    html += esc(t.slice(last));
+    const tmp = document.createElement('span'); tmp.innerHTML = html;
+    node.replaceWith(...tmp.childNodes);
+  }
+
+  // Shrink the font until the 4 columns fit on one page (no overflow column).
+  const fits = () => root.scrollWidth <= root.clientWidth + 1;
+  let lo = 4.6, hi = 7.0;
+  for (let k = 0; k < 14; k++) { const mid = (lo + hi) / 2; root.style.fontSize = mid + 'pt'; if (fits()) lo = mid; else hi = mid; }
+  const final = Math.floor((lo - 0.05) * 100) / 100;   // small safety margin for print rounding
+  root.style.fontSize = final + 'pt';
+  document.documentElement.setAttribute('data-font-pt', final);
+})();
+</script>
+</body>
+</html>
