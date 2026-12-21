@@ -1,0 +1,307 @@
+{
+  "basename": "PPPC161LFBN-RC",
+  "title": "Sullins PPPC161LFBN-RC (1x16 female header, 2.54 mm, straight THT): Altium footprint and schematic symbol",
+  "source": "Sullins '.100\" [2.54 mm] Contact Centers, Female Headers' datasheet pp. 114-115: Termination Type table (LFB, 1 row), PCB Layout (recommended hole layout), Dimensions table (16 positions)",
+  "date": "2026-12-21",
+  "footprint": {
+    "name": "SULLINS_FHDR_1X16_P2.54_VERT_LFB",
+    "description": "Female header 1x16, 2.54 mm pitch, straight through-hole, Sullins PPxC161LFBN (B = 41.14 mm, A = 38.10 mm, hole 1.02 mm)",
+    "body": {
+      "D": 41.14,
+      "E": 2.54,
+      "A": 8.5
+    },
+    "mask_expansion": null,
+    "pads": [
+      {
+        "name": "1",
+        "x": -19.05,
+        "y": 0,
+        "dx": 1.7,
+        "dy": 1.7,
+        "shape": "rect",
+        "hole": 1.02,
+        "paste": false
+      },
+      {
+        "name": "2",
+        "x": -16.51,
+        "y": 0,
+        "dx": 1.7,
+        "dy": 1.7,
+        "shape": "round",
+        "hole": 1.02,
+        "paste": false
+      },
+      {
+        "name": "3",
+        "x": -13.97,
+        "y": 0,
+        "dx": 1.7,
+        "dy": 1.7,
+        "shape": "round",
+        "hole": 1.02,
+        "paste": false
+      },
+      {
+        "name": "4",
+        "x": -11.43,
+        "y": 0,
+        "dx": 1.7,
+        "dy": 1.7,
+        "shape": "round",
+        "hole": 1.02,
+        "paste": false
+      },
+      {
+        "name": "5",
+        "x": -8.89,
+        "y": 0,
+        "dx": 1.7,
+        "dy": 1.7,
+        "shape": "round",
+        "hole": 1.02,
+        "paste": false
+      },
+      {
+        "name": "6",
+        "x": -6.35,
+        "y": 0,
+        "dx": 1.7,
+        "dy": 1.7,
+        "shape": "round",
+        "hole": 1.02,
+        "paste": false
+      },
+      {
+        "name": "7",
+        "x": -3.81,
+        "y": 0,
+        "dx": 1.7,
+        "dy": 1.7,
+        "shape": "round",
+        "hole": 1.02,
+        "paste": false
+      },
+      {
+        "name": "8",
+        "x": -1.27,
+        "y": 0,
+        "dx": 1.7,
+        "dy": 1.7,
+        "shape": "round",
+        "hole": 1.02,
+        "paste": false
+      },
+      {
+        "name": "9",
+        "x": 1.27,
+        "y": 0,
+        "dx": 1.7,
+        "dy": 1.7,
+        "shape": "round",
+        "hole": 1.02,
+        "paste": false
+      },
+      {
+        "name": "10",
+        "x": 3.81,
+        "y": 0,
+        "dx": 1.7,
+        "dy": 1.7,
+        "shape": "round",
+        "hole": 1.02,
+        "paste": false
+      },
+      {
+        "name": "11",
+        "x": 6.35,
+        "y": 0,
+        "dx": 1.7,
+        "dy": 1.7,
+        "shape": "round",
+        "hole": 1.02,
+        "paste": false
+      },
+      {
+        "name": "12",
+        "x": 8.89,
+        "y": 0,
+        "dx": 1.7,
+        "dy": 1.7,
+        "shape": "round",
+        "hole": 1.02,
+        "paste": false
+      },
+      {
+        "name": "13",
+        "x": 11.43,
+        "y": 0,
+        "dx": 1.7,
+        "dy": 1.7,
+        "shape": "round",
+        "hole": 1.02,
+        "paste": false
+      },
+      {
+        "name": "14",
+        "x": 13.97,
+        "y": 0,
+        "dx": 1.7,
+        "dy": 1.7,
+        "shape": "round",
+        "hole": 1.02,
+        "paste": false
+      },
+      {
+        "name": "15",
+        "x": 16.51,
+        "y": 0,
+        "dx": 1.7,
+        "dy": 1.7,
+        "shape": "round",
+        "hole": 1.02,
+        "paste": false
+      },
+      {
+        "name": "16",
+        "x": 19.05,
+        "y": 0,
+        "dx": 1.7,
+        "dy": 1.7,
+        "shape": "round",
+        "hole": 1.02,
+        "paste": false
+      }
+    ],
+    "pin1_pad": "1",
+    "courtyard_expansion": 0.5
+  },
+  "symbol": {
+    "name": "PPPC161LFBN-RC",
+    "description": "Female header, 1x16, 2.54 mm pitch, straight through-hole, gold flash, 3 A",
+    "designator": "J?",
+    "pin_pitch_mil": 100,
+    "pin_length_mil": 200,
+    "pins": [
+      {
+        "num": "1",
+        "name": "1",
+        "type": "passive",
+        "side": "right",
+        "group": "pins"
+      },
+      {
+        "num": "2",
+        "name": "2",
+        "type": "passive",
+        "side": "right",
+        "group": "pins"
+      },
+      {
+        "num": "3",
+        "name": "3",
+        "type": "passive",
+        "side": "right",
+        "group": "pins"
+      },
+      {
+        "num": "4",
+        "name": "4",
+        "type": "passive",
+        "side": "right",
+        "group": "pins"
+      },
+      {
+        "num": "5",
+        "name": "5",
+        "type": "passive",
+        "side": "right",
+        "group": "pins"
+      },
+      {
+        "num": "6",
+        "name": "6",
+        "type": "passive",
+        "side": "right",
+        "group": "pins"
+      },
+      {
+        "num": "7",
+        "name": "7",
+        "type": "passive",
+        "side": "right",
+        "group": "pins"
+      },
+      {
+        "num": "8",
+        "name": "8",
+        "type": "passive",
+        "side": "right",
+        "group": "pins"
+      },
+      {
+        "num": "9",
+        "name": "9",
+        "type": "passive",
+        "side": "right",
+        "group": "pins"
+      },
+      {
+        "num": "10",
+        "name": "10",
+        "type": "passive",
+        "side": "right",
+        "group": "pins"
+      },
+      {
+        "num": "11",
+        "name": "11",
+        "type": "passive",
+        "side": "right",
+        "group": "pins"
+      },
+      {
+        "num": "12",
+        "name": "12",
+        "type": "passive",
+        "side": "right",
+        "group": "pins"
+      },
+      {
+        "num": "13",
+        "name": "13",
+        "type": "passive",
+        "side": "right",
+        "group": "pins"
+      },
+      {
+        "num": "14",
+        "name": "14",
+        "type": "passive",
+        "side": "right",
+        "group": "pins"
+      },
+      {
+        "num": "15",
+        "name": "15",
+        "type": "passive",
+        "side": "right",
+        "group": "pins"
+      },
+      {
+        "num": "16",
+        "name": "16",
+        "type": "passive",
+        "side": "right",
+        "group": "pins"
+      }
+    ],
+    "parameters": {
+      "Manufacturer": "Sullins Connector Solutions",
+      "Manufacturer Part Number": "PPPC161LFBN-RC",
+      "Package": "1x16 2.54 mm female header, straight THT",
+      "Datasheet": "www.sullinscorp.com, .100 in [2.54 mm] Female Headers, Straight/Right Angle/SMT (catalog pp. 114-115)"
+    }
+  }
+}

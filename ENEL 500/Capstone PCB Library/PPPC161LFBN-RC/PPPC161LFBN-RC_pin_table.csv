@@ -1,0 +1,17 @@
+Pin,Name,Electrical type,Symbol side,Group,Pad X (mm),Pad Y (mm),Pad size (mm),Hole (mm)
+1,1,passive,right,pins,-19.05,0,1.7 x 1.7,1.02
+2,2,passive,right,pins,-16.51,0,1.7 x 1.7,1.02
+3,3,passive,right,pins,-13.97,0,1.7 x 1.7,1.02
+4,4,passive,right,pins,-11.43,0,1.7 x 1.7,1.02
+5,5,passive,right,pins,-8.89,0,1.7 x 1.7,1.02
+6,6,passive,right,pins,-6.35,0,1.7 x 1.7,1.02
+7,7,passive,right,pins,-3.81,0,1.7 x 1.7,1.02
+8,8,passive,right,pins,-1.27,0,1.7 x 1.7,1.02
+9,9,passive,right,pins,1.27,0,1.7 x 1.7,1.02
+10,10,passive,right,pins,3.81,0,1.7 x 1.7,1.02
+11,11,passive,right,pins,6.35,0,1.7 x 1.7,1.02
+12,12,passive,right,pins,8.89,0,1.7 x 1.7,1.02
+13,13,passive,right,pins,11.43,0,1.7 x 1.7,1.02
+14,14,passive,right,pins,13.97,0,1.7 x 1.7,1.02
+15,15,passive,right,pins,16.51,0,1.7 x 1.7,1.02
+16,16,passive,right,pins,19.05,0,1.7 x 1.7,1.02
