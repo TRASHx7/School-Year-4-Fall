@@ -1,0 +1,3 @@
+Pin,Name,Electrical type,Symbol side,Group,Pad X (mm),Pad Y (mm),Pad size (mm),Hole (mm)
+1,1,passive,left,,-0.8,0,0.8 x 1.8,
+2,2,passive,right,,0.8,0,0.8 x 1.8,

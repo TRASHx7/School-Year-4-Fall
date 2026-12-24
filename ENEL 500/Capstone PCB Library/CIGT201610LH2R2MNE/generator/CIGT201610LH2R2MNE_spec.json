@@ -1,0 +1,46 @@
+{
+  "basename": "CIGT201610LH2R2MNE",
+  "title": "Samsung CIGT201610LH2R2MNE (2.2 uH power inductor, 2016 metric / 0806): Altium footprint and schematic symbol",
+  "source": "Samsung Electro-Mechanics CIGT201610LH2R2MNE Specification Sheet p. 1: Recommended Land Pattern, Dimension and Description tables",
+  "date": "2026-12-22",
+  "footprint": {
+    "name": "SEMCO_IND_2016_0806_H1.0",
+    "description": "Chip power inductor 2.0 x 1.6 mm (2016 metric / 0806), 1.0 mm max height, Samsung CIGT2016 recommended land pattern",
+    "body": {"D": 2.0, "E": 1.6, "A": 1.0},
+    "polarized": false,
+    "mask_expansion": null,
+    "pads": [
+      {"name": "1", "x": -0.8, "y": 0, "dx": 0.8, "dy": 1.8, "shape": "rect"},
+      {"name": "2", "x": 0.8, "y": 0, "dx": 0.8, "dy": 1.8, "shape": "rect"}
+    ],
+    "silk_offset": 0.32,
+    "silk_clearance": 0.15,
+    "courtyard_expansion": 0.3
+  },
+  "symbol": {
+    "name": "CIGT201610LH2R2MNE",
+    "description": "Power inductor, 2.2 uH +/-20%, Isat 2.0 A, Irms 1.8 A, DCR 139 mOhm max, 2016 metric (0806)",
+    "designator": "L?",
+    "graphic": "inductor",
+    "pin_length_mil": 100,
+    "pins": [
+      {"num": "1", "name": "1", "type": "passive", "side": "left"},
+      {"num": "2", "name": "2", "type": "passive", "side": "right"}
+    ],
+    "parameters": {
+      "Manufacturer": "Samsung Electro-Mechanics",
+      "Manufacturer Part Number": "CIGT201610LH2R2MNE",
+      "Value": "2.2uH",
+      "Tolerance": "20%",
+      "DCR Max": "139 mOhm",
+      "DCR Typ": "116 mOhm",
+      "Isat (rated max)": "2.0 A",
+      "Isat (typ)": "2.3 A",
+      "Irms (rated max)": "1.8 A",
+      "Irms (typ)": "2.0 A",
+      "Voltage Max": "20 V DC",
+      "Operating Temperature": "-40 to +125 C",
+      "Package": "2016 metric (0806)"
+    }
+  }
+}

@@ -1,0 +1,525 @@
+{
+  "basename": "MX25R6435FBFIL0",
+  "title": "Macronix MX25R6435F (22-ball WLCSP, 0.395 mm height, BF): Altium footprint and schematic symbol",
+  "source": "MX25R6435F data sheet PM2138 Rev. 1.6: pin configuration (page 8), ordering information (pages 77-78), package outline (page 84). Body outline 2.0 x 3.5 mm is scaled from the page 84 drawing, NOT a published dimension",
+  "date": "2026-12-21",
+  "footprint": {
+    "name": "MXIC_WLCSP22_3-2-3_P0.4_BF",
+    "description": "22-ball WLCSP (3-2-3 array), 0.4 mm pitch, 0.21 mm balls, 0.395 mm max height, 0.17 mm NSMD pads. Body outline 2.0 x 3.5 mm scaled from drawing, confirm with Macronix",
+    "body": {
+      "D": 2.0,
+      "E": 3.5,
+      "A": 0.395
+    },
+    "mask_expansion": 0.05,
+    "pads": [
+      {
+        "name": "A2",
+        "x": -0.35,
+        "y": 1.2,
+        "dx": 0.17,
+        "dy": 0.17,
+        "shape": "round",
+        "paste": false
+      },
+      {
+        "name": "A4",
+        "x": 0.35,
+        "y": 1.2,
+        "dx": 0.17,
+        "dy": 0.17,
+        "shape": "round",
+        "paste": false
+      },
+      {
+        "name": "B1",
+        "x": -0.7,
+        "y": 1.0,
+        "dx": 0.17,
+        "dy": 0.17,
+        "shape": "round",
+        "paste": false
+      },
+      {
+        "name": "B3",
+        "x": 0,
+        "y": 1.0,
+        "dx": 0.17,
+        "dy": 0.17,
+        "shape": "round",
+        "paste": false
+      },
+      {
+        "name": "B5",
+        "x": 0.7,
+        "y": 1.0,
+        "dx": 0.17,
+        "dy": 0.17,
+        "shape": "round",
+        "paste": false
+      },
+      {
+        "name": "C1",
+        "x": -0.7,
+        "y": 0.6,
+        "dx": 0.17,
+        "dy": 0.17,
+        "shape": "round",
+        "paste": false
+      },
+      {
+        "name": "C5",
+        "x": 0.7,
+        "y": 0.6,
+        "dx": 0.17,
+        "dy": 0.17,
+        "shape": "round",
+        "paste": false
+      },
+      {
+        "name": "D2",
+        "x": -0.35,
+        "y": 0.4,
+        "dx": 0.17,
+        "dy": 0.17,
+        "shape": "round",
+        "paste": false
+      },
+      {
+        "name": "D4",
+        "x": 0.35,
+        "y": 0.4,
+        "dx": 0.17,
+        "dy": 0.17,
+        "shape": "round",
+        "paste": false
+      },
+      {
+        "name": "E3",
+        "x": 0,
+        "y": 0.2,
+        "dx": 0.17,
+        "dy": 0.17,
+        "shape": "round",
+        "paste": false
+      },
+      {
+        "name": "F2",
+        "x": -0.35,
+        "y": 0,
+        "dx": 0.17,
+        "dy": 0.17,
+        "shape": "round",
+        "paste": false
+      },
+      {
+        "name": "F4",
+        "x": 0.35,
+        "y": 0,
+        "dx": 0.17,
+        "dy": 0.17,
+        "shape": "round",
+        "paste": false
+      },
+      {
+        "name": "G3",
+        "x": 0,
+        "y": -0.2,
+        "dx": 0.17,
+        "dy": 0.17,
+        "shape": "round",
+        "paste": false
+      },
+      {
+        "name": "H2",
+        "x": -0.35,
+        "y": -0.4,
+        "dx": 0.17,
+        "dy": 0.17,
+        "shape": "round",
+        "paste": false
+      },
+      {
+        "name": "H4",
+        "x": 0.35,
+        "y": -0.4,
+        "dx": 0.17,
+        "dy": 0.17,
+        "shape": "round",
+        "paste": false
+      },
+      {
+        "name": "J1",
+        "x": -0.7,
+        "y": -0.6,
+        "dx": 0.17,
+        "dy": 0.17,
+        "shape": "round",
+        "paste": false
+      },
+      {
+        "name": "J5",
+        "x": 0.7,
+        "y": -0.6,
+        "dx": 0.17,
+        "dy": 0.17,
+        "shape": "round",
+        "paste": false
+      },
+      {
+        "name": "K1",
+        "x": -0.7,
+        "y": -1.0,
+        "dx": 0.17,
+        "dy": 0.17,
+        "shape": "round",
+        "paste": false
+      },
+      {
+        "name": "K3",
+        "x": 0,
+        "y": -1.0,
+        "dx": 0.17,
+        "dy": 0.17,
+        "shape": "round",
+        "paste": false
+      },
+      {
+        "name": "K5",
+        "x": 0.7,
+        "y": -1.0,
+        "dx": 0.17,
+        "dy": 0.17,
+        "shape": "round",
+        "paste": false
+      },
+      {
+        "name": "L2",
+        "x": -0.35,
+        "y": -1.2,
+        "dx": 0.17,
+        "dy": 0.17,
+        "shape": "round",
+        "paste": false
+      },
+      {
+        "name": "L4",
+        "x": 0.35,
+        "y": -1.2,
+        "dx": 0.17,
+        "dy": 0.17,
+        "shape": "round",
+        "paste": false
+      }
+    ],
+    "paste_windows": [
+      {
+        "x": -0.35,
+        "y": 1.2,
+        "dx": 0.22,
+        "dy": 0.22
+      },
+      {
+        "x": 0.35,
+        "y": 1.2,
+        "dx": 0.22,
+        "dy": 0.22
+      },
+      {
+        "x": -0.7,
+        "y": 1.0,
+        "dx": 0.22,
+        "dy": 0.22
+      },
+      {
+        "x": 0,
+        "y": 1.0,
+        "dx": 0.22,
+        "dy": 0.22
+      },
+      {
+        "x": 0.7,
+        "y": 1.0,
+        "dx": 0.22,
+        "dy": 0.22
+      },
+      {
+        "x": -0.7,
+        "y": 0.6,
+        "dx": 0.22,
+        "dy": 0.22
+      },
+      {
+        "x": 0.7,
+        "y": 0.6,
+        "dx": 0.22,
+        "dy": 0.22
+      },
+      {
+        "x": -0.35,
+        "y": 0.4,
+        "dx": 0.22,
+        "dy": 0.22
+      },
+      {
+        "x": 0.35,
+        "y": 0.4,
+        "dx": 0.22,
+        "dy": 0.22
+      },
+      {
+        "x": 0,
+        "y": 0.2,
+        "dx": 0.22,
+        "dy": 0.22
+      },
+      {
+        "x": -0.35,
+        "y": 0,
+        "dx": 0.22,
+        "dy": 0.22
+      },
+      {
+        "x": 0.35,
+        "y": 0,
+        "dx": 0.22,
+        "dy": 0.22
+      },
+      {
+        "x": 0,
+        "y": -0.2,
+        "dx": 0.22,
+        "dy": 0.22
+      },
+      {
+        "x": -0.35,
+        "y": -0.4,
+        "dx": 0.22,
+        "dy": 0.22
+      },
+      {
+        "x": 0.35,
+        "y": -0.4,
+        "dx": 0.22,
+        "dy": 0.22
+      },
+      {
+        "x": -0.7,
+        "y": -0.6,
+        "dx": 0.22,
+        "dy": 0.22
+      },
+      {
+        "x": 0.7,
+        "y": -0.6,
+        "dx": 0.22,
+        "dy": 0.22
+      },
+      {
+        "x": -0.7,
+        "y": -1.0,
+        "dx": 0.22,
+        "dy": 0.22
+      },
+      {
+        "x": 0,
+        "y": -1.0,
+        "dx": 0.22,
+        "dy": 0.22
+      },
+      {
+        "x": 0.7,
+        "y": -1.0,
+        "dx": 0.22,
+        "dy": 0.22
+      },
+      {
+        "x": -0.35,
+        "y": -1.2,
+        "dx": 0.22,
+        "dy": 0.22
+      },
+      {
+        "x": 0.35,
+        "y": -1.2,
+        "dx": 0.22,
+        "dy": 0.22
+      }
+    ],
+    "pin1_pad": "B1",
+    "pin1_dot": {
+      "x": -1.45,
+      "y": 1.6,
+      "r": 0.15
+    }
+  },
+  "symbol": {
+    "name": "MX25R6435FBFIL0",
+    "description": "64 Mbit (8M x 8) serial NOR flash, SPI/Quad I/O, 1.65-3.6 V, ultra low power, RESET# option, WLCSP-22",
+    "designator": "U?",
+    "pin_pitch_mil": 100,
+    "pin_length_mil": 200,
+    "pins": [
+      {
+        "num": "D4",
+        "name": "CS#",
+        "type": "in",
+        "side": "left",
+        "group": "ctrl"
+      },
+      {
+        "num": "H2",
+        "name": "SCLK",
+        "type": "in",
+        "side": "left",
+        "group": "ctrl"
+      },
+      {
+        "num": "G3",
+        "name": "SI/SIO0",
+        "type": "io",
+        "side": "left",
+        "group": "data"
+      },
+      {
+        "num": "F4",
+        "name": "SO/SIO1",
+        "type": "io",
+        "side": "left",
+        "group": "data"
+      },
+      {
+        "num": "H4",
+        "name": "WP#/SIO2",
+        "type": "io",
+        "side": "left",
+        "group": "data"
+      },
+      {
+        "num": "F2",
+        "name": "RESET#/SIO3",
+        "type": "io",
+        "side": "left",
+        "group": "data"
+      },
+      {
+        "num": "D2",
+        "name": "VCC",
+        "type": "power",
+        "side": "top",
+        "group": "supply"
+      },
+      {
+        "num": "E3",
+        "name": "GND",
+        "type": "power",
+        "side": "bottom",
+        "group": "gnd"
+      },
+      {
+        "num": "A2",
+        "name": "NC",
+        "type": "passive",
+        "side": "right",
+        "group": "nc"
+      },
+      {
+        "num": "A4",
+        "name": "NC",
+        "type": "passive",
+        "side": "right",
+        "group": "nc"
+      },
+      {
+        "num": "B1",
+        "name": "NC",
+        "type": "passive",
+        "side": "right",
+        "group": "nc"
+      },
+      {
+        "num": "B3",
+        "name": "NC",
+        "type": "passive",
+        "side": "right",
+        "group": "nc"
+      },
+      {
+        "num": "B5",
+        "name": "NC",
+        "type": "passive",
+        "side": "right",
+        "group": "nc"
+      },
+      {
+        "num": "C1",
+        "name": "NC",
+        "type": "passive",
+        "side": "right",
+        "group": "nc"
+      },
+      {
+        "num": "C5",
+        "name": "NC",
+        "type": "passive",
+        "side": "right",
+        "group": "nc"
+      },
+      {
+        "num": "J1",
+        "name": "NC",
+        "type": "passive",
+        "side": "right",
+        "group": "nc"
+      },
+      {
+        "num": "J5",
+        "name": "NC",
+        "type": "passive",
+        "side": "right",
+        "group": "nc"
+      },
+      {
+        "num": "K1",
+        "name": "NC",
+        "type": "passive",
+        "side": "right",
+        "group": "nc"
+      },
+      {
+        "num": "K3",
+        "name": "NC",
+        "type": "passive",
+        "side": "right",
+        "group": "nc"
+      },
+      {
+        "num": "K5",
+        "name": "NC",
+        "type": "passive",
+        "side": "right",
+        "group": "nc"
+      },
+      {
+        "num": "L2",
+        "name": "NC",
+        "type": "passive",
+        "side": "right",
+        "group": "nc"
+      },
+      {
+        "num": "L4",
+        "name": "NC",
+        "type": "passive",
+        "side": "right",
+        "group": "nc"
+      }
+    ],
+    "parameters": {
+      "Manufacturer": "Macronix",
+      "Manufacturer Part Number": "MX25R6435FBFIL0",
+      "Package": "22-WLCSP (0.395 mm max height)",
+      "Datasheet": "Macronix MX25R6435F, PM2138, Rev. 1.6"
+    }
+  }
+}
